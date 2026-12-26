@@ -1,0 +1,27 @@
+{
+ "config_id": "ct_encoding_design_v2",
+ "created": "2026-12-26",
+ "status": "PROPOSED DESIGN, frozen for its synthetic tests. Not a production rule and not for real scans. The limit of 4095 HU stays in force everywhere",
+ "code": "src/lung_ct/prospective/ct_encoding_v2.py", "tests": "tests/test_ct_encoding_v2.py",
+ "replaces": "rules S2 to S5 and E1 of the first design of 2026-12-26 (docs/parenchyma/81), which stays unchanged as history. Its image rules (S1, P1 to P3, G1, E2, L1 to L3) are used unchanged; S5 can no longer occur after the sample checks",
+ "reason": "Version 1 refused stored values with bits set above Bits Stored. DICOM allows any content there.",
+ "sources": [
+  {"text": "DICOM PS3.5 2026e, section 8.1.1", "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part05/chapter_8.html", "used_for": "unused bits may hold anything; High Bit is one less than Bits Stored; Bits Stored is not larger than Bits Allocated"},
+  {"text": "DICOM PS3.3 2026e, section C.8.2.1, Table C.8-3, and C.8.2.1.1.2 to C.8.2.1.1.6", "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.8.2.html", "used_for": "CT Image: 16 bits allocated, 12 to 16 stored, one sample per pixel, MONOCHROME1 or 2; when the output unit must be HU"},
+  {"text": "DICOM PS3.3 2026e, section C.11.1.1.2", "url": "https://dicom.nema.org/medical/dicom/current/output/chtml/part03/sect_C.11.html", "used_for": "Rescale Type terms other than HU"}
+ ],
+ "read_on": "2026-12-26",
+ "codes": [
+  ["M1_metadata_malformed", "refused", "Bits Allocated, Bits Stored, High Bit or Pixel Representation missing, not whole numbers, or contradicting each other"],
+  ["M2_encoding_not_supported", "refused", "valid DICOM perhaps, but not a CT Image Storage slice as this design knows it"],
+  ["S2_scaling_invalid", "refused", "slope or intercept missing, zero or not finite"],
+  ["S3_records_disagree", "refused", "another record gives different scaling"],
+  ["U2_unit_not_hu", "refused", "Rescale Type names another unit"],
+  ["D1_decoded_sample_out_of_range", "refused", "a decoded sample cannot be written with Bits Stored bits"],
+  ["D2_hu_overflow", "refused", "HU does not fit in 32 bits or is not finite"],
+  ["U1_unit_uncertain", "indeterminate", "no unit recorded and the conditions of Table C.8-3 are not met, or a multi-energy image"],
+  ["E1_not_from_source_header", "indeterminate", "the facts do not come from the source image header"]
+ ],
+ "not_a_problem": "nonzero, zero or sign-extended unused bits",
+ "open_questions": ["Derived images without Rescale Type: the standard requires the type when the unit is not HU, so its absence suggests HU, but does not state it. Kept uncertain", "Multi-energy images marked HU: which kinds may be used for lung density is a clinical and physical question. Kept uncertain", "Enhanced CT stores scaling per frame. Not supported here", "Older files with High Bit placed elsewhere are not valid CT Images. Refused, not repaired"]
+}

@@ -1,0 +1,15 @@
+{
+ "config_id": "nifti_scaling_recheck_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before the recheck. A later change needs version 2 with the reason.",
+ "approval": "Reviewer hand-off 27ae265, task R02: header and array-proxy metadata of the same 21 scans only (DECISIONS D50)",
+ "question": "Do the 21 files of the first audit record identity scaling, and does NiBabel apply it?",
+ "why": "the first audit (docs/parenchyma/82) read scl_slope and scl_inter from the loaded header, which NiBabel always clears. Its statement '16-bit without extra scaling' was therefore not tested",
+ "source": "https://nipy.org/nibabel/nifti_images.html#data-scaling (read 2026-12-26; NiBabel 5.4.2 installed)",
+ "scans": {"from": "runs/HA1_high_hu_audit_20261226/per_scan_local.json", "must_equal_refused_in": "runs/BF1_borderline_feasibility_20261226/per_scan_local.json", "gate": "the P04 exclusion gate is run again; if any scan cannot be verified, no file is opened"},
+ "read": ["348 header bytes of each file", "array proxy: slope, intercept", "data type", "conversion record: shape, whether a rescale was applied"],
+ "never_read": ["voxels", "masks", "reports", "any other scan"],
+ "classes": {"identity_confirmed": "file records slope 1 and intercept 0, and NiBabel applies them", "nonidentity": "other recorded values, applied as recorded", "unknown": "0 or not a number in the file, no array proxy, a disagreement, or an unreadable file"},
+ "publish": "numbers of scans per class only",
+ "consequence": "none for the scans: all 21 stay refused. The original DICOM encoding is not shown by a NIfTI header"
+}
