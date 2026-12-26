@@ -1,5 +1,16 @@
 # Status — ThoraxCheck Emphysema
 
+> **WAITING FOR HUMAN REVIEW / NO FURTHER RESEARCH EXECUTION AUTHORIZED** (2026-12-26, `docs/parenchyma/87_checkpoint_2026-12-26d.md`)
+
+## 2026-12-26 — Correction round (R01–R04)
+
+- **Unused DICOM bits** (`86`): the rule in our proposed high-HU check was wrong; corrected in a version 2 of the design. The existing decoder was right.
+- **NIfTI scaling** (`86`): the earlier check could not fail. Recheck: identity scaling in 21 of 21 files.
+- **Open:** the same ineffective check was used for 584 files in `13`. A recheck needs approval.
+- No measurement, engine, viewer or limit changed. All 21 scans stay refused.
+
+**Pending:** PQ-05 review, 38 anatomical and 31 usability items, clinical answers (`75`), faculty sponsor (`84`).
+
 ## 2026-12-26 — Third review round (Q01–Q06)
 
 Checkpoint: `docs/parenchyma/85_checkpoint_2026-12-26c.md`.

@@ -2,6 +2,8 @@
 
 *Phase 2, 2026-12-25 (brief section 4). The frozen emphysema implementation was **not** modified. Its historical results stand, and this audit shows they could not have been affected.*
 
+> **Note of 2026-12-26 (R02, D50), details in `86` §4.** The column "Rescale slope / intercept: none" in §2 was read from a header that NiBabel always clears after loading. It is therefore **untested** for the 584 files. The 16-bit storage is confirmed. A recheck needs approval.
+
 ## 1. The latent issue (found in Phase 1, `01` L8)
 
 There are two places where frozen code turns the CT array into 16-bit integers before measuring:

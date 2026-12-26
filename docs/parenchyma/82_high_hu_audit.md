@@ -2,6 +2,8 @@
 
 *2026-12-26. Task Q02 (D47); publication of totals D48. Rules and program were committed before a scan was opened (`021e14a`, `configs/high_hu_audit_v1.json`). **No LAA-950 was calculated and no scan was readmitted.** Nobody has looked at the images.*
 
+> **Correction of 2026-12-26 (R02, D50), details in `86`.** The statement "16-bit without extra scaling" in §3 had not been tested: the check read a header that NiBabel always clears. A proper recheck of the 21 file headers confirms slope 1 and intercept 0 in 21 of 21. No other result changes. The original DICOM encoding stays unconfirmed, and all 21 scans stay refused.
+
 ## 1. Answer
 
 **In 18 of 21 scans all values above 4095 HU lie more than 5 mm from the automatic lung mask.** In 2 they reach into the mask, in 1 they lie at its edge. **The origin of the values cannot be confirmed in any scan**, because the original DICOM headers are not available. All 21 stay refused.

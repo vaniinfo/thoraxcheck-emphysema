@@ -2,6 +2,8 @@
 
 *For the independent reviewer. It answers the hand-off on branch `research-validation-handoff`, commit `a662c75`. It can be read without access to the local files. **Work has stopped for review.***
 
+> **Correction of 2026-12-26 (R03, D50).** Withdrawn: the row in §7 about bits above Bits Stored, and decision 6 in §8. The decoder is correct (`86`). The current checkpoint is `87`.
+
 ## 1. Summary
 
 - **In 18 of the 21 refused scans, the values above 4095 HU lie away from the lung mask.** Where they come from cannot be confirmed in any scan.

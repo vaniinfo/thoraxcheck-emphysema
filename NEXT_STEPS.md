@@ -1,6 +1,8 @@
 # Next steps — ThoraxCheck Emphysema
 
-*Updated 2026-12-26 after the third review round. State and decisions: `docs/parenchyma/85_checkpoint_2026-12-26c.md`. Full backlog: `docs/parenchyma/59_backlog_and_decisions.md`.*
+> **WAITING FOR HUMAN REVIEW / NO FURTHER RESEARCH EXECUTION AUTHORIZED**
+
+*Updated 2026-12-26 after the correction round. State and decisions: `docs/parenchyma/87_checkpoint_2026-12-26d.md`. Full backlog: `docs/parenchyma/59_backlog_and_decisions.md`.*
 
 **Work has stopped for review. Nothing below starts without its approval.** The next tasks are expected from the reviewer on the branch `research-validation-handoff` (`CLAUDE.md`, "Review workflow").
 
@@ -11,8 +13,9 @@
 3. **Viewer v1.17:** freeze only after 1 and 2 (`73` §5).
 4. **Source with more emphysema:** find a faculty sponsor, then decide on COPDGene (`84`).
 5. **Benchmark:** a named person sends the inquiry to RSNA (`79` with the changes in `84` §3).
-6. **Scans with HU above 4095:** a design exists (`81`), but the origin of the values is unknown (`82`). Next needed: original DICOM headers and a local look by a qualified person.
-7. **Student project:** ethics, data agreement and storage first (`57`).
+6. **Scans with HU above 4095:** a design exists (`81`, corrected in `86`), but the origin of the values is unknown (`82`). Next needed: original DICOM headers and a local look by a qualified person.
+7. **Header-only recheck of the 584 files of `13`:** needs approval (`86` §4).
+8. **Student project:** ethics, data agreement and storage first (`57`).
 
 ## Engineering, in parallel; blocks nothing local
 

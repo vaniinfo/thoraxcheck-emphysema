@@ -117,7 +117,14 @@ D42 to D45 were also confirmed by the project lead directly in the working sessi
 | D48 | Totals of the audit may be published: numbers of scans per class and medians only. No minimum, maximum or other value of a single scan. Confirmed by the project lead in the working session | `docs/parenchyma/82` |
 | D49 | Correct the wording of the last round by dated amendments; keep the original text and all numbers | `docs/parenchyma/73`, `76`–`80`, claim registry C38, C39, C43, C44 |
 
-Decisions now requested: `docs/parenchyma/85_checkpoint_2026-12-26c.md` §8, then `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
+## Recorded from the reviewer hand-off of 2026-12-26 (branch `research-validation-handoff`, commit `27ae265`, tasks R01–R04)
+
+| # | Decision | What was done |
+|---|---|---|
+| D50 | Correction round only: successor to the prospective bit rule, check of NIfTI scaling with a header-only recheck of the same 21 scans, corrections, publication under D41 | `docs/parenchyma/86`, `87` |
+| D51 | **Then pause.** No further research work until people have reviewed and the lead gives a new authorization | `docs/parenchyma/87` §6 |
+
+Decisions now requested: `docs/parenchyma/87_checkpoint_2026-12-26d.md` §4 and §6, then `85` §8 (without number 6), `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)
 

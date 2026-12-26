@@ -149,3 +149,5 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 83 | Talking sheet for the physician meeting (one page) |
 | 84 | Faculty proposal and access to COPDGene and the QIBA benchmark (draft, not sent) |
 | 85 | **Third checkpoint 2026-12-26** for the reviewer, with the corrected wording of `76`–`80` |
+| 86 | Engineering note: corrected rule for unused DICOM bits (design version 2) and recheck of NIfTI scaling |
+| 87 | **Fourth checkpoint 2026-12-26: waiting for human review** |

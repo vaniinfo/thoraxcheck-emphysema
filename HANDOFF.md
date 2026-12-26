@@ -89,9 +89,11 @@ repository files.
 
 ## Read first after the reviews of 2026-12-26
 
-- `docs/parenchyma/85_checkpoint_2026-12-26c.md` (current state, corrected wording and open decisions), then `80`, `72` and `71`.
+- **`docs/parenchyma/87_checkpoint_2026-12-26d.md`: work is paused until people have reviewed.** Then `85` (corrected wording and open decisions), `80`, `72` and `71`.
+- NiBabel clears the scaling in the header of a loaded image. Read `img.dataobj.slope` and `.inter`, or the file header with `scripts/nifti_scaling_provenance.py` (`86`).
+- Unused bits in DICOM pixel cells may hold anything. Never judge them (`86`).
 - **Documents `73` and `76`–`80` carry amendments at the top. Quote the amended wording.**
-- `src/lung_ct/prospective/` holds designs that no engine, viewer or measurement script may import; a test checks this. `configs/high_hu_qc_design_v1.json` and `high_hu_audit_v1.json` are closed; a change needs version 2. **The 21 refused scans stay refused.**
+- `src/lung_ct/prospective/` holds designs that no engine, viewer or measurement script may import; a test checks this. `configs/high_hu_qc_design_v1.json`, `high_hu_audit_v1.json`, `ct_encoding_design_v2.json` and `nifti_scaling_recheck_v1.json` are closed; a change needs version 2. **The 21 refused scans stay refused.**
 - **Viewer v1.17 is the candidate** (`73`), built by `scripts/build_parenchyma_viewer_v1_17.py` as a list of replacements over v1.16, which is a list over v1.15. Do not edit v1.15 or v1.16. Tests: `scripts/test_parenchyma_v117.py` and `scripts/run_parenchyma_v117_suites.py`.
 - `configs/kernel_exclusion_pairs_v1.json`, `borderline_feasibility_v1.json` and `phantom_size_check_v1.json` were run and are closed. **The Cohort B exception (D43) is used up.**
 - The phantom is in `<datasets>/tcia_lung_phantom` (127.5 MB, CC BY 3.0, `SOURCE.md` beside it).

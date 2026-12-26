@@ -2,6 +2,12 @@
 
 *2026-12-26. Task Q01 (D47). Design and synthetic tests only, committed before the audit in `82` (`021e14a`). **The limit of 4095 HU stays in force. No engine, viewer or measurement script uses this design.***
 
+> **Correction of 2026-12-26 (R01, D50), details in `86`.** Two statements below are withdrawn:
+> - §3 calls it a gap that the decoder drops bits above Bits Stored. **It is correct.** DICOM allows any content in unused bits.
+> - §4 refuses "bits outside the documented range" (code S4). Version 2 of the design ignores unused bits and refuses only decoded samples or HU that are out of range. It also treats the unit as HU without Rescale Type only where the standard says so.
+>
+> Version 1 and its tests stay unchanged as history. Neither version is in force.
+
 ## 1. Answer
 
 - The present limit looks at the **whole CT**, not at the lung. One voxel above 4095 HU anywhere stops the measurement.

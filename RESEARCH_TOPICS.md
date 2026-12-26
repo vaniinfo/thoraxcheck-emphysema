@@ -44,7 +44,7 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **5 % criterion (2026-12-26)** | 3 of 33 scans at or above 5 %, all sharp-kernel, true status unknown. No crossing between methods or counting rules, but no value between 4.13 and 10.22 %, so equivalence near 5 % is not shown (`docs/parenchyma/60`, `71`) |
 | **Independent software (2026-12-26)** | Same CT and same mask in 3D Slicer and CIP: identical counts in 14 of 14 cases (`docs/parenchyma/67`). Arithmetic only |
 | **Scans near 5 % (2026-12-26)** | 1 of 79 measured patients lies between 3 and 8 %, none at 5 % or above. 21 of 100 scans were refused and 66 suitable patients were not measured, so no forecast is possible (`docs/parenchyma/76`, amended) |
-| **Very high HU (2026-12-26)** | In 18 of 21 refused scans the values above 4095 HU lie away from the lung mask; their origin is not confirmed in any. A more detailed check exists as a synthetic design only (`81`, `82`) |
+| **Very high HU (2026-12-26)** | In 18 of 21 refused scans the values above 4095 HU lie away from the lung mask; their origin is not confirmed in any. A more detailed check exists as a synthetic design only (`81`, corrected in `86`; `82`) |
 | **Physical size (2026-12-26)** | One phantom: 3 of 5 limits passed, 2 failed. Accuracy not established; cause unknown (`78`) |
 | **Next (proposed)** | A source with more emphysema, such as COPDGene (`84`). Published benchmark: access uncertain (`70`) |
 | **Needs physicians for** | The criterion and its method; visual extent grades by region |
