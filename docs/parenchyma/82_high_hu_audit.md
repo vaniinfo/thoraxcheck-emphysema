@@ -8,7 +8,7 @@
 
 ## 2. What was checked
 
-The exclusion check of `76` was run again first: all 21 were allowed, none was skipped. Cohort B was not touched. Only saved CT, lobe masks, the conversion record and three scanner fields were read.
+The exclusion check of `76` was run again first: all 21 were allowed, none was skipped. Cohort B was not touched. Only saved CT, lobe masks, the conversion record and four scanner fields (maker, slope, intercept, unit) were read.
 
 | Position of values above 4095 HU | Scans |
 |---|---:|
