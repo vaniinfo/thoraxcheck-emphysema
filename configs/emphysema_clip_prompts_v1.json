@@ -1,0 +1,56 @@
+{
+ "config_version": "emphysema_clip_prompts_v1",
+ "frozen_utc": "2026-12-21",
+ "plan": "docs/prompt_tests/PX04_emphysema_clip_PLAN.md",
+ "note": "Written before any emphysema prompt score was computed. Changing this file makes a new test. Scores are uncalibrated similarity shares, not probabilities.",
+ "models": {"colipri": "configs/colipri_ct_v1.json", "ctclip": "CT-CLIP_v2.pt (base, zero-shot), text encoder microsoft/BiomedVLP-CXR-BERT-specialized"},
+ "score": "per pair: softmax over (negative, positive) of image . text * model temperature; 'positive' share",
+ "ensembles": {
+  "ens_embed": "normalise each text embedding, average per side over all pairs of the target, normalise; then score as one pair (method of configs/colipri_prompt_sets_v1.json set B)",
+  "ens_mean": "mean of the per-pair scores of the target"
+ },
+ "primary_per_target": "ens_embed (fixed in advance)",
+ "targets": [
+  {"key": "emphysema", "label": "Emphysema presence", "pairs": [
+    ["Emphysema is present.", "Emphysema is not present."],
+    ["Emphysema present", "No emphysema present"],
+    ["There is emphysema in the lungs.", "There is no emphysema in the lungs."],
+    ["Emphysematous changes are seen in the lungs.", "No emphysematous changes are seen in the lungs."],
+    ["Areas of low attenuation consistent with emphysema.", "No areas of low attenuation consistent with emphysema."]]},
+  {"key": "centrilobular", "label": "Centrilobular emphysema", "pairs": [
+    ["Centrilobular emphysema is present.", "Centrilobular emphysema is not present."],
+    ["There is centrilobular emphysema.", "There is no centrilobular emphysema."],
+    ["Centrilobular emphysematous changes are seen.", "No centrilobular emphysematous changes are seen."]]},
+  {"key": "paraseptal", "label": "Paraseptal emphysema", "pairs": [
+    ["Paraseptal emphysema is present.", "Paraseptal emphysema is not present."],
+    ["There is paraseptal emphysema.", "There is no paraseptal emphysema."],
+    ["Subpleural paraseptal emphysematous changes are seen.", "No subpleural paraseptal emphysematous changes are seen."]]},
+  {"key": "panlobular", "label": "Panlobular emphysema", "pairs": [
+    ["Panlobular emphysema is present.", "Panlobular emphysema is not present."],
+    ["There is panlobular emphysema.", "There is no panlobular emphysema."],
+    ["Panlobular emphysematous changes are seen.", "No panlobular emphysematous changes are seen."]]},
+  {"key": "bullous", "label": "Bullous changes", "pairs": [
+    ["Bullae are present.", "Bullae are not present."],
+    ["There are bullous emphysematous changes.", "There are no bullous emphysematous changes."],
+    ["Bullous emphysema is present.", "Bullous emphysema is not present."]]},
+  {"key": "upper_predominance", "label": "Upper-lobe predominance", "pairs": [
+    ["Emphysema is predominantly in the upper lobes.", "Emphysema is not predominantly in the upper lobes."],
+    ["Upper lobe predominant emphysema.", "Lower lobe predominant emphysema."],
+    ["Emphysematous changes are most marked in the upper lobes.", "Emphysematous changes are not most marked in the upper lobes."]]},
+  {"key": "lower_predominance", "label": "Lower-lobe predominance", "pairs": [
+    ["Emphysema is predominantly in the lower lobes.", "Emphysema is not predominantly in the lower lobes."],
+    ["Lower lobe predominant emphysema.", "Upper lobe predominant emphysema."],
+    ["Emphysematous changes are most marked in the lower lobes.", "Emphysematous changes are not most marked in the lower lobes."]]}
+ ],
+ "development_references": {
+  "emphysema": "CT-RATE report-derived label (valid_predicted_labels.csv)",
+  "centrilobular|paraseptal|panlobular|bullous": "report text mention (Findings + Impression, regex in scripts/emphysema_clip_scores.py), weak; interpret only with >= 10 positive patients",
+  "upper_predominance|lower_predominance": "report sentence mentioning emphysema and upper (or lower) lobe(s), weak; interpret only with >= 10 positive patients"
+ },
+ "analysis": {
+  "set": "DEVELOPMENT patients only (runs/EM3_cohort_*/development_set.csv). The physician-review cohort and the RESERVE are scored only after this file and the analysis are frozen, and never used to choose prompts.",
+  "measure": "AUROC per target and prompt, scan level, one scan per patient",
+  "bootstrap": {"unit": "patient", "resamples": 2000, "seed": 20261221, "interval": [2.5, 97.5]},
+  "rule": "ens_embed stays primary unless an individual pair or ens_mean has a patient-bootstrap AUROC difference to ens_embed whose 95 % interval is entirely above 0 on the development set (targets with >= 10 positive patients only); subtype and distribution targets with < 10 positive patients keep ens_embed and are reported descriptively"
+ }
+}

@@ -1,0 +1,28 @@
+# thoraxcheck-emphysema local paths: EXAMPLE. Copy to config/paths.local.toml (git-ignored) and edit.
+# Every entry is an external DATA location used READ-ONLY. Never point any entry at source code.
+# Do not put scan identifiers, patient data or credentials in this file.
+
+[external_data]
+# CT-RATE downloads kept outside any repository (calib400, cohortB, em_followup, derived_* folders)
+ctrate_datasets = "D:/path/to/datasets/ct_rate"
+# PatchChestCT copy (listed by the Cohort C exposure audit only)
+patchchestct = "D:/path/to/datasets/patchchestct"
+
+[archive]
+# Earlier research archive (the lung_ct working folder). Only its data folders are linked, never its code.
+# derived        -> linked as data/derived       (segmentation masks, QC; NIfTI)
+# ctrate_raw     -> linked as data/raw/ct_rate   (CT-RATE NIfTI volumes and metadata tables)
+# runs           -> selected run folders linked as runs/<name> (read-only inputs: measurement runs, viewer pages)
+derived = "D:/path/to/archive/data/derived"
+ctrate_raw = "D:/path/to/archive/data/raw/ct_rate"
+runs = "D:/path/to/archive/runs"
+
+[links]
+# Run folders to link (regular expressions on the folder name). Folders whose names contain "cohortC",
+# and the archive's runs/test_logs folder, are never linked (Cohort C protection), whatever is written here.
+run_patterns = ["^EM\\d+_", "^PQ\\d", "^PV\\d+_", "^PD\\d_", "^QD\\d_", "^PX0[4-8]", "^PT0[12]_", "^P3_colipri", "^P1_qc_"]
+
+[output]
+# New outputs are written inside this repository (git-ignored folders)
+runs = "runs"
+local = "local"

@@ -1,0 +1,87 @@
+# thoraxcheck-emphysema: restrictive ignore rules (written before any content was added).
+# Principle: code, configs and reviewed documentation only. Everything image-bearing, per-scan, restricted or local stays out.
+# Check before every commit: python scripts/privacy_audit.py  (must report 0 findings)
+
+# ---- local environment, caches, credentials ----
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+.env
+.env.*
+*.token
+*token*.txt
+hf_token*
+*.key
+*.pem
+credentials*
+secrets*
+config/paths.local.toml
+config/*.local.*
+
+# ---- data: images, volumes, masks, model weights ----
+*.nii
+*.nii.gz
+*.mha
+*.mhd
+*.nrrd
+*.dcm
+*.dicom
+DICOMDIR
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.mp4
+*.zip
+*.7z
+*.tar
+*.gz
+*.pdf
+*.docx
+*.xlsx
+
+# ---- generated pages (may embed CT pixels) ----
+*.html
+*.htm
+
+# ---- local data links and outputs (read-only archive links, new runs) ----
+data/
+runs/
+local/
+review_packages/
+models/
+environments/
+_study_team_only/
+**/_study_team_only/
+**/local_only/
+
+# ---- D4: files that contain CT-RATE scan identifiers or reader names (pending review of permitted use) ----
+# They stay in the working tree (the code needs them) but are not committed. Ids in Git history cannot be removed later.
+# Generated block: maintained by scripts/privacy_audit.py --write-d4-block. Do not edit by hand.
+# BEGIN D4
+/docs/emphysema/15_minimal_case_*.md
+/docs/emphysema/30_*_investigation.md
+/docs/history/lung_ct_STATUS_extract.md
+/scripts/build_blinded_viewer.py
+# END D4

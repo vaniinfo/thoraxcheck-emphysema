@@ -1,0 +1,39 @@
+{
+ "config_id": "parenchyma_visual_qa_v1",
+ "frozen": "2026-12-25, before the Level 2 selection was computed. Written with the Phase 2 aggregate results known (docs/parenchyma/10, 11); it selects scans for human review, not for measurement.",
+ "source_run": "runs/PQ2_parenchyma_existing_masks_20261225_074000",
+ "level1": {
+  "scans": "all measured PQ2 scans plus every scan measured in the Phase 3 addendum",
+  "items": {
+   "L1_coverage": "Both lungs fully on the images from apex to base (no cut at the top or bottom)",
+   "L1_orientation": "Image orientation letters agree with the anatomy (heart and aortic arch on the patient's left, liver on the right)",
+   "L1_alignment": "Masks lie on the CT anatomy (no shift, flip or wrong scan)",
+   "L1_leakage": "No gross leak of the lung, vessel or airway masks outside their structure",
+   "L1_missing": "No major structure missing (a whole lobe, the central vessel tree, the central airways)"
+  },
+  "minutes_per_scan": 2
+ },
+ "level2": {
+  "target_size": [8, 10],
+  "rules_in_priority_order": [
+   {"id": "R1_lobar_crossing", "rule": "every scan with a lobe on different sides of 15 % LAA-950 between methods A-D"},
+   {"id": "R2_laa_high", "rule": "highest whole-lung LAA-950, method B"},
+   {"id": "R2_laa_median", "rule": "whole-lung LAA-950 method B at the median rank (rank ceil(n/2) in ascending order)"},
+   {"id": "R2_laa_low", "rule": "lowest whole-lung LAA-950, method B"},
+   {"id": "R3_soft_kernel", "rule": "soft-kernel scan with the highest whole-lung LAA-950, method B"},
+   {"id": "R3_thick_spacing", "rule": "largest head-foot voxel spacing"},
+   {"id": "R4_vessel_high", "rule": "highest artery + vein volume inside the lung, % of lung"},
+   {"id": "R4_vessel_low", "rule": "lowest artery + vein volume inside the lung, % of lung"},
+   {"id": "R5_possible_over_segmentation", "rule": "highest share of artery or vein mask voxels below -950 HU (vessel mask on low-attenuation voxels)"},
+   {"id": "R6_possible_under_segmentation", "rule": "highest dense residual (method C parenchyma above -500 HU, %); description only"}
+  ],
+  "ties": "lowest research code",
+  "dedupe": "a scan chosen by an earlier rule keeps that rule and lists later rules as extra reasons; the next-ranked scan is NOT substituted",
+  "fill_if_below_minimum": "scans with the most automated flags, then lowest code",
+  "cap": "if above the maximum, keep scans in rule priority order",
+  "overlays": ["airway_lumen", "airway_wall", "pulmonary_arteries", "pulmonary_veins", "combined_exclusion (not measured by method C / D)", "remaining_parenchyma (measured by method C / D)"],
+  "items": ["lung_boundary", "lobes", "arteries_veins", "vessel_leak", "airways", "mediastinal", "below950", "removed950", "image_quality"],
+  "minutes_per_scan": 10
+ },
+ "rules": "The register is filled ONLY by a study-team member after looking at the page. Scripts never fill review fields. The AI assistant does not view CT images or screenshots."
+}

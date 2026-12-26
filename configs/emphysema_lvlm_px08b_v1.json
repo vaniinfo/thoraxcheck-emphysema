@@ -1,0 +1,12 @@
+{
+ "config_version": "emphysema_lvlm_px08b_v1",
+ "frozen_utc": "2026-12-21",
+ "plan": "docs/prompt_tests/PX08b_nvreason_lines_PLAN.md",
+ "why": "PX08 (JSON prompt) was not followed: NV-Reason-CT answered in one prose sentence on every scan seen so far. PX08b asks for the same fields as labelled lines. New test; PX08 is kept and reported as run.",
+ "model": "nvreason",
+ "representation": "configs/nvreason_ct_v1.json unchanged",
+ "enable_thinking": false,
+ "max_new_tokens": 512,
+ "prompt": "Assess this chest CT for emphysema. Answer in exactly seven lines, in this order, each starting with its label:\nPresence: present, absent or indeterminate\nMorphology: a short description of any areas of low attenuation, or none\nSubtype: centrilobular, paraseptal, panlobular (comma-separated), or none\nSeverity: none, trace, mild, moderate, confluent, advanced destructive, not applicable or indeterminate\nLocation: RUL, RML, RLL, LUL, LLL (comma-separated), or none\nPredominance: upper, lower, diffuse, none or indeterminate\nLimitations: a short text, or none",
+ "reading": "label lines read by regex (phase3_reader_v2 lines_fields); 'none' in Subtype / Location = empty list; same contradiction rules C1-C6 and validation rule as PX08"
+}

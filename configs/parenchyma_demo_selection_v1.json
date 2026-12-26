@@ -1,0 +1,20 @@
+{
+ "config_id": "parenchyma_demo_selection_v1",
+ "frozen": "2026-12-25, before the selection was computed (Phase 3 section 8). Written with the Phase 2 aggregate results known.",
+ "purpose": "Choose existing eligible scans for a physician demonstration of the measurement methods. Prepared, NOT distributed; delivery depends on visual QA, usability testing and permissions.",
+ "source_run": "runs/PQ2_parenchyma_existing_masks_20261225_074000",
+ "technical_eligibility_all_required": [
+  "measured in PQ2 (no new cohort, no new segmentation)",
+  "no automated QA flag (automated_qa.csv automated_flags = none)",
+  "head-foot voxel spacing <= 1.5 mm (usable coronal and sagittal views)",
+  "CTDIvol in the CT-RATE metadata >= 3 mGy (avoid very low-dose, very noisy images; see docs/parenchyma/22)"
+ ],
+ "selection_in_order": [
+  {"id": "DEMO-A", "rule": "soft-kernel scan with the highest whole-lung LAA-950, method B", "shows": "the four methods on a soft-kernel scan with the most low-attenuation lung available"},
+  {"id": "DEMO-B", "rule": "scan with the largest whole-lung D - B difference (percentage points), not already chosen", "shows": "how excluding segmented vessels and airway wall changes the measurement"},
+  {"id": "DEMO-C", "rule": "soft-kernel scan at the median rank (ceil(n/2), ascending) of whole-lung LAA-950 method B among eligible soft-kernel scans, not already chosen", "shows": "a typical scan with low LAA-950"}
+ ],
+ "ties": "lowest research code",
+ "never_used": ["threshold crossing (15 % whole-lung or lobar) as a selection reason", "visual appearance (nobody has reviewed images)"],
+ "if_fewer_than_one_soft_kernel": "stop and report; do not relax the rule silently"
+}

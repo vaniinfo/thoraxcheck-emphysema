@@ -1,0 +1,46 @@
+{
+  "config_id": "emphysema_pilot_analysis_v1",
+  "status": "DRAFT for freezing with docs/emphysema/44_physician_pilot_analysis_plan_DRAFT.md (v2); tested on synthetic responses only",
+  "form_id": "emphysema_fleischner_v1_1",
+  "stage": "A",
+  "readers": ["R1", "R2"],
+  "clusters": {
+    "_note": "reading id -> patient cluster. Two stage A readings are reconstructions of one patient (design information, not a label). Every other reading is its own cluster.",
+    "EMR02": "PAIR1",
+    "EMR08": "PAIR1"
+  },
+  "sensitivity_one_reconstruction_drop": ["EMR02"],
+  "sensitivity_note": "13-patient population keeps the soft reconstruction (EMR08) and drops the sharp one (EMR02); rule fixed before any response is seen",
+  "bootstrap": {"resamples": 5000, "seed": 20261221, "unit": "patient cluster", "interval": "percentile 95%"},
+  "instability_rules": {
+    "min_eligible_readings_for_ci": 5,
+    "min_valid_replicate_fraction": 0.8,
+    "note": "If the eligible readings are fewer than 5, or fewer than 80% of bootstrap replicates give a defined statistic, the CI is reported as 'not reported (unstable)' together with the replicate counts."
+  },
+  "indeterminate_values": ["indeterminate", "equivocal", "not_assessable", "unsure"],
+  "scales": {
+    "emphysema_presence": ["present", "absent", "indeterminate"],
+    "cle_grade": ["absent", "trace", "mild", "moderate", "confluent", "advanced_destructive"],
+    "pse_grade": ["absent", "mild", "substantial"],
+    "ple": ["absent", "present"],
+    "bullae": ["absent", "present"],
+    "visibility": ["clearly_visible", "equivocal"],
+    "subtype_mix": ["one_subtype_only", "mixed_one_dominant", "mixed_no_clear_dominance", "not_assessable"],
+    "dominant_subtype": ["centrilobular", "paraseptal", "panlobular", "not_assessable"],
+    "predominance": ["upper_lobe_predominant", "lower_lobe_predominant", "diffuse_or_no_clear_predominance", "indeterminate"],
+    "extent_pattern": ["focal", "multifocal", "diffuse"],
+    "reconstruction_limits": ["no", "somewhat", "substantially"],
+    "confidence": ["low", "medium", "high"]
+  },
+  "lobes": ["RUL", "RML", "RLL", "LUL", "LLL"],
+  "conditional_fields": {
+    "_note": "copied from the form: a field whose condition is false is hidden and not exported (state 'not_applicable'), never 'absent'",
+    "visibility": "emphysema_presence in (present, indeterminate)",
+    "subtype_mix": "emphysema_presence=present",
+    "dominant_subtype": "subtype_mix in (one_subtype_only, mixed_one_dominant)",
+    "distribution_lobes": "emphysema_presence=present",
+    "predominance": "emphysema_presence=present",
+    "extent_pattern": "emphysema_presence=present",
+    "alternatives_text": "alternatives contains other"
+  }
+}

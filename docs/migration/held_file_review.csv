@@ -1,0 +1,103 @@
+file,origin,class,disposition,action
+configs/audit_review_protocol_v0_1_draft.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_10.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_11.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_12.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_13.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_14.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_3.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_4.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_5.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_6.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_7.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_8.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_9.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/emphysema_lvlm_phase3_v1.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/emphysema_review_form_v1_draft.json,77 held,Essential configuration,include,ids replaced by case labels
+configs/scan_quality_flags_v1.json,77 held,Historical research artifact,include,ids replaced by case labels
+configs/scan_quality_flags_v2.json,77 held,Essential configuration,include,ids replaced by case labels
+docs/DATA_SHARING_PERMISSIONS.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/00_repository_assessment.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/05_quantitative_measurements.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/07_experimental_protocol.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/09_validation_results.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/emphysema/10_limitations.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/11_implementation_status.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/12_legacy_6pct_rule.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/13_quantitative_audit.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/15_minimal_case_case900.md,77 held,Historical research artifact,held,original stays local: individual-level history
+docs/emphysema/17_extra_report_positive15.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/emphysema/18_checkpoint_phase2.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/20_reconstruction_robustness.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/emphysema/22_checkpoint_phase3.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/28_checkpoint_phase4.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/emphysema/28a_checkpoint_phase4_executive.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/29_preprocessing_experiments_PLAN.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/30_case068_a_3_investigation.md,77 held,Historical research artifact,held,original stays local: individual-level history
+docs/emphysema/32_preprocessing_experiments_RESULT.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/emphysema/34_geometry_defects_D4.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/35_D3_preprocessing_protocol.md,77 held,Research documentation,include,ids replaced by case labels
+docs/emphysema/40_D3_preprocessing_RESULT.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/history/lung_ct_DATA_ACCESS.md,77 held,Historical research artifact,include,ids replaced by case labels
+docs/history/lung_ct_PENDING_EXPERIMENTS.md,77 held,Historical research artifact,include,ids replaced by case labels
+docs/history/lung_ct_STATUS_extract.md,77 held,Historical research artifact,held,original stays local: individual-level history
+docs/prompt_tests/PT02_nvreason_prompts_PLAN.md,77 held,Research documentation,include,ids replaced by case labels
+docs/prompt_tests/PX04_emphysema_clip_RESULT.md,77 held,Research documentation,include,ids replaced by case labels
+docs/prompt_tests/PX05_emphysema_lvlm_PLAN.md,77 held,Research documentation,include,ids replaced by case labels
+docs/prompt_tests/PX05_emphysema_lvlm_RESULT.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/prompt_tests/PX05_parser_audit.md,77 held,Research documentation,include,ids replaced by case labels
+docs/prompt_tests/PX06_slice_selection_RESULT.md,77 held,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/prompt_tests/PX08_nvreason_structured_RESULT.md,77 held,Research documentation,include,ids replaced by case labels
+scripts/build_blinded_viewer.py,77 held,Essential source code,held,"original stays local; frozen file, not edited; code-identical successor build_blinded_viewer_v2s1.py is included"
+scripts/build_parenchyma_phase3_package.py,77 held,Essential source code,include,reader names moved to a local file
+scripts/build_parenchyma_readiness_package.py,77 held,Essential source code,include,reader names moved to a local file
+scripts/build_qct_demo.py,77 held,Essential source code,include,ids resolved through the local map
+scripts/build_review_package_phase5.py,77 held,Essential source code,include,reader names moved to a local file
+scripts/ctclip_runner_check.py,77 held,Essential source code,include,ids resolved through the local map
+scripts/ctrate_fetch.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/emphysema_case_study.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/emphysema_clip_scores.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/emphysema_cohort.py,77 held,Essential source code,include,ids resolved through the local map
+scripts/emphysema_lvlm_phase3_analyse.py,77 held,Essential source code,include,per-scan reader answers and ids moved to the local map
+scripts/emphysema_pilot_pack.py,77 held,Essential source code,include,ids resolved through the local map
+scripts/emphysema_pilot_pack_v2.py,77 held,Essential source code,include,ids resolved through the local map
+scripts/emphysema_quant.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/inspect_demo_segmentation.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/prompt_test_colipri.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/prompt_test_yesno.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/run_ctclip.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/run_nvsegment.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/segment_extra_task.py,77 held,Essential source code,include,ids in comments or usage text replaced
+scripts/test_slab_viewer.py,77 held,Essential source code,include,ids in comments or usage text replaced
+src/lung_ct/audit/schema.py,77 held,Essential source code,include,ids in comments or usage text replaced
+tests/test_audit_reader_pages.py,77 held,Test fixture,include,scan ids replaced by synthetic ids
+tests/test_emphysema_coverage.py,77 held,Test fixture,include,scan ids replaced by synthetic ids; the real-data case is read through the local map
+tests/test_emphysema_lvlm_reader.py,77 held,Test fixture,include,scan ids replaced by synthetic ids
+tests/test_grade_import.py,77 held,Test fixture,include,scan ids replaced by synthetic ids
+tests/test_parenchyma.py,77 held,Test fixture,include,scan ids replaced by synthetic ids
+tests/test_prompt_test.py,77 held,Test fixture,include,scan ids replaced by synthetic ids
+configs/checklist_v1.json,24 found,Essential configuration,include,ids replaced by case labels
+configs/checklist_v2.json,24 found,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3.json,24 found,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_1.json,24 found,Essential configuration,include,ids replaced by case labels
+configs/checklist_v3_2.json,24 found,Essential configuration,include,ids replaced by case labels
+docs/emphysema/06b_model_capability_overlap_matrix.md,24 found,Research documentation,include,ids replaced by case labels
+docs/emphysema/14_physician_cohort.md,24 found,Research documentation,include,ids replaced by case labels
+docs/emphysema/21_cohorts.md,24 found,Research documentation,include,ids replaced by case labels
+docs/emphysema/24_cohortB_protocol.md,24 found,Research documentation,include,ids replaced by case labels
+docs/emphysema/26_cohortC_exposure_audit.md,24 found,Research documentation,include,ids replaced by case labels
+docs/emphysema/31_browser_qa_phase4.md,24 found,Research documentation,include,ids replaced by case labels
+docs/emphysema/33_cohortB_results.md,24 found,Research documentation,include,ids replaced by case labels; individual-scan rows withheld
+docs/emphysema/51_qct_clinical_demonstration.md,24 found,Research documentation,include,ids replaced by case labels
+docs/migration/migration_outcomes.csv,24 found,Historical research artifact,include,ids replaced by case labels
+docs/prompt_tests/PX07_medgemma_conditioning_RESULT.md,24 found,Research documentation,include,ids replaced by case labels
+scripts/build_viewer_page.py,24 found,Essential source code,include,ids in comments or usage text replaced
+scripts/cohortC_exposure_audit.py,24 found,Essential source code,include,ids in comments or usage text replaced
+scripts/emphysema_cohortB_manifest.py,24 found,Essential source code,include,ids resolved through the local map
+scripts/emphysema_recon_robustness.py,24 found,Essential source code,include,ids resolved through the local map
+scripts/test_canvas_viewer.py,24 found,Essential source code,include,ids in comments or usage text replaced
+scripts/test_mip_viewer.py,24 found,Essential source code,include,ids in comments or usage text replaced
+scripts/test_roi_viewer.py,24 found,Essential source code,include,ids in comments or usage text replaced
+scripts/test_seg_viewer.py,24 found,Essential source code,include,ids in comments or usage text replaced
+scripts/test_viewer_page.py,24 found,Essential source code,include,ids in comments or usage text replaced
+docs/emphysema/16_reconstruction_pairs.md,found in this review,Research documentation,include,ids replaced by case labels

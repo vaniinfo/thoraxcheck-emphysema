@@ -1,0 +1,422 @@
+{
+ "form_id": "emphysema_fleischner_v1_draft",
+ "status": "DRAFT v1 (2026-12-21), prepared on the lead's approval of the form changes (Phase 3 brief section 9). Not sent. Pages built from it are development pages until the lead approves sending.",
+ "supersedes": "configs/emphysema_review_form_v0_draft.json (kept unchanged)",
+ "wording_source": "Fleischner 2015 (Lynch et al., Radiology 2015;277:192-205), Figure 1, quoted from docs/emphysema/03a_fleischner_definitions.md (checked against the full text 2026-12-21)",
+ "display_presets": [
+  {
+   "name": "Lung",
+   "window": 1500,
+   "level": -600
+  },
+  {
+   "name": "Emphysema (COPDGene)",
+   "window": 700,
+   "level": -750,
+   "source": "Lynch 2018 Appendix E1"
+  }
+ ],
+ "rules_printed_on_form": [
+  "Score the dominant centrilobular pattern (Fleischner 2015: 'the dominant pattern should be scored').",
+  "Ignore fewer than four to five small (1 cm or less) juxtapleural lucencies at a lung apex (Fleischner 2015, Figure 1 footnote).",
+  "Percentages refer to the most affected lung zone, not the whole lung. Lung zone = upper, middle or lower third of each lung from apex to base (our definition; the Fleischner statement does not define zone boundaries).",
+  "More than one subtype may be present: answer every section.",
+  "You can scroll through every image of the scan; please look at the whole volume before answering."
+ ],
+ "stages": {
+  "A": {
+   "name": "Independent reading (blinded)",
+   "shows": "full CT volume (all images, scrollable, window presets, circle / region marking tool) and fields of stage A only",
+   "hidden": [
+    "scan_id (only the reading id)",
+    "CT-RATE report text and labels",
+    "any measurement (LAA, Perc15, volumes)",
+    "overlays",
+    "model outputs",
+    "sampling stratum or selection reason",
+    "earlier grades",
+    "which scans are reconstructions of the same acquisition"
+   ],
+   "paired_reconstructions": "each reconstruction is a separate reading id, in randomised order (seeded), with no sign that two readings come from one acquisition; paired-comparison questions are NOT shown"
+  },
+  "C": {
+   "name": "Paired reconstruction comparison (later session, after stage A is locked)",
+   "shows": "both reconstructions side by side, linked scrolling; the reader's own locked stage A answers; still no AI or measurements",
+   "fields": "paired_fields"
+  },
+  "B": {
+   "name": "AI-assisted review (later session, separate approval)",
+   "shows": "densitometry, overlays and model outputs next to the locked stage A answers; any change stored beside the locked answers, never over them"
+  },
+  "M": {
+   "name": "Minimal-case follow-up (one development scan; its sharp reconstruction when available)",
+   "shows": "as stage A (blinded to AI and measurements); the reader is told only that this is a case they graded before",
+   "fields": "minimal_case_fields"
+  }
+ },
+ "fields": [
+  {
+   "key": "emphysema_presence",
+   "label": "Emphysema",
+   "type": "single",
+   "required": true,
+   "options": [
+    "present",
+    "absent",
+    "indeterminate"
+   ]
+  },
+  {
+   "key": "visibility",
+   "label": "How clearly is it seen?",
+   "type": "single",
+   "required_if": "emphysema_presence in (present, indeterminate)",
+   "options": [
+    "clearly_visible",
+    "equivocal"
+   ]
+  },
+  {
+   "key": "cle_grade",
+   "label": "Centrilobular emphysema (dominant grade)",
+   "type": "single",
+   "required": true,
+   "options": [
+    "absent",
+    "trace",
+    "mild",
+    "moderate",
+    "confluent",
+    "advanced_destructive",
+    "indeterminate"
+   ],
+   "definitions": {
+    "trace": "minimal centrilobular lucencies, occupying < 0.5% of a lung zone",
+    "mild": "scattered centrilobular lucencies, usually separated by large regions of normal lung, involving an estimated 0.5-5% of a lung zone",
+    "moderate": "many well-defined centrilobular lucencies, occupying more than 5% of any lung zone",
+    "confluent": "coalescent centrilobular or lobular lucencies, including multiple regions of lucencies that span several secondary pulmonary lobules, but not involving extensive hyperexpansion of secondary pulmonary lobules or distortion of pulmonary architecture",
+    "advanced_destructive": "panlobular lucencies, with hyperexpansion of secondary pulmonary lobules and distortion of pulmonary architecture"
+   }
+  },
+  {
+   "key": "pse_grade",
+   "label": "Paraseptal emphysema",
+   "type": "single",
+   "required": true,
+   "options": [
+    "absent",
+    "mild",
+    "substantial",
+    "indeterminate"
+   ],
+   "definitions": {
+    "mild": "small (<= 1 cm), well-demarcated rounded juxtapleural lucencies, aligned in a row along a pleural margin, sometimes including along an interlobar fissure, and sometimes including a few small rounded lucencies immediately central to the juxtapleural lucencies",
+    "substantial": "mainly large (> 1 cm diameter) juxtapleural cyst-like lucencies or bullae, involving more than the lung apices, aligned in a row along a pleural margin, and sometimes including adjacent to an interlobar fissure"
+   }
+  },
+  {
+   "key": "ple",
+   "label": "Panlobular emphysema",
+   "type": "single",
+   "required": true,
+   "options": [
+    "absent",
+    "present",
+    "indeterminate"
+   ],
+   "definitions": {
+    "present": "most commonly, a lower lobe predominant pattern involving generalized destruction of all acini more or less equally (Fleischner 2015, 'Panlobular Emphysema Associated with A1AT Deficiency')"
+   }
+  },
+  {
+   "key": "subtype_mix",
+   "label": "Subtypes",
+   "type": "single",
+   "required_if": "emphysema_presence=present",
+   "options": [
+    "one_subtype_only",
+    "mixed_one_dominant",
+    "mixed_no_clear_dominance",
+    "not_assessable"
+   ]
+  },
+  {
+   "key": "dominant_subtype",
+   "label": "Dominant subtype",
+   "type": "single",
+   "required_if": "subtype_mix in (one_subtype_only, mixed_one_dominant)",
+   "options": [
+    "centrilobular",
+    "paraseptal",
+    "panlobular",
+    "not_assessable"
+   ]
+  },
+  {
+   "key": "distribution_lobes",
+   "label": "Lobes involved",
+   "type": "multi",
+   "required_if": "emphysema_presence=present",
+   "options": [
+    "RUL",
+    "RML",
+    "RLL",
+    "LUL",
+    "LLL",
+    "uncertain"
+   ]
+  },
+  {
+   "key": "predominance",
+   "label": "Upper / lower predominance",
+   "type": "single",
+   "required_if": "emphysema_presence=present",
+   "options": [
+    "upper_lobe_predominant",
+    "lower_lobe_predominant",
+    "diffuse_or_no_clear_predominance",
+    "indeterminate"
+   ]
+  },
+  {
+   "key": "extent_pattern",
+   "label": "Focal, multifocal or diffuse",
+   "type": "single",
+   "required_if": "emphysema_presence=present",
+   "options": [
+    "focal",
+    "multifocal",
+    "diffuse",
+    "indeterminate"
+   ],
+   "definitions": {
+    "focal": "one area",
+    "multifocal": "several separate areas",
+    "diffuse": "spread through most of the lung (our wording; not a Fleischner category)"
+   }
+  },
+  {
+   "key": "bullae",
+   "label": "Bullae",
+   "type": "single",
+   "required": true,
+   "options": [
+    "absent",
+    "present",
+    "indeterminate"
+   ],
+   "definitions": {
+    "present": "avascular low-attenuation areas > 1 cm in diameter, with a thin but perceptible wall (Fleischner 2015)"
+   }
+  },
+  {
+   "key": "alternatives",
+   "label": "Other explanations for low-attenuation areas seen",
+   "type": "multi",
+   "options": [
+    "none",
+    "air_trapping_or_mosaic",
+    "lung_cysts",
+    "bronchiectasis",
+    "normal_airways_or_vessels",
+    "noise_or_artefact",
+    "other"
+   ]
+  },
+  {
+   "key": "alternatives_text",
+   "label": "Other explanation (text)",
+   "type": "text",
+   "required_if": "alternatives contains other"
+  },
+  {
+   "key": "representative_regions",
+   "label": "Representative abnormal region(s)",
+   "type": "roi_list",
+   "min_if": "emphysema_presence=present -> 1 (requested for the region-mark subset; optional otherwise)",
+   "max": 5,
+   "tool": "canvas viewer circle / region tool (docs/REVIEW_PAGE_FORMAT.md v1.3, viewer v8)",
+   "per_region": [
+    "image number (counted from the head)",
+    "circle centre and radius (mm)",
+    "pattern: centrilobular / paraseptal / panlobular / bulla / other / unsure",
+    "visibility: clear / equivocal"
+   ]
+  },
+  {
+   "key": "reconstruction_limits",
+   "label": "Do the image characteristics (sharp or smooth reconstruction, slice thickness, noise) limit your assessment?",
+   "type": "single",
+   "required": true,
+   "options": [
+    "no",
+    "somewhat",
+    "substantially"
+   ]
+  },
+  {
+   "key": "image_quality",
+   "label": "Image quality limitations",
+   "type": "multi",
+   "options": [
+    "none",
+    "noise",
+    "motion",
+    "incomplete_inspiration",
+    "thick_slices",
+    "sharp_or_unusual_kernel",
+    "incomplete_lung_coverage",
+    "other"
+   ]
+  },
+  {
+   "key": "confidence",
+   "label": "Confidence in this assessment",
+   "type": "single",
+   "required": true,
+   "options": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  {
+   "key": "comment",
+   "label": "Comment (optional)",
+   "type": "text"
+  }
+ ],
+ "paired_fields": [
+  {
+   "key": "pair_presence_agree",
+   "label": "Is the presence assessment the same on both reconstructions?",
+   "type": "single",
+   "options": [
+    "same",
+    "different",
+    "indeterminate"
+   ]
+  },
+  {
+   "key": "pair_subtype_agree",
+   "label": "Same subtype(s) on both?",
+   "type": "single",
+   "options": [
+    "same",
+    "different",
+    "not_applicable",
+    "indeterminate"
+   ]
+  },
+  {
+   "key": "pair_severity_agree",
+   "label": "Same visual severity (grade) on both?",
+   "type": "single",
+   "options": [
+    "same",
+    "higher_on_sharp",
+    "higher_on_smooth",
+    "not_applicable",
+    "indeterminate"
+   ]
+  },
+  {
+   "key": "pair_same_region_visible",
+   "label": "Is the same abnormal region visible on both?",
+   "type": "single",
+   "options": [
+    "yes",
+    "only_on_sharp",
+    "only_on_smooth",
+    "not_applicable"
+   ]
+  },
+  {
+   "key": "pair_preferred",
+   "label": "Which reconstruction would you use for morphology?",
+   "type": "single",
+   "options": [
+    "sharp",
+    "smooth",
+    "either",
+    "neither"
+   ]
+  },
+  {
+   "key": "pair_comment",
+   "label": "Comment",
+   "type": "text"
+  }
+ ],
+ "minimal_case_fields": [
+  {
+   "key": "m_region",
+   "label": "Mark a representative abnormal region (one or more)",
+   "type": "roi_list",
+   "min": 0,
+   "max": 5
+  },
+  {
+   "key": "m_subtype",
+   "label": "Subtype, if assessable",
+   "type": "single",
+   "options": [
+    "centrilobular",
+    "paraseptal",
+    "panlobular",
+    "mixed",
+    "not_assessable"
+   ]
+  },
+  {
+   "key": "m_extent",
+   "label": "Focal or more widespread?",
+   "type": "single",
+   "options": [
+    "focal",
+    "multifocal",
+    "diffuse",
+    "indeterminate"
+   ]
+  },
+  {
+   "key": "m_both_recons",
+   "label": "Is the finding visible on both reconstructions? (only when the sharp reconstruction is available)",
+   "type": "single",
+   "options": [
+    "both",
+    "only_sharp",
+    "only_smooth",
+    "neither",
+    "not_available"
+   ]
+  },
+  {
+   "key": "m_grade_still",
+   "label": "Is your earlier grade 'present, minimal' still appropriate?",
+   "type": "single",
+   "options": [
+    "yes",
+    "no_higher",
+    "no_lower_or_absent",
+    "unsure"
+   ]
+  },
+  {
+   "key": "m_comment",
+   "label": "Comment",
+   "type": "text"
+  }
+ ],
+ "export_columns": [
+  "reading_id",
+  "reader_role",
+  "form_id",
+  "stage",
+  "field",
+  "value",
+  "saved_utc",
+  "page_sha256"
+ ],
+ "implementation_note": "Stage A fields are implemented as a new grading form in the review page builder (docs/REVIEW_PAGE_FORMAT.md change; lead approval recorded 2026-12-21, Phase 3 brief section 1/9). Paired and minimal-case fields are not rendered in stage A pages."
+}

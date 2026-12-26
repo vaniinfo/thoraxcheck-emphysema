@@ -1,0 +1,30 @@
+{
+ "config_version": "emphysema_lvlm_probe_v1",
+ "frozen_utc": "2026-12-21",
+ "plan": "docs/prompt_tests/PX05_emphysema_lvlm_PLAN.md",
+ "note": "Image-only feasibility probe. No measurement, report text, label, physician grade or other model output is given to the model. Each prompt is a separate conversation (no chaining). Changing this file makes a new test.",
+ "image_strategies": {
+  "nvreason": "N3D: the model's own processor, one 3D block (LPS, 2 mm isotropic, 192^3 crop = 384 mm, -1000..1000 HU); configs/nvreason_ct_v1.json representation, unchanged",
+  "medgemma": "U85: configs/medgemma_ct_v1.json representation 'official_notebook_baseline' unchanged (85 uniformly sampled axial slices, RGB windows [-1024,1024] / [-135,215] / [0,80])",
+  "evidence_guided": "NOT part of this test. Slices chosen from LAA maps are a separate experiment (PX06) with its own plan."
+ },
+ "medgemma_instruction": "You are analyzing axial slices from a single chest CT examination. The slices are sampled at uniform intervals across the scanned volume and are ordered from superior (head) to inferior (feet). Images are shown in radiological convention: the patient's right is on the image left and anterior is at the top. Please review the slices provided below carefully.",
+ "generation": {"do_sample": false, "nvreason_enable_thinking": {"P0": true, "default": false}, "max_new_tokens": {"P0": 2048, "default": 512}},
+ "prompts": [
+  {"id": "P0", "level": "spontaneous", "mentions_emphysema": false, "text": "write a structured chest CT report"},
+  {"id": "P1", "level": "spontaneous_lungs", "mentions_emphysema": false, "text": "Describe the lung parenchyma in this CT. Mention every abnormality you see and say where it is."},
+  {"id": "P2", "level": "explicit_presence", "mentions_emphysema": true, "first_line": ["Yes", "No", "Uncertain"],
+   "text": "Is emphysema present in this CT? Answer Yes, No or Uncertain on the first line, then give the visual evidence in one or two sentences."},
+  {"id": "P3", "level": "morphology", "mentions_emphysema": false,
+   "text": "Describe any areas of low attenuation in the lungs: their shape, size, walls, position relative to the pleura and to the secondary pulmonary lobules, and which lobes they are in. If there are none, say so."},
+  {"id": "P4", "level": "subtype", "mentions_emphysema": true,
+   "text": "If emphysema is present, which patterns are present: centrilobular, paraseptal, panlobular? More than one may apply. Answer with the pattern names, or None, or Uncertain, then give one sentence of visual evidence for each pattern."},
+  {"id": "P5", "level": "distribution", "mentions_emphysema": true,
+   "text": "If emphysema is present, list the lobes involved (right upper, right middle, right lower, left upper, left lower) and say whether it is upper-lobe predominant, lower-lobe predominant, diffuse, or uncertain. If there is no emphysema, say None."},
+  {"id": "P6", "level": "differential", "mentions_emphysema": true,
+   "text": "Low-attenuation areas in the lung can be emphysema, lung cysts, bullae, bronchiectasis, air trapping or normal airways. For the low-attenuation areas in this CT, say which of these each is most likely to be and why. Say Uncertain where you cannot tell. If there are none, say so."},
+  {"id": "P7", "level": "grade", "mentions_emphysema": true, "first_line": ["none", "trace", "mild", "moderate", "confluent", "advanced destructive", "uncertain"],
+   "text": "Grade centrilobular emphysema using the Fleischner Society categories: none, trace, mild, moderate, confluent, advanced destructive, or uncertain. Give one category on the first line, then the reason."}
+ ],
+ "reading": "Raw answers are saved before any parsing. Automatic reading is limited to: first-line answer for P2 / P7 (exact category or 'unreadable'), and keyword flags (emphysema / emphysematous; centrilobular / paraseptal / panlobular / bulla; lobe names; uncertainty words). Plausibility of morphology is NOT judged automatically; it needs a physician."
+}

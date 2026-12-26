@@ -1,0 +1,50 @@
+{
+ "form_id": "emphysema_fleischner_v0_draft",
+ "status": "DRAFT for project-lead and physician approval. Not built into any page. A new form is a change to docs/REVIEW_PAGE_FORMAT.md and needs the lead's approval first.",
+ "wording_source": "docs/emphysema/03a_fleischner_definitions.md (Lynch et al., Radiology 2015, Figure 1; verified against the full text 2026-12-21)",
+ "stage": "Stage A, blinded: the page shows the full CT volume (all images, scrollable, window presets) and this form only. No tool answer, measurement, overlay, report text, report-derived label, model output or sampling stratum is on the page or in its source.",
+ "display_presets": [
+  {"name": "Lung", "window": 1500, "level": -600},
+  {"name": "Emphysema (COPDGene)", "window": 700, "level": -750, "source": "Lynch 2018 Appendix E1"}
+ ],
+ "rules_printed_on_form": [
+  "Centrilobular: score the dominant pattern (Fleischner 2015).",
+  "Ignore fewer than four to five small (1 cm or less) juxtapleural lucencies at a lung apex (Fleischner 2015, Figure 1 footnote).",
+  "Percentages refer to the most affected lung zone, not the whole lung. Lung zone = upper, middle or lower third of each lung from apex to base (our definition; the Fleischner statement does not define zone boundaries).",
+  "More than one subtype may be present: answer every section."
+ ],
+ "fields": [
+  {"key": "emphysema_presence", "label": "Emphysema", "type": "single", "required": true, "options": ["present", "absent", "indeterminate"]},
+  {"key": "cle_grade", "label": "Centrilobular emphysema (dominant grade)", "type": "single", "required": true,
+   "options": ["absent", "trace", "mild", "moderate", "confluent", "advanced_destructive", "indeterminate"],
+   "definitions": {
+    "trace": "minimal centrilobular lucencies, occupying < 0.5% of a lung zone",
+    "mild": "scattered centrilobular lucencies, usually separated by large regions of normal lung, involving an estimated 0.5-5% of a lung zone",
+    "moderate": "many well-defined centrilobular lucencies, occupying more than 5% of any lung zone",
+    "confluent": "coalescent centrilobular or lobular lucencies, including multiple regions of lucencies that span several secondary pulmonary lobules, but not involving extensive hyperexpansion of secondary pulmonary lobules or distortion of pulmonary architecture",
+    "advanced_destructive": "panlobular lucencies, with hyperexpansion of secondary pulmonary lobules and distortion of pulmonary architecture"}},
+  {"key": "pse_grade", "label": "Paraseptal emphysema", "type": "single", "required": true, "options": ["absent", "mild", "substantial", "indeterminate"],
+   "definitions": {
+    "mild": "small (<= 1 cm), well-demarcated rounded juxtapleural lucencies, aligned in a row along a pleural margin, sometimes including along an interlobar fissure",
+    "substantial": "mainly large (> 1 cm diameter) juxtapleural cyst-like lucencies or bullae, involving more than the lung apices, aligned in a row along a pleural margin"}},
+  {"key": "ple", "label": "Panlobular emphysema", "type": "single", "required": true, "options": ["present", "absent", "indeterminate"],
+   "definitions": {"present": "generalized destruction of all acini more or less equally, most commonly lower-lobe predominant (Fleischner 2015 reserves the term for alpha-1 antitrypsin deficiency pattern)"}},
+  {"key": "distribution_lobes", "label": "Lobes involved", "type": "multi", "required_if": "emphysema_presence=present",
+   "options": ["RUL", "RML", "RLL", "LUL", "LLL", "uncertain"]},
+  {"key": "predominance", "label": "Predominance", "type": "single", "required_if": "emphysema_presence=present",
+   "options": ["upper_lobe_predominant", "lower_lobe_predominant", "diffuse_or_no_clear_predominance", "indeterminate"]},
+  {"key": "associated", "label": "Associated findings", "type": "multi", "options": ["bullae", "cystic_changes", "mosaic_attenuation", "fibrotic_changes", "other"],
+   "definitions": {"bullae": "avascular low-attenuation areas > 1 cm in diameter, with a thin but perceptible wall (Fleischner 2015)"}},
+  {"key": "associated_other_text", "label": "Other relevant findings (text)", "type": "text", "required_if": "associated contains other"},
+  {"key": "confidence", "label": "Confidence in this assessment", "type": "single", "required": true, "options": ["low", "medium", "high"]},
+  {"key": "image_quality", "label": "Image quality limitations", "type": "multi",
+   "options": ["none", "noise", "motion", "incomplete_inspiration", "thick_slices", "sharp_or_unusual_kernel", "incomplete_lung_coverage", "other"]},
+  {"key": "comment", "label": "Comment (optional)", "type": "text"},
+  {"key": "representative_regions", "label": "Representative abnormal region(s) (optional; requested for the trace / minimal / discordant subset)",
+   "type": "roi_list", "tool": "viewer v8 circle tool (docs/REVIEW_PAGE_FORMAT.md v1.3)", "max": 3,
+   "per_region": ["image number (head-first)", "circle centre and radius in mm", "pattern (centrilobular / paraseptal / panlobular / bulla / other)"]}
+ ],
+ "stage_b": "Stage B (later, separate session, after Stage A is locked): AI-assisted review. Shows densitometry and model outputs next to the locked Stage A answers; any change is stored beside the locked answers, never over them.",
+ "export_columns": ["reading_id", "reader_role", "form_id", "stage", "field", "value", "saved_utc"],
+ "not_on_page": ["scan_id (only reading_id EMRnn)", "CT-RATE report text and labels", "LAA / Perc15 / any measurement", "overlays", "model outputs", "sampling stratum", "earlier grades"]
+}

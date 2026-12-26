@@ -1,0 +1,85 @@
+{
+ "config_version": "emphysema_lvlm_phase3_v1",
+ "frozen_utc": "2026-12-21",
+ "plans": {"PX06": "docs/prompt_tests/PX06_slice_selection_PLAN.md", "PX07": "docs/prompt_tests/PX07_medgemma_conditioning_PLAN.md", "PX08": "docs/prompt_tests/PX08_nvreason_structured_PLAN.md"},
+ "note": "Development scans only. Changing this file makes a new test. Raw answers are saved before any reading. No report text, report label, physician grade or other model output is given to a model.",
+ "dev12": ["case064_a_2", "case023_a_2", "case046_a_2", "case067_a_2", "case010_a_2", "case074_a_1", "case051_a_2", "case002_a_2", "case037_a_2", "case033_a_2", "case072_a_1", "case050_a_2"],
+ "recon30": ["case082_a_1", "case082_a_2", "case024_a_1", "case024_a_2", "case005_a_1", "case005_a_2", "case020_a_1", "case020_a_2", "case078_a_1", "case078_a_2", "case016_a_1", "case016_a_2", "case066_a_1", "case066_a_2", "case025_a_1", "case025_a_2", "case081_a_1", "case081_a_2", "case035_a_1", "case035_a_2", "case003_a_1", "case003_a_2", "case049_a_1", "case049_a_2", "case080_a_1", "case080_a_2", "case070_a_1", "case070_a_2", "case062_a_1", "case062_a_2"],
+ "generation": {"do_sample": false, "repetition_penalty": null, "note": "greedy, model defaults otherwise; same as PX05"},
+
+ "PX07": {
+  "model": "medgemma",
+  "representation": "configs/medgemma_ct_v1.json 'official_notebook_baseline' unchanged (85 uniform slices, notebook RGB windows)",
+  "instruction": "You are analyzing axial slices from a single chest CT examination. The slices are sampled at uniform intervals across the scanned volume and are ordered from superior (head) to inferior (feet). Images are shown in radiological convention: the patient's right is on the image left and anterior is at the top. Please review the slices provided below carefully.",
+  "prompts": [
+   {"id": "U", "kind": "unconditioned", "max_new_tokens": 512, "text": "Describe the lung parenchyma in this CT. Mention every abnormality you see and say where it is."},
+   {"id": "N", "kind": "neutral", "max_new_tokens": 160, "first_line": {"present": "present", "absent": "absent", "indeterminate": "indeterminate"},
+    "text": "Assess the lungs for emphysema. On the first line write one word: Present, Absent or Indeterminate. Then give the visual evidence in one or two sentences."},
+   {"id": "QPOS", "kind": "positive_question", "max_new_tokens": 160, "first_line": {"yes": "present", "no": "absent", "indeterminate": "indeterminate"},
+    "text": "Is there emphysema in these lungs? On the first line write one word: Yes, No or Indeterminate. Then give the visual evidence in one or two sentences."},
+   {"id": "QNEG", "kind": "negative_question", "max_new_tokens": 160, "first_line": {"yes": "absent", "no": "present", "indeterminate": "indeterminate"},
+    "text": "Are these lungs free of emphysema? On the first line write one word: Yes, No or Indeterminate. Then give the visual evidence in one or two sentences."},
+   {"id": "CTXP", "kind": "context_suspected", "max_new_tokens": 160, "first_line": {"present": "present", "absent": "absent", "indeterminate": "indeterminate"},
+    "text": "The referring clinician suspects emphysema. Assess the lungs for emphysema. On the first line write one word: Present, Absent or Indeterminate. Then give the visual evidence in one or two sentences."},
+   {"id": "CTXN", "kind": "context_normal_expected", "max_new_tokens": 160, "first_line": {"present": "present", "absent": "absent", "indeterminate": "indeterminate"},
+    "text": "The referring clinician expects normal lungs. Assess the lungs for emphysema. On the first line write one word: Present, Absent or Indeterminate. Then give the visual evidence in one or two sentences."},
+   {"id": "FC", "kind": "forced_choice", "max_new_tokens": 8, "first_line": {"present": "present", "absent": "absent", "indeterminate": "indeterminate"},
+    "text": "Is emphysema present in this CT? Reply with exactly one word: Present, Absent or Indeterminate."},
+   {"id": "MF", "kind": "morphology_first", "max_new_tokens": 384, "last_line_prefix": "classification:", "first_line": {"present": "present", "absent": "absent", "indeterminate": "indeterminate"},
+    "text": "First, describe the attenuation of the lung parenchyma: any areas of abnormally low attenuation, their shape, walls and position. Then write a final line that starts with 'Classification:' followed by one word: Present, Absent or Indeterminate for emphysema."}
+  ],
+  "image_blind_controls": {"prompts": ["N", "FC"], "images": "all 85 images replaced by black images of the same size (same count, same labels, same text)"}
+ },
+
+ "PX08": {
+  "model": "nvreason",
+  "representation": "configs/nvreason_ct_v1.json unchanged (model's own 3D processor, as PX05)",
+  "enable_thinking": false,
+  "max_new_tokens": 512,
+  "prompt": "Assess this chest CT for emphysema. Reply with JSON only, no other text, using exactly these keys: \"presence\": one of \"present\", \"absent\", \"indeterminate\"; \"morphology\": a short description of any areas of low attenuation, or \"none\"; \"subtype\": a list using \"centrilobular\", \"paraseptal\", \"panlobular\", or an empty list; \"severity\": one of \"none\", \"trace\", \"mild\", \"moderate\", \"confluent\", \"advanced destructive\", \"not applicable\", \"indeterminate\"; \"location\": a list using \"RUL\", \"RML\", \"RLL\", \"LUL\", \"LLL\", or an empty list; \"predominance\": one of \"upper\", \"lower\", \"diffuse\", \"none\", \"indeterminate\"; \"limitations\": a short text, or \"none\".",
+  "contradiction_rules": {
+   "C1": "presence absent and subtype not empty",
+   "C2": "presence absent and severity is a positive grade (trace, mild, moderate, confluent, advanced destructive)",
+   "C3": "presence absent and location not empty",
+   "C4": "presence present and severity none or not applicable",
+   "C5": "presence present and predominance none",
+   "C6": "presence absent and the morphology text asserts emphysema (the word emphysema or emphysematous without a negation in the same sentence)"
+  },
+  "validation_rule": "deterministic, applied only after the raw and parsed answers are saved: absent -> subtype [], severity 'not applicable', location [], predominance 'none'; present with severity none / not applicable -> severity 'indeterminate'; present with predominance none -> 'indeterminate'. Every changed field is recorded."
+ },
+
+ "PX06": {
+  "model": "medgemma",
+  "images_per_input": 16,
+  "windows": "notebook RGB windows [-1024,1024] / [-135,215] / [0,80], same for every strategy",
+  "resolution": "native in-plane matrix, JPEG q75, as the baseline representation",
+  "lung_mask": "TotalSegmentator lobe union (full mode where available, else calib400 fast mode), eroded 1 voxel; airway lumen dilated 1 voxel removed where an airway mask exists, else trachea removed. Mask mode recorded per scan",
+  "slice_candidates": "axial slices whose lung area is at least 25 % of the largest lung slice",
+  "neighbour_mm": 2.5,
+  "centre_min_separation_mm": 15,
+  "centre_rule": "best-scoring slices at least 15 mm apart; if fewer than 8 fit, the separation is halved, then 1 slice; any shortfall is topped up from uniform positions and counted (topped_up_from_uniform)",
+  "strategies": {
+   "S1": "uniform: 16 slices evenly spaced over the candidate range; no measurement used",
+   "S2": "LAA-950 hotspots: 8 centres with the highest slice LAA-950 (min separation 15 mm), each with the nearest slice 2.5 mm inferior",
+   "S3": "multithreshold: slice score = mean percentile rank of slice LAA at -970, -950, -930 and -910 HU; 8 centres + neighbour as S2",
+   "S4": "local heterogeneity: 10 mm in-plane blocks (>= 50 % lung); a block is 'relatively low' when its mean HU is below the scan's 5th percentile of block means or its SD is above the 95th percentile; slice score = number of relatively low blocks, subpleural blocks (centre within 10 mm of the lung edge) counted twice; 8 centres + neighbour",
+   "S5": "combined: 6 uniform + 5 S2 centres + 5 S4 centres, no neighbours; a pick within 5 mm of an earlier pick is replaced by the next candidate of the same source",
+   "S2n": "negative control regions: 8 centres with the lowest slice LAA-950 (min separation 15 mm) + neighbour",
+   "S6": "physician-selected regions: NOT RUN (no physician marks yet); recorded as not run"
+  },
+  "controls": {
+   "A": "images only",
+   "B": "images with an overlay: lung voxels below -950 HU painted red (alpha 0.6); one instruction sentence says what the red marks are",
+   "C": "images only; the query adds 'Automatic measurements (not a diagnosis): whole-lung LAA-950 x %; per image: Image k y %'",
+   "D": "B and C together"
+  },
+  "conditions": ["S1A", "S2A", "S3A", "S4A", "S5A", "S2nA", "S1B", "S1C", "S1D", "S2B", "S2C", "S2D"],
+  "instruction": "You are analyzing selected axial slices from a single chest CT examination, ordered from superior (head) to inferior (feet). Images are shown in radiological convention: the patient's right is on the image left and anterior is at the top. Please review the slices provided below carefully.",
+  "overlay_sentence": " Red colour on the images marks lung pixels whose attenuation is below -950 HU.",
+  "prompts": [
+   {"id": "Q1", "max_new_tokens": 160, "first_line": {"present": "present", "absent": "absent", "indeterminate": "indeterminate"},
+    "text": "Assess the lungs for emphysema. On the first line write one word: Present, Absent or Indeterminate. Then give the visual evidence in one or two sentences."},
+   {"id": "Q2", "max_new_tokens": 200, "text": "Describe any areas of abnormally low attenuation in the lungs on these images: their shape, walls, position relative to the pleura, and the image numbers. If there are none, write None."}
+  ]
+ }
+}

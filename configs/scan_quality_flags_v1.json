@@ -1,0 +1,31 @@
+{
+ "version": "scan_quality_flags_v1",
+ "created": "2026-12-21",
+ "purpose": "Scans whose lung coverage and quantitative measurements are marked UNRELIABLE until resolved (Phase 4 interim brief \u00a74). Label-independent; never derived from disease labels or model predictions.",
+ "flags": [
+  {
+   "scan": "case068_a_3",
+   "status": "unreliable: coverage and densitometry",
+   "classification": "E (other): the CT-RATE volume contains two chest acquisitions stacked head-to-foot, the lower one in reversed slice order",
+   "evidence": "docs/emphysema/30_case068_a_3_investigation.md; runs/EM15_case068a3_investigation_20261221/",
+   "detected_by": "lung_ct.emphysema.coverage.mask_reliability (two lung sets; lung extent 644 mm)",
+   "correction": "none applied. A reproducible label-independent fix would split the volume at the slice discontinuity and keep one acquisition; not done without the lead's approval",
+   "used_in": [
+    "PX04 COLIPRI and CT-CLIP score sets (481 scans)"
+   ]
+  },
+  {
+   "scan": "case059_a_2",
+   "status": "unreliable: coverage and densitometry (unresolved)",
+   "classification": "suspected B (head-foot voxel spacing): the header agrees with the CT-RATE metadata and with the sister scans, yet the lung mask spans 540 mm and the coronal view looks stretched head-to-foot. Not confirmed: the sister scans have no lung masks yet",
+   "evidence": "runs/EM15_case059a2_check/coronal.png; EM18 prepare log (mask failed reliability screen)",
+   "detected_by": "lung_ct.emphysema.coverage.mask_reliability (lung extent 540 mm > 400 mm)",
+   "correction": "none applied",
+   "used_in": [
+    "PX04 COLIPRI and CT-CLIP score sets",
+    "EM6 development set (one of 278)",
+    "EM18 feasibility set (strategies B and C skipped)"
+   ]
+  }
+ ]
+}

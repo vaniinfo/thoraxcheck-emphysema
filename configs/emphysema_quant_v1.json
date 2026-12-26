@@ -1,0 +1,29 @@
+{
+  "config_version": "emphysema_quant_v1",
+  "status": "provisional (Phase 1 pilot); engineering checks, not clinical cut-offs; not tuned on any label",
+  "thresholds_hu": [
+    -970,
+    -960,
+    -950,
+    -940,
+    -930,
+    -920,
+    -910
+  ],
+  "primary_hu": -950,
+  "secondary_hu": -910,
+  "comparison": "strict less-than (HU < threshold) for all values; at -950 also '<=' as laa950_le_pct (literature uses both wordings)",
+  "perc15_method": "numpy.percentile, method 'linear'",
+  "valid_lung": "lobe union eroded 1 voxel (6-connected) minus airway lumen dilated 1 voxel (same as evidence rows E31 / E32)",
+  "suitability": {
+    "noise_sd_limit_hu": 45,
+    "noise_source": "configs/checklist_v3_13.json noise limit for emphysema (E69, robust SD of blood in the eroded aorta)",
+    "slice_thickness_max_mm": 1.0,
+    "slice_thickness_source": "QIBA CT lung densitometry profile: reconstructed slices <= 1.0 mm (docs/emphysema/01_literature_review.md); set from the literature, not from any label or result",
+    "inflation_limits_from": "configs/checklist_v3_13.json measurements.lung_inflation (E95 / E96)",
+    "max_removed_pct_of_lung": 25.0,
+    "padding_spike_min_voxels": 1000,
+    "padding_spike_ratio": 5.0,
+    "max_outside_air_pct": 0.5
+  }
+}

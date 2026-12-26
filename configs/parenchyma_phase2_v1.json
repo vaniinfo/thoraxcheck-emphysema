@@ -1,0 +1,82 @@
+{
+  "config_version": "parenchyma_phase2_v1",
+  "created": "2026-12-25",
+  "authorised_by": "project lead, brief 'ThoraxCheck - Parenchymal Assessment Phase 2 Authorization' (Q-D1 and Q-D6 approved)",
+  "status": "FROZEN before eligibility screening and measurement. Exploratory technical comparison of measurement masks on existing CT volumes and saved masks; not clinical validation; no value is a diagnosis.",
+  "inherits": {
+    "config": "configs/parenchyma_feasibility_v1.json",
+    "unchanged": ["structures", "lobes", "methods", "exclusion_rule", "attribution_order_for_removed_voxels", "primary_hu", "comparison", "thresholds_hu", "research_criterion", "protected_sources"]
+  },
+  "phase1_results": "runs/PQ1_parenchyma_feasibility_20261224_231704 is preserved unchanged. The four PQ1 scans are re-measured in Phase 2 as part of the full frame; their Phase 2 values must equal the PQ1 values exactly (reproducibility check). They keep their PQ1 research codes.",
+  "frame": {
+    "definition": "every CT-RATE scan under data/derived/<scan>/segmentation that has ALL saved masks named in the inherited 'lobes' and 'structures' maps (counted 2026-12-24: 229 scans; 42 scans of 42 non-protected patients)",
+    "protected": "patients in any inherited protected source are removed before any other step (ids read only to exclude)",
+    "one_scan_per_patient": "seeded random scan if a non-protected patient has several (seed 20261225); none expected",
+    "not_used_for_eligibility_or_ordering": "LAA-950 or any measured value, CT-RATE report labels, reader grades, model scores, physician pages, whether a scan is near or above 15 %"
+  },
+  "eligibility_requirements": [
+    {"id": "E1_qc_record", "rule": "a QC record exists for the CT file the masks were made from: status ok, hu_valid true, laterality verified. Source: the EM3 pool row when its seg_mode is 'TotalSegmentator full'; otherwise the QC run named in the segmentation run's provenance ('qc_run')."},
+    {"id": "E2_quality_flags", "rule": "scan not listed in configs/scan_quality_flags_v2.json (flags exclude whole-lung densitometry)"},
+    {"id": "E3_ct_identity", "rule": "sha256 of the CT file equals ct_sha256 in the segmentation manifest"},
+    {"id": "E4_native_hu", "rule": "HU from the stored values with the header slope / intercept (src/lung_ct/parenchyma/hu.py); no clipping, no rescaling, no cast that changes a value; range plausible (min >= -2048, max <= 4095)"},
+    {"id": "E5_geometry", "rule": "affine axis-aligned (no oblique or sheared voxel grid), positive spacing; voxel volume = product of the column norms = |det|"},
+    {"id": "E6_masks_on_grid", "rule": "every mask has the CT shape and affine (atol 1e-3)"},
+    {"id": "E7_lung_mask_plausible", "rule": "lung_ct.emphysema.coverage.mask_reliability on the full-mode lobes: all five lobes non-empty, one lung set head-to-foot, plausible extent and volume, left lobes on the patient's left"},
+    {"id": "E8_coverage", "rule": "lung not on the first or last head-foot image (lung_ct.emphysema.quality.coverage_cut, computed on the full-mode lobes, not the stale fast-mode pool value)"},
+    {"id": "E9_structures_present", "rule": "airway lumen, pulmonary arteries and pulmonary veins each non-empty inside the lung"}
+  ],
+  "eligibility_note": "Requirements are checked in this order; the first failing requirement is recorded per scan. All scans passing every requirement are measured; there is no sampling and no stratification.",
+  "component_operations": {
+    "voxel_code_bits": {
+      "E": "outer-boundary erosion: lung voxel removed by binary_erosion(lung, 1 iteration, 6-connected)",
+      "L": "airway lumen as segmented (lung_vessels/lung_airways)",
+      "R": "frozen dilation ring: binary_dilation(airway lumen, 1 iteration) minus the lumen",
+      "W": "airway wall as segmented (lung_vessels/lung_airways_wall)",
+      "Ar": "pulmonary arteries as segmented",
+      "V": "pulmonary veins as segmented",
+      "M": "trachea | aorta | heart as segmented"
+    },
+    "rule": "every lung voxel gets a 7-bit code; a mask operation set S keeps the lung voxels whose code shares no bit with S. All comparisons below are exact counts from one table per scan (code x lobe -> voxels, voxels < -950, voxels < -910, voxels <= -950, sum of HU).",
+    "named_sets": {
+      "A_lung": [],
+      "erosion_only": ["E"],
+      "airway_lumen_only": ["L"],
+      "airway_lumen_dilated_frozen_only": ["L", "R"],
+      "airway_wall_only": ["W"],
+      "airway_lumen_and_wall": ["L", "W"],
+      "arteries_only": ["Ar"],
+      "veins_only": ["V"],
+      "vessels_only": ["Ar", "V"],
+      "mediastinal_only": ["M"],
+      "airway_and_vessels": ["L", "W", "Ar", "V"],
+      "C_parenchyma": ["L", "W", "Ar", "V", "M"],
+      "B_frozen": ["E", "L", "R"],
+      "B_plus_wall": ["E", "L", "R", "W"],
+      "B_plus_vessels": ["E", "L", "R", "Ar", "V"],
+      "erosion_plus_vessels": ["E", "Ar", "V"],
+      "D_frozen_plus_exclusions": ["E", "L", "R", "W", "Ar", "V", "M"]
+    },
+    "method_equivalence_checks": "A_lung, B_frozen, C_parenchyma and D_frozen_plus_exclusions must give exactly the voxel counts and LAA-950 of methods A-D (src/lung_ct/parenchyma/methods.py); B must equal densitometry.measure.",
+    "contribution": {
+      "single_operation_effect": "LAA-950(A with only that operation) - LAA-950(A)",
+      "sequential_paths": ["A -> +E -> +L,R (=B) -> +W -> +Ar,V -> +M (=D)", "A -> +L,W -> +Ar,V -> +M (=C) -> +E,R (=D)"],
+      "shapley": "order-independent share of each operation group in the total change (average over all orderings of the marginal change in LAA-950); exact, adds up to the total. A->D players: E, (L,R), W, Ar, V, M. A->C players: L, W, Ar, V, M. B->D players: W, Ar, V, M.",
+      "interaction": "total change minus the sum of single-operation effects"
+    }
+  },
+  "statistics": {
+    "unit": "scan (one per patient)",
+    "per_comparison": "absolute difference (percentage points) and relative difference (% of the reference value), whole lung and per lobe",
+    "summary": "n, median, IQR, min, max, number of scans with an increase / decrease / no change",
+    "paired_ci": "95 % CI of the mean paired difference (t distribution) and of the median paired difference (percentile bootstrap, 10000 resamples of scans, seed 20261225). Wilcoxon signed-rank p-value reported descriptively only; no hypothesis is tested and no multiplicity correction is applied (exploratory).",
+    "classification": "research criterion LAA-950 > 15 % per method; agreement table for every method pair (counts, percent agreement; Cohen's kappa only when both classes occur under both methods)",
+    "near_threshold": "a scan is near the criterion when its whole-lung LAA-950 is within 13.0-17.0 % under ANY method (band fixed here, before measurement); all such scans are reported (by research code); the cohort is not expanded to find more",
+    "projection": "the band of method-B values that would cross 15 % under method D, from the observed range of relative change D vs B, is reported as an arithmetic projection, labelled as such, not as an observation",
+    "subgroups": "kernel class (soft / sharp), z spacing (<= 1.0 / > 1.0 mm), manufacturer: medians and IQR of the D-B and C-A differences, only for groups with n >= 5; descriptive, no tests"
+  },
+  "execution": {
+    "processes": "up to 3 worker processes at below-normal priority (other projects' training jobs share the CPU)",
+    "outputs": "runs/PQ2_parenchyma_existing_masks_<time>/ ; patient ids only in _study_team_only/",
+    "codes": "PQ1 codes kept for the four PQ1 scans; other scans get new random PQ-xx codes (seed 20261225) not used in PQ1"
+  }
+}

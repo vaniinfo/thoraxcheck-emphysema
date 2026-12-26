@@ -1,0 +1,7 @@
+{
+ "_comment": "EXAMPLE with synthetic ids. The real map is config/case_ids.local.json (git-ignored, restricted; from the project lead).",
+ "cases": {"case001": "valid_90001", "case002": "valid_90002"},
+ "reader_reference": {"case001_a_1": "reader: absent"},
+  "pilot_historical_assessment": "text for the study team only",
+  "qct_demo_roles": {"case001_a_1": ["role", "text shown on the demonstration page"]}
+}

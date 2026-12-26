@@ -1,0 +1,108 @@
+# Code ownership and third-party licence inventory
+
+*2026-12-25, made during the extraction (decision D7: the repository stays private, with no licence granted until this inventory is reviewed). Sources:*
+- *the lung_ct model / dataset register `docs/emphysema/02b_model_dataset_register.csv` (licences as recorded there; re-check before any distribution);*
+- *installed package metadata (read with `importlib.metadata` from the lung_ct core and model environments on 2026-12-25).*
+
+## 1. Code in this repository
+
+| Item | Finding | Open point |
+|---|---|---|
+| 197 Python files copied from lung_ct (scripts, `src/lung_ct`, tests) | written in the lung_ct project. No file carries a third-party copyright line, licence header or "adapted from / copied from / ported from" note (search of all copied `.py` files; the 6 hits refer to the project's own runs or scripts) | The absence of a marker is not proof of authorship. CT-CLIP parts: reviewed, see section 5. Still to review: the browser test harness (`scripts/test_canvas_viewer.py`, DevTools protocol, stdlib only) |
+| lung_ct licence | **lung_ct has no LICENSE file** | The owner of the project code decides the licence (D7). Until then: private, all rights reserved by the owner |
+| New files (`scripts/_paths.py`, `link_external_data.py`, `privacy_audit.py`, `tools/migration/*`, `tests/isolation/*`, docs) | written during the extraction | same owner |
+| Third-party source code vendored | **none**. Model code (CT-CLIP, COLIPRI, TotalSegmentator, NV-Segment-CT, MedGemma, NV-Reason-CT) is used from external environments. NiiVue 0.69.0 (BSD-2-Clause), which two page builders embed, is not in the repository either. Adapted code: section 5 | keep external |
+
+## 2. Models (weights and code stay outside the repository)
+
+| Model | Licence (register 02b) | Use here |
+|---|---|---|
+| CT-CLIP (and CT-CHAT) | CC BY-NC-SA 4.0 (all repository elements); access requires accepting the CT-RATE terms | external package `ct_clip`; scores in earlier runs |
+| COLIPRI | MIT; model card: research purposes only, not clinical practice | external package `colipri` 0.1.3 |
+| MedGemma 1.5 4B | Health AI Developer Foundations terms of use (gated) | external weights |
+| NV-Reason-CT | OpenMDW-1.1 (per card; **full terms not reviewed**); research / education only | external weights |
+| NV-Segment-CT (VISTA3D) | NVIDIA Open Model License (weights); Apache-2.0 (code) | external |
+| TotalSegmentator 2.18.0 | Apache-2.0 (package); tasks used: `total`, `lung_vessels`. `heartchambers_highres` (commercial licence) not used | external environment; masks already saved |
+
+## 3. Datasets
+
+| Dataset | Licence (register 02b) | Consequence |
+|---|---|---|
+| CT-RATE | CC BY-NC-SA 4.0; gated; research / education only; no redistribution; no re-identification | no images, volumes, masks, per-scan values or scan identifiers in Git; anything derived and shared carries NC-SA terms |
+| PatchChestCT | per its terms (`docs/history`, lung_ct data docs) | listed by the Cohort C exposure audit only |
+| COPDGene, SPIROMICS, LTRC, MESA | controlled access | not used (governance documents only) |
+| LIDC-IDRI, NLST, other TCIA collections | CC BY 3.0 / 4.0 plus TCIA policy (per collection) | not used here; candidate public DICOM sets (`docs/parenchyma/36`), not downloaded |
+
+A public dataset does not by itself permit redistribution of derived per-scan values. Any such use is decided under D5.
+
+## 4. Python packages (core environment, pinned in `pyproject.toml`)
+
+| Package | Version | Licence (package metadata) |
+|---|---|---|
+| numpy | 2.4.6 | BSD-3-Clause (and bundled 0BSD / MIT / Zlib / CC0 parts) |
+| scipy | 1.17.1 | BSD |
+| nibabel | 5.4.2 | MIT |
+| SimpleITK | 2.5.7 | Apache-2.0 |
+| pydicom | 3.0.2 | MIT |
+| scikit-image | 0.26.0 | BSD |
+| pandas | 3.1.1 | BSD-3-Clause |
+| matplotlib | 3.11.2 | matplotlib licence (PSF-based) |
+| pillow | 13.0.0 | MIT-CMU |
+| pytest (tests) | 9.2.0 | MIT |
+
+Model environments (external, not installed here): torch 2.6.0 (BSD-3-Clause), transformers (Apache-2.0), accelerate (Apache-2.0), huggingface_hub (Apache-2.0), torchio 1.2.1 (Apache-2.0), nnunetv2 2.8.1 (Apache-2.0), TotalSegmentator 2.18.0 (Apache-2.0), colipri 0.1.3 (licence not in package metadata; MIT per register).
+
+Transitive dependencies and `wheel`, as installed in this repository's `.venv` on 2026-12-25 (licence from package metadata):
+
+| Package | Version | Licence |
+|---|---|---|
+| colorama | 0.4.6 | BSD License |
+| contourpy | 1.3.3 | BSD License |
+| cycler | 0.12.1 | BSD License |
+| fonttools | 4.69.1 | MIT |
+| ImageIO | 2.39.0 | BSD-2-Clause |
+| importlib_resources | 7.1.0 | Apache-2.0 |
+| iniconfig | 2.3.1 | MIT |
+| kiwisolver | 1.5.1 | BSD License |
+| lazy-loader | 0.6 | BSD-3-Clause |
+| networkx | 3.6.1 | BSD-3-Clause |
+| packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
+| pluggy | 1.7.0 | MIT License |
+| Pygments | 2.21.1 | BSD-2-Clause |
+| pyparsing | 3.3.4 | MIT |
+| python-dateutil | 4.0.0 | BSD-3-Clause |
+| tifffile | 2026.3.3 | BSD-3-Clause |
+| typing_extensions | 4.16.0 | PSF-2.0 |
+| tzdata | 2026.6 | Apache-2.0 |
+| wheel | 0.48.0 | MIT |
+
+## 5. CT-CLIP provenance review (2026-12-25)
+
+Compared with the upstream source at commit `a2a155c601987820433c01db69b64d701d3d229d`.
+
+| Our code | Upstream | Relation |
+|---|---|---|
+| `run_ctclip.py` `to_tensor`; the scaled variant in `emphysema_preproc_experiments.py` | `scripts/data_inference_nii.py` `nii_img_to_tensor` | **adapted**: same steps and constants, rewritten; changes: HU input, spacing from the header, resampling call |
+| `ImageLatentsClassifier` in `run_ctclip.py` and `ctclip_runner_check.py` | `scripts/ct_lipro_inference.py` | **adapted**: same class and layer names (needed to load the checkpoint), shortened |
+| Model construction in `run_ctclip.py`, `emphysema_clip_scores.py`, `ctclip_runner_check.py`; label list | `scripts/zero_shot.py` and others | **adapted**: published settings and label order |
+| `ctclip_fetch.py`, `src/lung_ct/emphysema/coverage.py`, other callers | — | own code; no upstream code found |
+
+No upstream file is copied into the repository.
+
+**The four things are licensed separately:**
+
+| Item | Terms | Consequence |
+|---|---|---|
+| Source code | The upstream README releases "all elements of CT-CLIP" under CC BY-NC-SA 4.0. The upstream repository has no separate LICENSE file | Copying and adapting for non-commercial use is permitted. Sharing requires attribution, a note of changes and the same licence |
+| Model weights | On the gated CT-RATE page, CC BY-NC-SA 4.0 plus the access terms | not in the repository; each user accepts the terms |
+| Training data (CT-RATE training split) | gated; no redistribution | never used or stored here |
+| Research data (CT-RATE validation split) | the same terms | external, read-only; nothing from it in Git |
+
+**Conclusion:** the licence itself, not the fact that the repository is private, permits storing the adapted parts here for
+non-commercial research. The four files carry an attribution notice. This is a technical review, not legal advice.
+
+**Restrictions that remain:**
+- No distribution, including a push that gives others access, until the lead has resolved the licensing questions (D7).
+- Shared copies of the adapted parts must stay CC BY-NC-SA 4.0. They cannot be put under a permissive or commercial licence.
+  If the project needs one, these parts must be removed or rewritten independently.
+- The CT-CLIP scripts do not run without the external package and weights.

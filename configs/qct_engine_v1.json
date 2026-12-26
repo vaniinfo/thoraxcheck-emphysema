@@ -1,0 +1,29 @@
+{
+ "config_id": "qct_engine_v1",
+ "engine_version": "1.0.0",
+ "frozen": "2026-12-25, before the regression run against PQ2_parenchyma_existing_masks_20261225_074000",
+ "purpose": "Versioned QCT engine settings that reproduce the Phase 2 definitions (methods A-D). Research measurement only; not a diagnosis.",
+ "thresholds_hu": [-950, -910],
+ "primary_threshold_hu": -950,
+ "comparison": "strict: HU < threshold (LAA); HU <= -950 reported separately as laa_le_primary_pct",
+ "percentile": 15,
+ "percentile_method": "linear",
+ "histogram": {"lo_hu": -1100, "hi_hu": 200, "width_hu": 10, "bins": "half-open [lo + i*w, lo + (i+1)*w); below lo and >= hi counted separately"},
+ "lung_erosion": {"iterations": 1, "connectivity": 1, "border": "array border counts as outside (scipy border_value 0)",
+                  "physical_note": "one 6-connected step removes one voxel layer: spacing_x, spacing_y, spacing_z mm along the three axes (anisotropic on thick-slice scans)"},
+ "airway_dilation": {"iterations": 1, "connectivity": 1},
+ "methods": {
+  "A": {"label": "whole segmented lung", "erode": false, "remove_dilated_lumen": false, "exclude": []},
+  "B": {"label": "frozen Phase 1 valid lung (erosion + dilated airway lumen removed)", "erode": true, "remove_dilated_lumen": true, "exclude": []},
+  "C": {"label": "lung minus segmented airways, vessels and mediastinal structures", "erode": false, "remove_dilated_lumen": false,
+        "exclude": ["airway_lumen", "airway_wall", "pulmonary_arteries", "pulmonary_veins", "trachea", "aorta", "heart"]},
+  "D": {"label": "B minus segmented airways, vessels and mediastinal structures", "erode": true, "remove_dilated_lumen": true,
+        "exclude": ["airway_lumen", "airway_wall", "pulmonary_arteries", "pulmonary_veins", "trachea", "aorta", "heart"]}
+ },
+ "attribution_order": ["erosion", "airway", "vessel", "mediastinal"],
+ "hu_range": {"min": -2048, "max": 4095, "note": "outside this range the scan is 'failed' (not treated as native HU); see the Phase 3 addendum rules for reviewed exceptions"},
+ "geometry": {"affine_atol": 0.0001, "mask_affine_atol": 0.001, "oblique": "not supported (failed)"},
+ "min_region_voxels": 1,
+ "research_criterion": {"id": "clinical_lead_proposal_laa950_gt_15pct", "operator": ">", "value_pct": 15.0,
+                        "applies_to": "whole lung only; proposed research criterion, not validated, not applied to lobes"}
+}

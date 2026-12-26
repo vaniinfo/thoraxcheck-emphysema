@@ -1,0 +1,120 @@
+{
+ "config_id": "emphysema_active_pipeline_v1_1",
+ "created": "2026-12-21",
+ "source": "Phase 4 brief sections 1, 12, 13, 15 (project lead) + Phase 4 interim brief §6 (model input coverage flag)",
+ "rule": "Only components with status 'active' or 'active_comparator' may produce outputs of the active emphysema assessment. Every output is a research output; none is a diagnosis, a validated severity grade or a validated subtype.",
+ "components": [
+  {
+   "order": 1,
+   "name": "CT acquisition and segmentation QA",
+   "status": "active",
+   "code": "src/lung_ct/qc, src/lung_ct/emphysema/quality.py"
+  },
+  {
+   "order": 2,
+   "name": "Quantitative CT densitometry (LAA-950, LAA-910, Perc15, MLA, volumes)",
+   "status": "active",
+   "code": "src/lung_ct/emphysema/densitometry.py",
+   "note": "reconstruction-sensitive (EM5b, EM7); not an emphysema diagnosis"
+  },
+  {
+   "order": 3,
+   "name": "COLIPRI presence score",
+   "status": "active_candidate",
+   "config": "configs/colipri_ct_v1.json + configs/emphysema_clip_prompts_v1.json (ens_embed)",
+   "note": "leading presence-detection candidate on exploratory report-label AUROC; uncalibrated similarity; not validated"
+  },
+  {
+   "order": 4,
+   "name": "CT-CLIP presence score",
+   "status": "active_comparator",
+   "config": "configs/emphysema_clip_prompts_v1.json (ens_embed)",
+   "note": "comparative baseline"
+  },
+  {
+   "order": 5,
+   "name": "NV-Reason-CT presence answer",
+   "status": "experimental_comparator",
+   "config": "configs/emphysema_lvlm_probe_v1.json prompt P2",
+   "active_output_schema": [
+    "present",
+    "absent",
+    "indeterminate",
+    "invalid_response"
+   ],
+   "active_output_also": "model limitations text; raw cross-prompt contradiction flag (reported, never resolved)",
+   "removed_from_active": [
+    "P7 severity grade",
+    "P4 subtype",
+    "P5 distribution"
+   ],
+   "note": "raw outputs of every prompt are kept in run folders for reproducibility; not clinically validated; to be evaluated for incremental value against COLIPRI, CT-CLIP, LAA-950 and Perc15"
+  },
+  {
+   "order": 6,
+   "name": "Claim-specific evidence assessment (checklist v3_14 row E31)",
+   "status": "active",
+   "config": "configs/checklist_v3_14.json",
+   "note": "measurement shown beside the answer, decides_answer false; legacy 6 % rule not used"
+  },
+  {
+   "order": 7,
+   "name": "Physician review (form v1.1)",
+   "status": "active",
+   "config": "configs/emphysema_review_form_v1_1.json"
+  }
+ ],
+ "experimental_not_supported": [
+  {
+   "name": "MedGemma 1.5 4B emphysema assessment",
+   "status": "EXPERIMENTAL — NOT SUPPORTED FOR ACTIVE ASSESSMENT",
+   "configs": [
+    "configs/emphysema_lvlm_probe_v1.json (model medgemma)",
+    "configs/emphysema_lvlm_phase3_v1.json (PX06, PX07)"
+   ],
+   "evidence": "PX05, PX06, PX07: the evaluated configuration did not demonstrate useful emphysema detection or morphological characterisation under the tested conditions",
+   "scope": "emphysema only; MedGemma stays available for other lung CT research (configs/medgemma_ct_v1.json)",
+   "guard": "scripts/emphysema_lvlm_probe.py medgemma and scripts/emphysema_lvlm_phase3.py px06 / px06-prep / px07 refuse to run without --experimental"
+  },
+  {
+   "name": "Automated severity and subtype outputs (any model)",
+   "status": "EXPERIMENTAL — NOT SUPPORTED FOR ACTIVE ASSESSMENT"
+  },
+  {
+   "name": "Regional morphology and evidence-guided slice selection",
+   "status": "experimental research capability, not a validated feature"
+  }
+ ],
+ "not_allowed": [
+  "an integrated diagnostic confidence score (not calibrated or validated)"
+ ],
+ "supersedes": "emphysema_active_pipeline_v1 (kept unchanged)",
+ "model_input_coverage_flag": {
+  "module": "lung_ct.emphysema.coverage.coverage_flag",
+  "applies_to": [
+   "COLIPRI presence score",
+   "CT-CLIP presence score",
+   "NV-Reason-CT presence answer"
+  ],
+  "separate_from": "CT acquisition and segmentation QA / CT suitability for densitometry",
+  "statuses": {
+   "adequate": "reliable lung mask, lung not cut by the original scan, whole lung and every lobe in the complete or near-complete exploratory band (>= 99 %)",
+   "partial": "whole lung or a lobe below 99 % inside the model input; the output describes part of the lung only and carries the limitation text",
+   "unknown": "no usable lung mask or no model window; coverage is NOT assumed adequate",
+   "invalid_mask": "the lung mask fails the label-independent reliability screen (e.g. two lung sets, extent > 400 mm, missing lobes, laterality, implausible volume)",
+   "incomplete_acquisition": "lung reaches the first/last image or the in-plane field-of-view edge of the original scan"
+  },
+  "bands_exploratory": {
+   "complete": ">= 99.9 %",
+   "near_complete": "99-99.9 %",
+   "partial_minor": "90-99 %",
+   "partial_major": "< 90 %"
+  },
+  "rules": [
+   "A model output with status other than adequate is never presented as a whole-lung assessment without its limitation text.",
+   "Coverage percentages are not confidence scores and are not combined with model scores.",
+   "Bands are descriptive and exploratory, not validated acceptance thresholds; no diagnostic threshold is attached.",
+   "Original model preprocessing is unchanged; the flag reports, it does not alter inputs."
+  ]
+ }
+}

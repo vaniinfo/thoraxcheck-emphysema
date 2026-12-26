@@ -1,0 +1,72 @@
+# Decisions register — ThoraxCheck Emphysema
+
+The project lead decides; this file records it. Each entry gives the decision, its date and source, and
+what was done. Open items say exactly what is being asked, and what interim state the repository is in
+until it is answered. Nothing here is irreversible until it is decided.
+
+## Decided (project lead, 2026-12-25, "Phase 0 Approval and Repository Extraction")
+
+| # | Decision | What was done |
+|---|---|---|
+| D1 | Destination `<repo>` approved | Local extraction done here |
+| D2 | Keep the Python package name `lung_ct` | `src/lung_ct/` copied unchanged; frozen file hashes stay valid |
+| D3 | Flat `scripts/` with a component index | `scripts/INDEX.md` groups every script by component |
+| D4 | Do not commit scan identifiers or restricted scan-specific references without reviewing their permitted use; do not rely on removing ids before a later push (they stay in Git history); keep the scan-specific mappings in ignored local manifests or approved external archives | 77 files that contain scan ids or reader names are listed in the `D4` block of `.gitignore`. They stay in the working tree for local use and are not committable until reviewed (see O-5) |
+| D5 | Only reviewed aggregate results in Git; individual-level results and restricted cohort manifests stay outside | No results copied into the repository. `runs/`, `data/`, `local/` are git-ignored |
+| D6 | Reference existing run outputs in place through configurable read-only paths; do not duplicate the 37.1 GB | `config/paths.local.toml` + `scripts/link_external_data.py` (Windows directory junctions; Cohort C runs and `runs/test_logs` are never linked) |
+| D7 | Repository stays private; no open-source licence yet; complete the code ownership and third-party licence inventory first | No LICENSE file; `THIRD_PARTY.md` holds the inventory (first version) |
+
+## Decided (project lead, 2026-12-25, "New Repository Session Initialization")
+
+These answer the questions in the two tables below, which are kept as the record of what was asked and
+of the interim state at that time.
+
+| # | Decision |
+|---|---|
+| D8 | Independent `.venv` inside this repository |
+| D9 | Preserve the frozen blinded physician viewer, separately |
+| D10 | Fresh Git history; the lung_ct history is not imported. The final inventory needs the lead's approval before any commit |
+| D11 | The original lung_ct repository stays unchanged |
+| O-1 | Install the pinned Python dependencies from PyPI: approved |
+| O-2 | Real-DICOM downloads deferred until a specific validation dataset selection is approved |
+| O-3 | Aggregate research results are reviewed before they enter Git |
+| O-4 | Code licensing deferred until the ownership and third-party licence review |
+| O-5 | All 77 held-out files stay excluded from Git pending individual review |
+| O-5a | (Final Migration Remediation) The held files are reviewed one by one: ids replaced by labels, originals kept locally. Result: `docs/migration/held_file_review.csv` |
+| O-6 | The v1.10–v1.14 rebuild differences are accepted and documented (`docs/migration/MIGRATION_REPORT.md` §8). The frozen builder and archived pages are not modified |
+
+## Decided (project lead, 2026-12-25, "Final Git Approval")
+
+| # | Decision | What was done |
+|---|---|---|
+| D12 | Extraction, independent environment, privacy remediation and clean clone accepted; first local commit approved after the final checks. No remote, no push | `docs/migration/MIGRATION_REPORT.md` §14 |
+| D13 | Limited, non-identifying individual-scan examples may stay in research documents. Not allowed: scan ids, patient-level tables, individual physician responses, restricted report content, identifying mappings, detailed attribute combinations | Documents and configs reviewed; originals in local provenance |
+| D14 | Sanitised successor of the frozen blinded viewer builder | `docs/BLINDED_VIEWER_VERSIONS.md` |
+| D15 | No open-source licence; CT-CLIP provenance reviewed before the commit; no remote distribution until licensing is resolved | `THIRD_PARTY.md` section 5 |
+
+## Outstanding — questions as asked (answered above)
+
+| # | Exact question | Recommendation (Phase 0) | Interim state now (reversible) |
+|---|---|---|---|
+| D8 | May the new core virtual environment live on D: inside the repository folder (`.venv/`, git-ignored)? | yes | A `.venv/` was created there (Python 3.11.8, standard library only). It can be deleted without loss |
+| D9 | Include the blinded physician viewer (RS01 general-findings chain: `build_blinded_viewer.py`, `viewer_v8.py` and helpers) in this repository as a separate frozen component? | include, frozen, separate | The files were copied (hashes equal the recorded ones) and are listed under "Frozen blinded viewer chain" in `scripts/INDEX.md`. Removing them is a file delete; nothing depends on them outside that chain |
+| D10 | Git history: start a fresh repository with a provenance manifest (source path + sha256 for every copied file), or try to extract lung_ct history? | fresh + provenance manifest | **No `git init` has been run.** The provenance manifest exists locally (`local/migration/copy_outcomes*.csv`) and an id-masked copy is in `docs/migration/` |
+| D11 | What happens to lung_ct afterwards: leave it unchanged, with only a STATUS line pointing to this repository? | leave it as it is; one STATUS line, with approval | **lung_ct has not been changed.** No STATUS line was added |
+
+## Raised during the extraction — questions as asked (answered above)
+
+| # | Exact question | Why it is needed |
+|---|---|---|
+| O-1 | Approve a PyPI download into this repository's `.venv`: numpy 2.4.6, scipy 1.17.1, nibabel 5.4.2, SimpleITK 2.5.7, pydicom 3.0.2, scikit-image 0.26.0, pandas 3.1.1, matplotlib 3.11.2, pillow 13.0.0, pytest 9.2.0, plus `wheel` (needed for the editable install with setuptools 65). The browser tests need no package: they drive the installed Microsoft Edge through the standard library (`scripts/test_canvas_viewer.py`) | Until then, third-party packages are borrowed read-only from the lung_ct environment through `PYTHONPATH` (an interim, documented arrangement). `tests/isolation/test_no_borrowed_third_party_packages` fails on purpose while this lasts |
+| O-2 | Approve the dataset selection for real-DICOM validation (local LIDC data, which is PAUSED; or a download of about 15 public series, doc `docs/parenchyma/36`) | DICOM loader has only synthetic tests. No download made |
+| O-3 | Which aggregate, id-free results may enter `results/` (D5 list) | `results/` not created |
+| O-4 | Licence for the repository code when D7 is revisited | Inventory first (`THIRD_PARTY.md`; open item: provenance of the CT-CLIP model-loading code) |
+| O-6 | Earlier viewer versions v1.10–v1.14 no longer rebuild byte-identically (with this builder or with lung_ct's): the shared builder now wraps toolbar labels in `<span class="lng">` (added with v1.15). Should the builder keep the earlier toolbar text per version? The builder is frozen (v1.15 freeze record), so this needs your decision. Alternative: record the gap and leave everything unchanged | The archived historical pages are unchanged and stay the reference; after unwrapping the spans, the rebuilds are byte-identical (`docs/migration/MIGRATION_REPORT.md` §8). v1.15 rebuilds are byte-identical |
+| O-5 | Review of the 77 D4-listed files (68 initially + 9 supplement configs): for each, keep out of Git permanently, keep only in an approved external archive, or make a research-code copy | They cannot be in the first commit until reviewed |
+
+## Rules that are not decisions (carried from lung_ct)
+
+Frozen items stay frozen: QCT engine 1.0.0, viewer page type v1.15 and its measurement definitions
+(no features unless an actual human usability test finds a problem), earlier viewer versions v1.10–v1.14,
+the blinded viewer. Human QA (38 anatomical rows) and usability (31 items) stay PENDING until real
+review. The 15 % whole-lung LAA-950 criterion is a proposed research criterion only.

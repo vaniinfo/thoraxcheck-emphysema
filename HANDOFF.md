@@ -1,0 +1,92 @@
+# Handoff — ThoraxCheck Emphysema
+
+For the next person or agent who picks up this repository. Read `CLAUDE.md` (rules), then this file,
+then `STATUS.md`, `DECISIONS.md` and `NEXT_STEPS.md`.
+
+## What this repository is
+
+The emphysema and quantitative-parenchyma research workstream, taken out of the lung_ct (ThoraxCheck)
+repository on 2026-12-25. The extraction was a local copy: lung_ct and its results were not changed,
+and lung_ct stays the archive of the historical run outputs. The migration ended with the first local commit
+(`docs/migration/MIGRATION_REPORT.md` §14); work from here on is research, not restructuring. Research workstreams R01–R05 are described
+in `RESEARCH_TOPICS.md`. They are research questions, not committed publications.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Python package (name kept as `lung_ct`, decision D2) | `src/lung_ct/` |
+| Scripts (flat, D3) and the component index | `scripts/`, `scripts/INDEX.md` |
+| Configs used by the code | `configs/` |
+| Local paths (git-ignored) and the safe example | `config/paths.local.toml`, `config/paths.example.toml` |
+| Research documents, including negative findings and limitations | `docs/emphysema/`, `docs/parenchyma/`, `docs/manuscript_emphysema/`, `docs/prompt_tests/` |
+| lung_ct history needed for context (verbatim extracts) | `docs/history/` |
+| Migration record (id-masked) | `docs/migration/` |
+| Migration and isolation tools | `tools/migration/` |
+| Tests (unit, integration, synthetic DICOM, isolation) | `tests/` |
+
+## Setting up on this machine
+
+1. `config/paths.local.toml` already exists. On another machine, copy `config/paths.example.toml` to
+   it and fill in the paths.
+2. `python scripts/link_external_data.py` creates read-only Windows directory junctions:
+   `data/derived`, `data/raw/ct_rate` and the selected `runs/<name>` folders from the lung_ct archive.
+   Folders whose names contain "cohortC", and the archive's `runs/test_logs`, are never linked.
+3. Environment: this repository's own `.venv/` (Python 3.11.8, approved in DECISIONS D8 / O-1). To create it:
+   ```
+   python -m venv .venv
+   .venv/Scripts/python.exe -m pip install wheel
+   .venv/Scripts/python.exe -m pip install --no-build-isolation -e .[test]
+   .venv/Scripts/python.exe -m pytest -q
+   ```
+   Do not set `PYTHONPATH` or `THORAXCHECK_INTERIM_SITE_PACKAGES`; nothing is borrowed from the lung_ct
+   environment any more. `tests/isolation/` checks this and all 4 tests must pass.
+   VS Code uses this interpreter through `.vscode/settings.json`.
+4. To prove a script runs only this repository's code:
+   `.venv/Scripts/python.exe tools/migration/run_guarded.py <report.json> scripts/<script>.py <args>`.
+   It exits with 3 if any module was loaded from the lung_ct source tree.
+
+5. Case labels, the restricted case-id map and what each experiment needs: `docs/SETUP_AND_DATA_REQUIREMENTS.md`.
+   `python scripts/check_setup.py` reports what can run here.
+
+## Frozen items (do not edit; rebuild checks compare hashes)
+
+- QCT engine 1.0.0 (`src/lung_ct/qct/`) and its regression check `scripts/qct_engine_regression.py`.
+- Viewer page type v1.15 (`scripts/parenchyma_viewer_assets_v1_15.py`) and its measurement definitions
+  (freeze record: archive run `PV9_…/FREEZE_v1.15.json`). Earlier page versions v1.10–v1.14 have their own
+  frozen asset files.
+- The historical QCT computation in `src/lung_ct/emphysema/densitometry.py` (the 33-scan analysis).
+- The blinded physician viewer chain: `scripts/viewer_v8.py` and the builder. The frozen builder
+  `build_blinded_viewer.py` is in the restricted local archive. Git has the code-identical successor
+  `scripts/build_blinded_viewer_v2s1.py` (`docs/BLINDED_VIEWER_VERSIONS.md`).
+- If a rebuild differs, report the difference. Never edit a frozen file to make a comparison pass.
+
+## Two analyses that must stay separate
+
+- **33-scan analysis:** archive run `PQ2_parenchyma_existing_masks_20261225_074000`.
+- **5-scan addendum:** archive run `PQ3A_addendum_20261225_144650`, made after the exclusion review
+  `PQ3_exclusion_review_20261225_142435`.
+Do not pool them in a table or a statistic unless a document states that it is pooled and why.
+
+## Unresolved historical documentation references (not implemented; do not invent them)
+
+Earlier documents refer to these files. None of them is in the lung_ct working tree or anywhere in its Git history (checked 2026-12-25):
+
+| Referenced file | Status |
+|---|---|
+| `scripts/emphysema_cohortC_eval.py` | missing; Cohort C evaluation is protected and not run |
+| `src/lung_ct/parenchyma/dicom_series.py` | missing; the DICOM loader is at `src/lung_ct/ingest/dicom_series.py` (the reference is probably to this file, but that is not confirmed) |
+| `src/lung_ct/emphysema/evidence.py` | missing; no implementation found |
+
+## Restrictions (summary; full text in CLAUDE.md)
+
+No Cohort C access; no downloads without approval; no new segmentation, inference, training or experiments
+without approval; no CT images, masks or reports sent to any online service; nothing sent to physicians;
+no push or remote until the lead approves it (D12, D15). Before each commit: stage files by name, not with
+`git add .`, and run `python scripts/privacy_audit.py` (0 errors). Reader names never go in
+repository files.
+
+## Pending human work
+
+- Anatomical QA: 38 rows PENDING. Usability checklist: 31 items NOT TESTED.
+- Physician demonstration package (archive run `PD4_…`) is NOT SENT.

@@ -1,0 +1,154 @@
+{
+  "config_version": "parenchyma_feasibility_v1",
+  "created": "2026-12-24",
+  "status": "FROZEN before selection and measurement. Exploratory technical feasibility comparison of measurement masks; not clinical validation; no value is a diagnosis.",
+  "frozen_methodology_unchanged": "Method B calls src/lung_ct/emphysema/densitometry.py (configs/emphysema_quant_v1.json) unchanged; the run checks that its own method-B values equal densitometry.measure() exactly.",
+  "segmentation_source": "saved TotalSegmentator 2.18.0 masks under data/derived/<scan>/segmentation (task 'total' roi_subset, task 'lung_vessels' = Dataset117 airways / airway wall / arteries / veins). No new segmentation.",
+  "structures": {
+    "airway_lumen": "lung_vessels/lung_airways",
+    "airway_wall": "lung_vessels/lung_airways_wall",
+    "pulmonary_arteries": "lung_vessels/lung_arteries",
+    "pulmonary_veins": "lung_vessels/lung_veins",
+    "trachea": "total/trachea",
+    "aorta": "total/aorta",
+    "heart": "total/heart"
+  },
+  "lobes": {
+    "RUL": "total/lung_upper_lobe_right",
+    "RML": "total/lung_middle_lobe_right",
+    "RLL": "total/lung_lower_lobe_right",
+    "LUL": "total/lung_upper_lobe_left",
+    "LLL": "total/lung_lower_lobe_left"
+  },
+  "methods": {
+    "A": "lung = union of the 5 lobe masks (overlapping voxel kept by the first lobe in RUL,RML,RLL,LUL,LLL order, as densitometry.py); no erosion, no exclusion",
+    "B": "FROZEN: binary_erosion(lung, 1 iteration, 6-connected) minus binary_dilation(airway_lumen, 1 iteration) = densitometry.measure 'valid lung'",
+    "C": "lung minus X, where X = airway_lumen | airway_wall | pulmonary_arteries | pulmonary_veins | trachea | aorta | heart (each as segmented, no dilation); no erosion",
+    "D": "B minus X (frozen erosion and dilated-lumen exclusion retained; airway wall, vessels and mediastinal structures additionally removed)"
+  },
+  "exclusion_rule": "Voxels are removed only where an anatomical segmentation mask (or the frozen erosion / dilation) says so. No voxel is removed because of its HU value.",
+  "attribution_order_for_removed_voxels": [
+    "erosion",
+    "airway",
+    "vessel",
+    "mediastinal"
+  ],
+  "attribution_note": "Each removed voxel is attributed to the first category in this order that contains it, so the categories add up exactly to the removed total; raw structure volumes inside the lung and the airway-vessel overlap are reported separately.",
+  "primary_hu": -950,
+  "comparison": "strict less-than (HU < -950), as the frozen method",
+  "thresholds_hu": [
+    -950,
+    -910
+  ],
+  "research_criterion": {
+    "id": "clinical_lead_proposal_laa950_gt_15pct",
+    "metric": "whole-lung LAA-950 (%)",
+    "operator": ">",
+    "value_pct": 15.0,
+    "status": "proposed research classification from the clinical lead; NOT a validated clinical or diagnostic threshold; reported per method; physician confirmation needed on whether it is meant for conventional (A/B) or vessel-excluded (C/D) measurement"
+  },
+  "selection": {
+    "n_max": 6,
+    "seed": 20261224,
+    "frame": "runs/EM3_cohort_pool_20261221_120948/pool_measurements.csv",
+    "frame_filters": {
+      "seg_mode_startswith": "TotalSegmentator full",
+      "qc_status": "ok",
+      "hu_valid": "True",
+      "laterality_verified": "True",
+      "coverage_cut": "False",
+      "lobes_missing": ""
+    },
+    "required_masks": "all 5 lobes, airway_lumen, airway_wall, pulmonary_arteries, pulmonary_veins, trachea, aorta, heart files present",
+    "stratify_by": "proxy_laa950_pct (saved frozen-method value from the EM3 pool run; used only for stratification)",
+    "strata_pct": {
+      "low": [
+        null,
+        5.0
+      ],
+      "intermediate": [
+        5.0,
+        15.0
+      ],
+      "high": [
+        15.0,
+        null
+      ]
+    },
+    "per_stratum": "2: first soft-kernel and first sharp-kernel scan in a seeded random order (kernel_class prefix 'soft' / 'sharp'); if one kernel class is absent, the next scan of the other class",
+    "one_scan_per_patient": "seeded random scan if a patient has several in the frame",
+    "reliability_check": "before measurement, in draw order: every mask on the CT grid (shape and affine), every lobe non-empty, airway lumen, arteries and veins each non-empty inside the lung; a failing scan is replaced by the next in the same order and the replacement is reported",
+    "not_used_for_selection": "CT-RATE report labels, reader grades, model scores, physician pages"
+  },
+  "protected_sources": [
+    {
+      "category": "cohort_C",
+      "kind": "text",
+      "paths": [
+        "runs/test_logs/cohortC_pool_unimaged.json"
+      ]
+    },
+    {
+      "category": "cohort_A",
+      "kind": "text",
+      "paths": [
+        "runs/EM3_cohort_20261221_130429/cohort_manifest_NOT_FOR_READERS.csv",
+        "runs/EM3_cohort_20261221_130429/reading_list_blinded.csv"
+      ]
+    },
+    {
+      "category": "em3_reserve",
+      "kind": "text",
+      "paths": [
+        "runs/EM3_cohort_20261221_130429/reserve_model_error_enrichment.csv"
+      ]
+    },
+    {
+      "category": "reader_seen_before_em3",
+      "kind": "csv_filter",
+      "path": "runs/EM3_cohort_20261221_130429/excluded.csv",
+      "column": "reason",
+      "startswith": "readers already saw"
+    },
+    {
+      "category": "reader_grades_received",
+      "kind": "names_and_text",
+      "paths": [
+        "runs/grades_received/*"
+      ]
+    },
+    {
+      "category": "cohort_B",
+      "kind": "text",
+      "paths": [
+        "runs/EM11_cohortB_manifest_20261221_191632/sample.csv",
+        "runs/EM1_quant_recon_pairs15_20261221_120456/scan_summary.csv",
+        "runs/EM9_recon_reading_list_20261221_170628/*"
+      ]
+    },
+    {
+      "category": "physician_pilot_pages",
+      "kind": "names_and_text",
+      "paths": [
+        "runs/EM8_pilot_pack_*/_study_team_only/*",
+        "runs/EM10_pilot_pack_*/_study_team_only/*",
+        "runs/EM19_pilot_pack_*/_study_team_only/*",
+        "runs/EM32_pilot_pack_*/_study_team_only/*",
+        "runs/EM33_*/*.json",
+        "runs/EM34_*/**/*"
+      ]
+    },
+    {
+      "category": "demonstration_pages",
+      "kind": "names_and_text",
+      "paths": [
+        "runs/QD1_*/*.json",
+        "runs/QD2_*",
+        "runs/QD2_*/*.json"
+      ]
+    }
+  ],
+  "amendments": [
+    "2026-12-24, before any selection: the EM34 pattern runs/EM34_*/**/*.csv matched no file (the run raised, as designed); the two EM34 patterns were replaced by runs/EM34_*/**/* (all files, names and text). No case had been selected."
+  ]
+}

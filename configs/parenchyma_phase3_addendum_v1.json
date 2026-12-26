@@ -1,0 +1,44 @@
+{
+ "config_id": "parenchyma_phase3_addendum_v1",
+ "frozen": "2026-12-25, after the evidence review (runs/PQ3_exclusion_review_20261225_142435) and BEFORE any addendum measurement. The numeric thresholds in A4-A6 were chosen after seeing the evidence of the 42 frame scans; they are a pragmatic, transparent rule for this addendum, not validated cut-offs.",
+ "authority": "Lead's brief 'Viewer Quality Checkpoint Approval and Phase 3 Continuation': Q-P2-1 and Q-P2-2 approved with safeguards; do not exclude solely for legitimate high HU; the 33-scan analysis stays unchanged; newly eligible scans are measured as a separately labelled addendum.",
+ "scope": "Only the 7 scans excluded in PQ2 under E4 (HU range, 5) and E1 (QC record / laterality, 2). Every other PQ2 requirement (E2, E3, E5-E9) is applied unchanged during the addendum measurement.",
+ "categories": {
+  "legitimate_extended_range": "values above +3071 HU from a valid extended-range reconstruction, in small dense objects outside the lung",
+  "metal_or_metal_artifact": "dense objects (> +3071 HU) inside the body; artifact reach into the lung judged by A4",
+  "pixel_padding": "very low padding values outside the reconstruction field (already replaced by -1024 at conversion and recorded)",
+  "invalid_hu_conversion": "reference tissues implausible (A3)",
+  "corruption": "non-finite values, constant planes, abrupt plane-to-plane jumps (A5), saturation near the int16 limit inside the lung",
+  "geometry_or_orientation_error": "spacing or plane count disagree with the metadata; laterality not resolved (B)"
+ },
+ "rule_A_replaces_E4_upper_bound": {
+  "A1_lower_bound": "minimum HU >= -2048 (unchanged)",
+  "A2_no_upper_bound_by_itself": "a maximum above +4095 HU is NOT a reason to exclude",
+  "A2b_dense_voxels_outside_lung": "no voxel above +3071 HU inside the lung mask",
+  "A3_reference_tissues": "outside-body air median in [-1050, -900] HU and aorta (blood) median in [-100, +500] HU",
+  "A4_artifact_reach_material_if_any": {
+   "lung_within_20mm_of_body_metal_pct_ge": 0.1,
+   "lung_within_50mm_of_body_metal_pct_ge": 20.0,
+   "lung_below_minus1024_pct_gt": 0.5
+  },
+  "A5_corruption_if_any": {
+   "non_finite_voxels_gt": 0,
+   "constant_body_planes_gt": 0,
+   "max_plane_to_plane_median_jump_hu_gt": 200
+  },
+  "A6_geometry": "voxel spacing agrees with the metadata (2 %) and the plane count equals the metadata",
+  "A7_flag_for_level2_visual_qa": "any lung within 50 mm of body metal"
+ },
+ "rule_B_replaces_E1_for_laterality": {
+  "B1_metadata_geometry": "axis-aligned affine; DICOM ImageOrientationPatient = standard axial (1,0,0 / 0,1,0); PatientPosition recorded; no orientation flip recorded at conversion",
+  "B2_three_lobe_lung_right": "the lung segmented as upper + middle + lower lobes lies on the patient's right (RAS x)",
+  "B3_liver_right": "liver centroid on the patient's right of the trachea",
+  "B4_head_foot": "trachea above the heart",
+  "B5_and_rule_A5_A6": "no corruption or geometry finding",
+  "resolved_if": "B1-B5 all pass. A heart centroid near the midline or a liver dome above the heart centroid is recorded as a flag, not used as a laterality test (they can occur with normal laterality)",
+  "otherwise": "pending local human review; not measured"
+ },
+ "measurement": "PQ2 code path unchanged (scripts/parenchyma_phase2.py work), with only the E4 upper bound and the E1 record replaced by these rules; results in a separate run labelled ADDENDUM; never pooled silently with the 33.",
+ "reporting": "Addendum results are reported separately; any combined analysis is labelled as such and shown next to the unchanged 33-scan result.",
+ "category_labels": "labels only, never a decision: dense voxels > +3071 HU in fewer than 200 voxels and at most 2 components -> legitimate_extended_range; otherwise metal_or_metal_artifact; padding recorded at conversion -> pixel_padding; A3 failure -> invalid_hu_conversion; A5 -> corruption; A6 or B failure -> geometry_or_orientation_error"
+}

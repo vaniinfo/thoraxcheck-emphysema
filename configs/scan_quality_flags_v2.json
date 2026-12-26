@@ -1,0 +1,54 @@
+{
+ "version": "scan_quality_flags_v2",
+ "created": "2026-12-21",
+ "supersedes": "scan_quality_flags_v1 (kept unchanged)",
+ "purpose": "Scans whose lung coverage and quantitative measurements are marked UNRELIABLE until resolved (Phase 4 interim brief §4). Label-independent; never derived from disease labels or model predictions. v2 records the Phase 5 brief section 7 (D4) decisions. Exclusion rests on geometry evidence only, never on a prediction or label.",
+ "flags": [
+  {
+   "scan": "case068_a_3",
+   "status": "EXCLUDED from whole-lung-geometry analyses (D4 approved, Phase 5 brief section 7); scan and rationale preserved; no split repair",
+   "classification": "E (other): the CT-RATE volume contains two chest acquisitions stacked head-to-foot, the lower one in reversed slice order",
+   "evidence": "docs/emphysema/30_case068_a_3_investigation.md; runs/EM15_case068a3_investigation_20261221/",
+   "detected_by": "lung_ct.emphysema.coverage.mask_reliability (two lung sets; lung extent 644 mm)",
+   "correction": "none applied. A reproducible label-independent fix would split the volume at the slice discontinuity and keep one acquisition; not done without the lead's approval",
+   "used_in": [
+    "PX04 COLIPRI and CT-CLIP score sets",
+    "EM16 coverage audit (invalid_mask)"
+   ],
+   "exclude_from": [
+    "lung coverage audits",
+    "whole-lung densitometry and lung volume",
+    "model-input coverage / preprocessing comparisons (D3)",
+    "any analysis needing whole-lung geometry"
+   ],
+   "earlier_results": "kept as reported: PX04 scores (one of 481/527 scored scans; not in the EM6 development set of 278, not in Cohort B, not on pilot pages). EM16 already counted it as invalid_mask."
+  },
+  {
+   "scan": "case059_a_2",
+   "status": "EXCLUDED from geometry-dependent analyses: head-foot geometry cannot be established (Phase 5 brief section 7)",
+   "classification": "B (head-foot voxel spacing), supported by label-independent image evidence; the true spacing cannot be recovered from the files available (no source DICOM; the header agrees with the CT-RATE metadata)",
+   "evidence": "docs/emphysema/34_geometry_defects_D4.md; runs/EM20_case059a2_geometry/ (air_ratio_results.json, period_results.json, sagittal_midline.png local only)",
+   "detected_by": "lung_ct.emphysema.coverage.mask_reliability (lung extent 540 mm > 400 mm)",
+   "correction": "none applied",
+   "used_in": [
+    "PX04 COLIPRI and CT-CLIP score sets",
+    "EM6 development set (one of 278)",
+    "EM18 feasibility set (strategies B and C skipped)"
+   ],
+   "label_independent_checks": {
+    "air_height_to_width": "1.97 (8 reference development scans 0.68-0.95)",
+    "air_height_mm": "500 (references 181-272)",
+    "anterior_midline_bone_run_mm": "310 (references 48-167)",
+    "vertebral_period_mm": "52 (references 20-30 in 7 of 8; 54 in 1, likely the second harmonic)"
+   },
+   "exclude_from": [
+    "lung coverage audits",
+    "model-input coverage / preprocessing comparisons (D3)",
+    "lung volume (mL)",
+    "any analysis that resamples to physical spacing"
+   ],
+   "not_affected_in_principle": "LAA-950 / LAA-910 / Perc15 are voxel fractions or percentiles; a uniform head-foot scale error does not change them. They are still flagged because the segmentation ran on the stretched geometry.",
+   "earlier_results": "EM6 development AUROCs kept as reported; leaving the scan out changes them by -0.0002 (LAA-950), -0.0005 (LAA-910), -0.0004 (Perc15), +0.0003 (COLIPRI), -0.0005 (CT-CLIP). Not in Cohort B; not on pilot pages."
+  }
+ ]
+}
