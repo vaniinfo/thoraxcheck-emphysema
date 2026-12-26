@@ -144,3 +144,8 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 78 | **Results:** physical size check with one phantom (3 of 5 limits passed) |
 | 79 | Drafts: benchmark inquiry and COPDGene access (not sent) |
 | 80 | **Second checkpoint 2026-12-26** for the reviewer |
+| 81 | How the limit of 4095 HU works; proposed check with synthetic tests (**design only, not in force**) |
+| 82 | **Results:** position and records of the very high values in the 21 refused scans (all stay refused) |
+| 83 | Talking sheet for the physician meeting (one page) |
+| 84 | Faculty proposal and access to COPDGene and the QIBA benchmark (draft, not sent) |
+| 85 | **Third checkpoint 2026-12-26** for the reviewer, with the corrected wording of `76`–`80` |

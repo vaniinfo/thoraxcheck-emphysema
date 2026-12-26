@@ -2,6 +2,13 @@
 
 *2026-12-26. Audit approved as P04 (D46); publication of totals D45. Protocol `69` is kept as it was. The design was committed before the run (`0aee691`, `configs/borderline_feasibility_v1.json`).*
 
+> **Amendment of 2026-12-26 (Q05, D49). It replaces the wording below where they differ. The counts are unchanged.**
+> - **Exploratory:** 79 of 100 attempted scans were measured. They are *not* confirmed as suitable for the criterion of viewer v1.17: the masks are coarse, and contrast, thickness and breath are not fully recorded.
+> - **"The scans we already have are not enough" is too broad.** Correct: *the scans measured so far do not fill the groups.* 66 suitable patients were not measured, and no statement is made about them or about CT-RATE as a whole.
+> - **The "about 1,300 patients" is arithmetic from one single patient, not a forecast.** It means *measured* patients. With the refusals seen here (21 of 100), about 1,700 scans would have to be attempted. For groups with no patient there is no estimate.
+> - The 21 refusals may bias the shares. In 18 of them the high values lie away from the lung mask; their origin is not confirmed (`82`).
+> - **Why an outside source is still preferable:** it is chosen for COPD, so moderate and high values are expected more often, and acquisition is recorded better. Neither has been checked for a data release (`84`).
+
 ## 1. Answer
 
 **The scans we already have are not enough.** Among 79 measured patients, one lies between 3 and 8 %. The study needs 34. At this rate about 1,300 patients would be needed for the 17 patients between 3 and 5 % (plausible range 250 to 7,600). None was found at or above 5 %, so no estimate is possible for that group, only a minimum.

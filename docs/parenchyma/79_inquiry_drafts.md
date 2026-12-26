@@ -2,6 +2,8 @@
 
 *2026-12-26. **Drafts only. Nothing was sent, and no registration or application was made.** They continue `70` and `docs/emphysema/25`. A named person must send them after the lead approves. Text in [brackets] is to be filled in.*
 
+> **Refined on 2026-12-26 (Q04):** `84` replaces section 3 and its list of access routes, and changes two sentences of the inquiry in section 1. Still drafts; nothing was sent. In section 3, "leaving out vessels and airways did not reduce this" holds for the patients studied only.
+
 ## 1. Inquiry to RSNA (draft)
 
 > **Subject: Availability of the QIBA lung density CT set (Kirby et al., Medical Physics 2020)**

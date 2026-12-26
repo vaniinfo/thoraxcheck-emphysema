@@ -6,8 +6,8 @@
 
 | | Workstream | State of the evidence (2026-12-26) |
 |---|---|---|
-| R01 | Volumetric quantitative assessment | arithmetic and file reading confirmed independently; borderline cases untested, and existing scans cannot fill the gap; clinical meaning not tested |
-| R02 | Vessel and airway exclusion | effect measured on 33 scans; it does not reduce the kernel effect (45 pairs); mask accuracy not reviewed |
+| R01 | Volumetric quantitative assessment | arithmetic and file reading confirmed independently; borderline cases untested, and the scans measured so far do not fill the gap; clinical meaning not tested |
+| R02 | Vessel and airway exclusion | effect measured on 33 scans; it did not reduce the kernel gap in 45 studied pairs; mask accuracy not reviewed |
 | R03 | Reconstruction and acquisition sensitivity | strongest result: a large, consistent kernel effect in 60 pairs |
 | R04 | Vision-language models | exploratory, against report labels only; several negative results |
 | R05 | Physician assessment and validation | prepared; no physician evidence yet |
@@ -43,9 +43,10 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Missing reference** | Physician extent and distribution grades; lung function; scans across the full severity range |
 | **5 % criterion (2026-12-26)** | 3 of 33 scans at or above 5 %, all sharp-kernel, true status unknown. No crossing between methods or counting rules, but no value between 4.13 and 10.22 %, so equivalence near 5 % is not shown (`docs/parenchyma/60`, `71`) |
 | **Independent software (2026-12-26)** | Same CT and same mask in 3D Slicer and CIP: identical counts in 14 of 14 cases (`docs/parenchyma/67`). Arithmetic only |
-| **Scans near 5 % (2026-12-26)** | Existing scans are not enough: 1 of 79 measured patients between 3 and 8 % (`docs/parenchyma/76`) |
-| **Physical size (2026-12-26)** | One phantom: 3 of 5 limits passed, 2 failed (`78`) |
-| **Next (proposed)** | A source with more emphysema, such as COPDGene (`76` §6, `79`). Published benchmark: access uncertain (`70`) |
+| **Scans near 5 % (2026-12-26)** | 1 of 79 measured patients lies between 3 and 8 %, none at 5 % or above. 21 of 100 scans were refused and 66 suitable patients were not measured, so no forecast is possible (`docs/parenchyma/76`, amended) |
+| **Very high HU (2026-12-26)** | In 18 of 21 refused scans the values above 4095 HU lie away from the lung mask; their origin is not confirmed in any. A more detailed check exists as a synthetic design only (`81`, `82`) |
+| **Physical size (2026-12-26)** | One phantom: 3 of 5 limits passed, 2 failed. Accuracy not established; cause unknown (`78`) |
+| **Next (proposed)** | A source with more emphysema, such as COPDGene (`84`). Published benchmark: access uncertain (`70`) |
 | **Needs physicians for** | The criterion and its method; visual extent grades by region |
 | **Possible publication** | A transparent, versioned volumetric method with regional results against physician grades. Not publishable as a clinical result without them |
 
@@ -81,7 +82,7 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Limitations** | Automatic masks; small vessels and airways remain in every method; observed only up to about 13 % LAA-950 |
 | **Missing reference** | Physician review of our masks (38 rows PENDING); manual vessel and airway masks |
 | **Lung edge, synthetic (2026-12-26)** | A targeted edge method removed twice as much non-lung tissue as the one-voxel trim and lost almost no edge emphysema, **but deleted about two thirds of a dense scar. It failed 2 of 5 criteria and is not adopted** (`docs/parenchyma/66`) |
-| **With the kernel (2026-12-26)** | Method C instead of A adds a median of 0.29 points to the gap between sharp and soft images (`docs/parenchyma/77`) |
+| **With the kernel (2026-12-26)** | Within patients, Method C instead of A changed the gap between sharp and soft images by a median of +0.29 points (`docs/parenchyma/77`, amended) |
 | **Next (proposed)** | Decide how edge scars should be handled (`docs/parenchyma/72` §9). Finish the anatomical QA, then repeat the comparison without scans that fail. Later, test the segmentation on a public reference set (AirRC, AeroPath; needs a download and segmentation) |
 | **Needs physicians for** | Mask accuracy; which definition of "lung tissue" is clinically intended |
 | **Possible publication** | A step-by-step account of how exclusion choices move LAA-950, with reviewed masks |
@@ -111,7 +112,7 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Hypothesis** | Higher noise pushes voxels below −950 HU. Noise was higher in 60 / 60 sharp images, but the cause was not tested |
 | **Limitations** | One hospital; same acquisition is probable, not confirmed; 48 of 60 report-negative; Philips pairs also differ in slice geometry |
 | **Missing reference** | Phantom or repeat scans; a physician reading of both reconstructions |
-| **Vessel exclusion (2026-12-26)** | Does not reduce the gap: median +0.29 points, 95 % interval 0.21 to 0.42, 45 pairs (`docs/parenchyma/77`). Exploratory; 15 pairs lost to the HU rule |
+| **Vessel exclusion (2026-12-26)** | Did not reduce the gap in the studied pairs: median contrast within patients +0.29 points, 95 % interval 0.21 to 0.42, 45 pairs (`docs/parenchyma/77`, amended). Exploratory; 15 of 60 pairs lost to the HU rule, mostly Siemens; only 8 pairs differ in the kernel alone |
 | **Next (proposed)** | Repeat only with reviewed masks and another source. No further use of Cohort B without a new approval |
 | **Needs physicians for** | Whether a sharp-kernel value would mislead them; which reconstruction they would accept |
 | **Possible publication** | The most mature line: paired kernel sensitivity with segmentation controls. The effect itself is already described in the literature (`docs/emphysema/01`), so any contribution lies in the paired design and controls |
@@ -178,6 +179,7 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Not demonstrated** | Reader agreement, usability, diagnostic value. The only gradings (4 scans, one reader) were not blinded |
 | **Limitations** | The pilot measures agreement between two readers and usability. It cannot test accuracy or compare readers with the measurements |
 | **Missing reference** | All of it: at least two blinded readers and an adjudication rule (`docs/emphysema/50`) |
+| **Material (2026-12-26)** | One-case checklist (`docs/parenchyma/74`) and talking sheet (`83`). Not used yet |
 | **Next (proposed)** | Human QA and usability of PQ-05; one supervised demonstration; then a decision on sending the blinded pilot |
 | **Needs physicians for** | Everything beyond engineering |
 | **Possible publication** | A reader-agreement and usability study first; a validation study only with a separate protocol |

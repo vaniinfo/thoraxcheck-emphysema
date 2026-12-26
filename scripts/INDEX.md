@@ -121,6 +121,7 @@ Modules: src/lung_ct/emphysema/active.py, src/lung_ct/agent/evidence.py (no scri
 - `build_parenchyma_viewer_v1_17.py`, `parenchyma_viewer_assets_v1_17.py` (candidate v1.17, over v1.16; docs/parenchyma/73)
 - `build_one_case_review.py` (local START_HERE for the one-case review; docs/parenchyma/74)
 - `borderline_feasibility.py` (docs/parenchyma/76), `kernel_exclusion_pairs.py` (77), `phantom_size_check.py` (78)
+- `high_hu_audit.py` (82; uses the design `src/lung_ct/prospective/high_hu_qc.py`, 81, which no production code may import)
 
 ## Frozen blinded physician viewer and reader-page chain (separate from the measurement viewer)
 - `agent_render_checklist.py`

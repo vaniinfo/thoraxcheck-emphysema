@@ -1,13 +1,25 @@
 # Status — ThoraxCheck Emphysema
 
+## 2026-12-26 — Third review round (Q01–Q06)
+
+Checkpoint: `docs/parenchyma/85_checkpoint_2026-12-26c.md`.
+
+**Completed**
+- **Very high HU, design** (`81`): a more detailed check with 46 synthetic tests. **Not in force.** The limit of 4095 HU is unchanged.
+- **Very high HU, audit** (`82`): in 18 of the 21 refused scans the high values lie away from the lung mask. Their origin is not confirmed in any scan. **All 21 stay refused.**
+- **Wording corrected** in `73`, `76`–`80` and the claim registry. No number changed.
+- **Drafts, not sent:** talking sheet (`83`), faculty proposal and access table (`84`).
+
+**Pending:** all human QA (PQ-05 review, 38 rows, 31 usability items), clinical answers, faculty sponsor. Viewer v1.17 is still a candidate; its criterion is applied to no present scan.
+
 ## 2026-12-26 — Second review round (P01–P08)
 
 Checkpoint: `docs/parenchyma/80_checkpoint_2026-12-26b.md`.
 
 **Completed**
 - **Viewer v1.17, engine 1.2.0** (`73`): the 5 % criterion is applied only when all scan information is recorded and suitable. **Candidate; not frozen, not sent.** It is not applied to any present scan.
-- **Kernel and vessel exclusion** (`77`, 45 of 60 pairs): leaving out vessels and airways does **not** reduce the kernel effect; it adds a median of 0.29 points to a gap of about 8.
-- **Scans near 5 %** (`76`): existing scans are **not enough** (1 of 79 between 3 and 8 %).
+- **Kernel and vessel exclusion** (`77`, 45 of 60 pairs, exploratory): leaving out vessels and airways did **not** reduce the measured gap; the median contrast within patients is +0.29 points.
+- **Scans near 5 %** (`76`): the scans measured so far do **not** fill the groups (1 of 79 between 3 and 8 %).
 - **Phantom** (`78`): 3 of 5 limits passed; **2 failed**.
 - **Drafts, not sent:** one-case review (`74`), questions for the clinical lead (`75`), benchmark inquiry and COPDGene summary (`79`).
 

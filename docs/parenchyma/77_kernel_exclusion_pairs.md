@@ -2,6 +2,14 @@
 
 *2026-12-26. Approved as a single exception for Cohort B (D43). Design and program were committed before any result was calculated (`0aee691`, `configs/kernel_exclusion_pairs_v1.json`). Exploratory; reused development pairs; masks not reviewed by a person.*
 
+> **Amendment of 2026-12-26 (Q05, D49). It replaces the wording below where they differ. The numbers are unchanged.**
+> - **Scope:** exploratory, reused development pairs, 45 of 60 complete. Read "No" in section 1 as: *exclusion did not reduce the measured gap in the patients studied.* It says nothing about all scanners or disease severities, about cause, or about which method is clinically better.
+> - **Main result:** the median of the *contrast within each patient*, (C sharp − C soft) − (A sharp − A soft), is +0.29 points (95 % interval 0.21 to 0.42; larger in 42 of 45). The median gaps, 7.97 (A) and 8.28 (C), are separate summaries. Their difference is not the main result.
+> - **Missing pairs:** 24 images of 15 patients were refused, 14 patients from Siemens and 1 from Philips. Of 22 kernel-only pairs, 8 remained. The other 37 pairs also differ in slice geometry.
+> - **96 and 90 images:** the control with the earlier study covers 96 single images. The 45 complete pairs use 90 of them; 6 belong to incomplete pairs.
+> - **Section 4, "the effect comes from the image intensities, not from the masks", is too strong.** Correct: in the 8 pairs with identical grids the effect persisted with the same masks for both images. This is *consistent with* a contribution from image intensity. It does not prove that masks play no part. That both images come from one acquisition is probable, not confirmed.
+> - **Intervals** hold for the measured patients and these unreviewed masks. They are not a measure of clinical accuracy. The secondary rows are not corrected for their number.
+
 ## 1. Answer
 
 **No. In these pairs it made the difference slightly larger.** With Method A, a sharp image gave a median of 7.97 points more LAA-950 than a soft image of the same patient. Leaving out the segmented vessels and airways (Method C) added a median of **0.29 points** to that difference (95 % interval 0.21 to 0.42; larger in 42 of 45 pairs).

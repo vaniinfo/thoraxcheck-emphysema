@@ -4,6 +4,8 @@
 
 **Start here:** open `local\human_review\START_HERE_side_by_side.html` in Edge or Chrome on the study workstation. It opens both pages, holds the checklists below and saves the answers as a file. Built by `scripts/build_one_case_review.py`; it contains no CT.
 
+*A one-page talking sheet for the meeting is in `83`.*
+
 ## 1. The two pages
 
 | | Page 1: first demonstration | Page 2: candidate |

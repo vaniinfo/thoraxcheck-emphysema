@@ -109,7 +109,15 @@ D42 to D45 were also confirmed by the project lead directly in the working sessi
 | D45 | Group-level results of P04, P05 and P06 may be published after all checks. No value for a single patient | totals, medians and intervals only, in `docs/parenchyma/76`–`78` |
 | D46 | Human-review material, clinical question list, existing-data audit and inquiry drafts. Nothing is sent | `docs/parenchyma/74`, `75`, `76`, `79` |
 
-Decisions now requested: `docs/parenchyma/80_checkpoint_2026-12-26b.md` §8, then `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
+## Recorded from the reviewer hand-off of 2026-12-26 (branch `research-validation-handoff`, commit `a662c75`, tasks Q01–Q06)
+
+| # | Decision | What was done |
+|---|---|---|
+| D47 | Third round approved, tasks Q01–Q06 only: design of a check for very high HU with synthetic tests, audit of the 21 refused scans, meeting material, faculty and access drafts, corrected wording, publication under D41. No production rule, no rescoring, nothing sent | `docs/parenchyma/81`–`85` |
+| D48 | Totals of the audit may be published: numbers of scans per class and medians only. No minimum, maximum or other value of a single scan. Confirmed by the project lead in the working session | `docs/parenchyma/82` |
+| D49 | Correct the wording of the last round by dated amendments; keep the original text and all numbers | `docs/parenchyma/73`, `76`–`80`, claim registry C38, C39, C43, C44 |
+
+Decisions now requested: `docs/parenchyma/85_checkpoint_2026-12-26c.md` §8, then `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)
 

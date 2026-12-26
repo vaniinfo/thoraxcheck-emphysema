@@ -2,6 +2,8 @@
 
 *For the independent reviewer. It answers the hand-off on branch `research-validation-handoff`, commit `1173c90`. It can be read without access to the local files. **Work has stopped for review.***
 
+> **Amendment of 2026-12-26 (Q05, D49).** The corrected wording is in `85` §4. It replaces the statements here in §1 (kernel effect, existing scans), §4 numbers 1 to 3 and §6 ("existing scans insufficient"). No number changed.
+
 ## 1. Summary
 
 - **Leaving out vessels and airways does not reduce the effect of the kernel.** It adds a median of 0.29 points to a gap of about 8 points (45 patient pairs).

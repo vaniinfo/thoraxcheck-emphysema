@@ -2,6 +2,12 @@
 
 *2026-12-26. Approved as P06 (D44). Test plan and limits were committed before any object was measured (`649c890`, `configs/phantom_size_check_v1.json`).*
 
+> **Amendment of 2026-12-26 (Q05, D49). The results are unchanged.**
+> - Agreement of the three readers shows consistent decoding and calculation *for one measuring rule*. It does not show that physical sizes are right.
+> - **Physical-size accuracy is not established across the objects:** two large and two small objects were outside their limits.
+> - The explanation by our measuring rule (section 4) is not verified. "Not the likely cause" in section 1 is a judgement; the result neither shows nor excludes a loader fault.
+> - The failures stand. No tuning and no repeat.
+
 ## 1. Answer
 
 **The check was passed only in part: 3 of 5 limits.** The scale of the images is plausible: the eight large objects have a median volume error of −1.5 %. Two large and two small objects were outside their limits. Nothing was changed afterwards to improve this.
