@@ -1,0 +1,7 @@
+{
+ "page:controls_functional": {"page opens (v1.15)": "the test asks for the label v1.15", "regions: every shown value = page data": "the test expects counting below -950 HU; the page opens with at or below -950 HU", "export: 800 regional values": "CSV field names now state the counting rule (since v1.16)"},
+ "page:controls_responsive": {"page opens (v1.15)": "the test asks for the label v1.15"},
+ "page:main": {"methods: banner, table": "default counting rule", "overlays: 24 slice counts": "default counting rule"},
+ "page:projection": {"PQ-05_clinical: page ready": "the test knows only the labels v1.14 and v1.15", "stops": "follows from the label; the same checks run to the end on the copy"},
+ "copy:controls_functional": {"export: 800 regional values": "CSV field names now state the counting rule (since v1.16)"}
+}

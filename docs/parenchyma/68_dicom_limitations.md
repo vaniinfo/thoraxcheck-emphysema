@@ -1,5 +1,7 @@
 # 68. DICOM limitations: GE padding, phantoms, and a second independent reader
 
+**Added on 2026-12-26: the Lung Phantom of section 4 was downloaded with approval and measured; see `78`. The text below is unchanged.**
+
 *2026-12-26. Follows `61` §9. Public scans already on disk; **no image was downloaded.** The two GE series stay blocked and the loader was not changed.*
 
 ## 1. Answer

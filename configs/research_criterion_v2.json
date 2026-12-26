@@ -1,0 +1,27 @@
+{
+ "id": "laa950_ge_5pct_v2",
+ "metric": "whole-lung LAA-950",
+ "voxel_hu": -950,
+ "voxel_rule": "<=",
+ "scan_rule": ">=",
+ "value_pct": 5,
+ "applies_to": "whole lung only; never a lobe, a combined region or an ROI",
+ "reference_method": null,
+ "reference_method_note": "not decided by the clinical lead; all four methods are shown and none is called the right one",
+ "status": "proposed research criterion, not validated",
+ "source": "COPDGene 2019 wording; clinical lead 2026-12-26 (DECISIONS D20)",
+ "decision_arithmetic": "whole voxel counts: 100 * n_low compared with value_pct * n_measured; never a rounded percentage",
+ "acquisition": {
+  "required": ["kernel_group", "slice_spacing_mm", "slice_thickness_mm", "contrast", "inspiration", "geometry_valid"],
+  "kernel_groups_allowed": ["soft"],
+  "max_slice_mm": 3.0,
+  "slice_note": "provisional engineering limit, not a clinical recommendation; compared without rounding",
+  "evidence_kinds": {"recorded": "stated in the source record or the stored image grid; can confirm or block", "indirect": "automatic check of the image or a value read from a free-text name; can block, never confirm"},
+  "states": {"confirmed": "every required item is recorded and suitable: the criterion is shown", "incomplete": "no known problem, but a required item is not recorded: not applied, the items are named", "unsuitable": "a known problem: not applied, the reasons are named"},
+  "conflict": "recorded values that disagree do not confirm; a value that blocks always counts",
+  "when_not_applied": "every continuous value stays visible"
+ },
+ "anatomical_review": "recorded separately; a passed technical check does not mean that masks were reviewed or that a scan is clinically suitable",
+ "changes_from_v1": "contrast, slice thickness and inspiration are now required (v1 showed the criterion with the missing items named); invalid numbers block; no rounding at the slice limit; empty measurements give 'not measurable'",
+ "history": "15 % (LAA-950 strictly above, strict counting) was the proposal until 2026-12-26; viewer v1.15 and engine 1.0.0 keep it. v1.16 and engine 1.1.0 use version 1 of this file"
+}

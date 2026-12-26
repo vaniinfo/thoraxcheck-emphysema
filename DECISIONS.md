@@ -106,10 +106,10 @@ D42 to D45 were also confirmed by the project lead directly in the working sessi
 | D42 | Build a new candidate viewer and engine version after v1.16 / 1.1.0 with stricter acquisition checks. All earlier versions stay unchanged; no freeze, no distribution | `docs/parenchyma/73` |
 | D43 | **Single exception for Cohort B:** one new exploratory analysis of the 60 existing pairs, Methods A–D, saved CTs and masks only. No reports, labels, downloads or new segmentation. All other protection stays | design frozen first: `configs/kernel_exclusion_pairs_v1.json`; `docs/parenchyma/77` |
 | D44 | Download one public phantom series if licence and exact reference sizes are confirmed first | `docs/parenchyma/78` |
-| D45 | Group-level results of P04, P05 and P06 may be published after all checks. No value for a single patient | – |
+| D45 | Group-level results of P04, P05 and P06 may be published after all checks. No value for a single patient | totals, medians and intervals only, in `docs/parenchyma/76`–`78` |
 | D46 | Human-review material, clinical question list, existing-data audit and inquiry drafts. Nothing is sent | `docs/parenchyma/74`, `75`, `76`, `79` |
 
-Decisions now requested: `docs/parenchyma/72_checkpoint_2026-12-26.md` §9, then `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
+Decisions now requested: `docs/parenchyma/80_checkpoint_2026-12-26b.md` §8, then `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)
 

@@ -1,5 +1,7 @@
 # 70. The QIBA / Kirby benchmark: what is available
 
+**Added on 2026-12-26: a draft of the inquiry is in `79`. Nothing was sent.**
+
 *2026-12-26. Discovery only (D35). **No registration, request or download was made.** It extends `52` and `63`.*
 
 ## 1. Answer

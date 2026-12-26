@@ -118,6 +118,9 @@ Modules: src/lung_ct/emphysema/active.py, src/lung_ct/agent/evidence.py (no scri
 - `parenchyma_viewer_quality.py`
 - `build_parenchyma_viewer_v1_16.py` (candidate v1.16)
 - `parenchyma_viewer_assets_v1_16.py` (replacements over the frozen v1.15)
+- `build_parenchyma_viewer_v1_17.py`, `parenchyma_viewer_assets_v1_17.py` (candidate v1.17, over v1.16; docs/parenchyma/73)
+- `build_one_case_review.py` (local START_HERE for the one-case review; docs/parenchyma/74)
+- `borderline_feasibility.py` (docs/parenchyma/76), `kernel_exclusion_pairs.py` (77), `phantom_size_check.py` (78)
 
 ## Frozen blinded physician viewer and reader-page chain (separate from the measurement viewer)
 - `agent_render_checklist.py`
@@ -151,6 +154,8 @@ Modules: src/lung_ct/emphysema/active.py, src/lung_ct/agent/evidence.py (no scri
 - `test_parenchyma_roi.py`
 - `test_parenchyma_v115.py`
 - `test_parenchyma_v116.py` (viewer v1.16; docs/parenchyma/65)
+- `test_parenchyma_v117.py` (viewer v1.17, synthetic and real pages; docs/parenchyma/73)
+- `run_parenchyma_v117_suites.py` (all earlier viewer suites on v1.17, with the expected differences)
 - `test_parenchyma_viewer.py`
 - `test_parenchyma_viewer_display.py`
 - `test_physician_zip.py`

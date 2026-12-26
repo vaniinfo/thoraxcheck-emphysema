@@ -1,5 +1,18 @@
 # Status — ThoraxCheck Emphysema
 
+## 2026-12-26 — Second review round (P01–P08)
+
+Checkpoint: `docs/parenchyma/80_checkpoint_2026-12-26b.md`.
+
+**Completed**
+- **Viewer v1.17, engine 1.2.0** (`73`): the 5 % criterion is applied only when all scan information is recorded and suitable. **Candidate; not frozen, not sent.** It is not applied to any present scan.
+- **Kernel and vessel exclusion** (`77`, 45 of 60 pairs): leaving out vessels and airways does **not** reduce the kernel effect; it adds a median of 0.29 points to a gap of about 8.
+- **Scans near 5 %** (`76`): existing scans are **not enough** (1 of 79 between 3 and 8 %).
+- **Phantom** (`78`): 3 of 5 limits passed; **2 failed**.
+- **Drafts, not sent:** one-case review (`74`), questions for the clinical lead (`75`), benchmark inquiry and COPDGene summary (`79`).
+
+**Pending:** all human QA (38 rows, 31 usability items, PQ-05 review); all anatomical and clinical validation. The section below about v1.16 is history.
+
 ## 2026-12-26 — Checkpoint published; review workflow set
 
 - The lead approved publishing the checkpoint below on `main` (D40). No new experiment was run.

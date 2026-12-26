@@ -121,3 +121,13 @@ Installed outside the repository. No file, binary or source of these is in Git, 
 | pandas 3.1.1, python-dateutil 4.0.0, six 1.17.0, tzdata 2026.6, future 1.0.0 | PyPI | BSD-3-Clause; BSD-3-Clause; MIT; Apache-2.0; MIT | needed by CIP |
 
 `scripts/software_comparison_slicer.py` is our own code. It calls CIP functions and contains no CIP source. It fills in the region codes from CIP's own files at run time.
+
+## 7. Phantom data (2026-12-26)
+
+Downloaded outside the repository; no image or original sheet is in Git. The positions and reference volumes of the 12 objects are quoted in `configs/phantom_size_check_v1.json` and `docs/parenchyma/78`, with attribution.
+
+| Item | Source | Licence | Use |
+|---|---|---|---|
+| Lung Phantom, 1 series | The Cancer Imaging Archive, [doi:10.7937/k9/tcia.2015.08a1ixoo](https://doi.org/10.7937/k9/tcia.2015.08a1ixoo) | CC BY 3.0 | physical size check |
+| Sheet with positions and volumes, published with QIN-LungCT-Seg | The Cancer Imaging Archive, [doi:10.7937/K9/TCIA.2015.1BUVFJR7](https://doi.org/10.7937/K9/TCIA.2015.1BUVFJR7) | CC BY 3.0 | reference values (selected and rearranged) |
+| xlrd 2.0.1 | PyPI, installed outside the repository | BSD-3-Clause | read the sheet once |

@@ -1,5 +1,7 @@
 # 69. Protocol proposal: scans near 5 %
 
+**Amendment proposed on 2026-12-26: `76` §5 (sampling, exact groups, failures, clinical difference). The text below is unchanged.**
+
 *2026-12-26. **Protocol only (D34).** No scan was selected, downloaded, segmented or measured for it. A frozen configuration and a new approval are needed before any step.*
 
 ## 1. Question

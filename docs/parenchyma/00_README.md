@@ -136,3 +136,11 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 70 | The QIBA / Kirby benchmark: what is available (nothing requested) |
 | 71 | Amendments after the independent scientific review |
 | 72 | **Checkpoint 2026-12-26** for the reviewer |
+| 73 | Viewer v1.17 and engine 1.2.0: stricter acquisition check (candidate, human QA pending) |
+| 74 | One-case human review of PQ-05: v1.15 beside v1.17, checklists (nobody has done it yet) |
+| 75 | Questions for the clinical lead (draft, not sent) |
+| 76 | **Results:** existing scans near 5 %, and amendment to protocol 69 (not enough scans) |
+| 77 | **Results:** vessel and airway exclusion does not reduce the kernel effect (45 pairs) |
+| 78 | **Results:** physical size check with one phantom (3 of 5 limits passed) |
+| 79 | Drafts: benchmark inquiry and COPDGene access (not sent) |
+| 80 | **Second checkpoint 2026-12-26** for the reviewer |

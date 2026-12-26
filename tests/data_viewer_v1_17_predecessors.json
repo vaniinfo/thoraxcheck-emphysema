@@ -1,0 +1,11 @@
+{
+ "scripts/parenchyma_viewer_assets_v1_15.py": "46c5914292ceae2c89266cda3cfbf0013fb13ed97b73fdeed5c8ff43a59ea873",
+ "scripts/build_parenchyma_viewer.py": "b562caf48b8c59d14bb620d293470529631b02487059921ee671238ba0f84a48",
+ "src/lung_ct/qct/engine.py": "8f882fdf3fb65abb4ba4d5ffc6c30fcd746eab95c10ee9499a4387c2713641e9",
+ "configs/qct_engine_v1.json": "f1b72676400d18a834c2bf38c47cddf5da649ca9f2c2426aa69c5b95702273fc",
+ "scripts/parenchyma_viewer_assets_v1_16.py": "a5cce201413e9f3ca77b305502db32a17aa06f5230faf787eb302f76ef149632",
+ "scripts/build_parenchyma_viewer_v1_16.py": "3fbfde46f526b82030f5e8cccb5ba23c99adbcdfa570474ecc4c54ac1ca26b84",
+ "src/lung_ct/qct/engine_v1_1.py": "c071107d64d7b11b965cd882a35d11522899f5517444a9d562023172495ecc5d",
+ "src/lung_ct/qct/criterion.py": "f10d6fb010826334cca01ba7429466153a86577c49daa32c081af7a64b31111b",
+ "configs/research_criterion_v1.json": "776078506323c5a684efec7cd8bcfc100ddb78979fc9c7ebcf7b37a79e1f7325"
+}

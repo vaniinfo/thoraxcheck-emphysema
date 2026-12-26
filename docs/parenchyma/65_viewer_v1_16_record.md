@@ -1,5 +1,7 @@
 # 65. Viewer v1.16 with engine 1.1.0: build and test record
 
+**Added on 2026-12-26: a review found gaps in the acquisition check of v1.16. The candidate is now v1.17 (`73`). This record is kept.**
+
 *2026-12-26. Approved by the project lead (D31). Built to the specification in `62`. **Status: candidate.** Not frozen, not sent to anyone. Human QA and a physician's reading of the new texts are pending. Viewer v1.15 and engine 1.0.0 are unchanged.*
 
 ## 1. What a reader sees differently
