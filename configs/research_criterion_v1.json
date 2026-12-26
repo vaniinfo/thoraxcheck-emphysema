@@ -1,0 +1,23 @@
+{
+ "id": "laa950_ge_5pct_v1",
+ "metric": "whole-lung LAA-950",
+ "voxel_hu": -950,
+ "voxel_rule": "<=",
+ "scan_rule": ">=",
+ "value_pct": 5,
+ "applies_to": "whole lung only; never a lobe, a combined region or an ROI",
+ "reference_method": null,
+ "reference_method_note": "not decided by the clinical lead; all four methods are shown and none is called the right one",
+ "status": "proposed research criterion, not validated",
+ "source": "COPDGene 2019 wording; clinical lead 2026-12-26 (DECISIONS D20)",
+ "decision_arithmetic": "whole voxel counts: 100 * n_low compared with value_pct * n_measured; never a rounded percentage",
+ "suitability": {
+  "kernel_groups_allowed": ["soft"],
+  "max_slice_spacing_mm": 3.0,
+  "slice_spacing_note": "engineering limit, not validated: several published protocols and manuals use slices of 3 mm or thinner (docs/parenchyma/52, 63). Slice thickness itself is not recorded in the development data, so the stored spacing is used",
+  "contrast_recorded_as_given": "not applied",
+  "not_recorded_items": "kernel group missing or unknown: not applied. Contrast, thickness, inspiration missing: criterion shown with the missing items named",
+  "when_unsuitable": "the criterion is hidden with the reason; every continuous value stays"
+ },
+ "history": "15 % (LAA-950 strictly above, strict counting) was the proposal until 2026-12-26; viewer v1.15 and engine 1.0.0 keep it"
+}
