@@ -112,3 +112,19 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 46 | Usability walkthrough, all 31 items (replaces the recording steps of 34) |
 | 47 | Real-DICOM validation: recommended 20 series (replaces 36 §3), loader gaps |
 | 48 | Research-readiness report, 2026-12-26 |
+| 49 | Clinical direction update: feedback and what it changes; 5 % replaces 15 % as proposed research criterion |
+| 50 | Literature review: LAA-950, thresholds, region, software |
+| 51 | Literature evidence matrix (CSV) |
+| 52 | Commercial and open-source software, compared with ThoraxCheck |
+| 53 | Where the software comes from: own code, third-party parts, models |
+| 54 | Measured lung region: review of Methods A–D, proposal for the lung edge (not implemented) |
+| 55 | Frozen protocol for the 5 % criterion (run; results in 60); design in `configs/criterion_5pct_analysis_v1.json` |
+| 56 | Validation plan, stages A–G |
+| 57 | Student project workflow |
+| 58 | PACS integration: architecture proposal |
+| 59 | Backlog and decisions requested |
+| 60 | **Results:** 5 % criterion on development scans |
+| 61 | **Results:** real DICOM and numerical validation |
+| 62 | Specification for the next viewer version (not built) |
+| 63 | Comparison with other software: Kirby 2020 explained, readiness, protocol |
+| 64 | Lung-edge experiment: protocol (not run) |

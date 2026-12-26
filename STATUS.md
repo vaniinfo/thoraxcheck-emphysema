@@ -1,5 +1,31 @@
 # Status — ThoraxCheck Emphysema
 
+## 2026-12-26 — Phase 2: quantitative validation
+
+**Completed**
+- **5 % analysis** (`docs/parenchyma/60`): 3 of 33 scans at or above 5 %, all three with a sharp kernel; 0 of 5 in the addendum. No scan changed side between methods or counting rules. **No scan between 4.2 and 10.5 %, so borderline behaviour is untested.**
+- **Real DICOM** (`61`): 11 of 13 suitable series loaded, every voxel identical to an independent reader; 7 of 7 unsuitable series refused. Two phantoms were refused because of inconsistent headers.
+- **Numbers** (`61`): counts, volumes, LAA-950, Perc15 and histograms agree with an independent calculation on synthetic masks.
+- Loader: two new warnings about padding. Lossless JPEG now readable.
+
+**Proposed only:** next viewer (`62`), software comparison (`63`), lung-edge experiment (`64`).
+
+**Pending:** human QA (38 rows), usability (31 items), all clinical validation. Viewer v1.15 and engine 1.0.0 unchanged. Nothing sent to physicians.
+
+## 2026-12-26 — clinical feedback: planning and evidence checkpoint
+
+**Planning is complete. No new experiment was run at this point.** Documents: `docs/parenchyma/49`–`59`.
+
+- **Criterion:** the proposed research criterion is now 5 % (was 15 %). Not validated for our measured region. Viewer v1.15 and engine 1.0.0 are frozen and still name 15 %.
+- **5 % analysis:** design frozen, **not run** (`55`).
+- **Region:** Method D only partly matches the clinical request; its lung-edge trim can remove real edge emphysema. A new edge method is a concept only (`54`).
+- **Software:** no vendor source read states that vessels inside the lung are removed, so vendors should be compared with Method A first (`52`, `56`).
+- **DICOM loader:** the two gaps are corrected, synthetic tests only. **No real DICOM read yet.**
+- **New workstream R06:** student project (`57`). No institutional data until ethics, data agreement and storage are settled.
+- **PACS:** proposal only (`58`).
+
+**Waiting for:** the decisions in `59`. Human QA (38 rows) and usability (31 items) are still open. Nothing was sent to physicians.
+
 ## 2026-12-26 — migration closed; research phase
 
 **Migration: COMPLETE and accepted by the lead (D16).** Baseline: local commit `f567a73` (423 files). No further restructuring. Public GitHub repository approved on 2026-12-26 (D19). All new emphysema work happens in this repository; lung_ct stays unchanged as the archive.
@@ -18,7 +44,7 @@
 - First demonstration, PQ-05: `docs/parenchyma/44`. Page and freeze hashes unchanged (22 / 22).
 - Anatomical QA guide and local index: `docs/parenchyma/45`. Answers go to `local/human_review/`, not to the archive.
 - Usability walkthrough, all 31 items: `docs/parenchyma/46`.
-- Real-DICOM plan, 20 public series, 1.6 GB: `docs/parenchyma/47`. **Two loader gaps found** (projection series accepted; padding tag read from the first file only); code not changed yet.
+- Real-DICOM plan, 20 public series, 1.6 GB: `docs/parenchyma/47`. Two loader gaps found (projection series accepted; padding tag read from the first file only); corrected later the same day, see above.
 - Research portfolio R01–R05: `RESEARCH_TOPICS.md`.
 
 **Unchanged:** viewer v1.15 FROZEN; demonstration NOT SENT; anatomical QA 38 rows PENDING; usability 31 items NOT TESTED; no real DICOM read; the 15 % criterion is proposed, not validated.

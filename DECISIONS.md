@@ -53,7 +53,28 @@ of the interim state at that time.
 | D18 | R01–R05 stay distinct workstreams; the project is not only a VLM comparison | `RESEARCH_TOPICS.md` |
 | D19 | The repository may be public; commit and push to `github.com/vaniinfo/thoraxcheck-emphysema` approved. Replaces the private-only and no-distribution parts of D7, D12 and D15. No general licence has been chosen (O-4 stays open) | CT-CLIP notice in `README.md`; `THIRD_PARTY.md` section 5; privacy audit of the files and of the first commit |
 
-Decisions now requested from the lead: `docs/parenchyma/48_research_readiness.md` §7.
+## Recorded from the project lead's instruction of 2026-12-26 ("Clinical Feedback, Quantification Validation and PACS Research Readiness")
+
+| # | Decision | What was done |
+|---|---|---|
+| D20 | Proposed research criterion is now whole-lung LAA-950 of 5 %, from the clinical lead's feedback. The 15 % value stays as history. Neither is validated; no scan is called normal or abnormal from it | `docs/parenchyma/49`, `55` |
+| D21 | The 5 % analysis is designed and frozen before it is run | `configs/criterion_5pct_analysis_v1.json`; run later the same day (D25) |
+| D22 | DICOM loader corrections continue within their approval | two gaps corrected, 14 synthetic tests; no real files |
+| D23 | PACS work is an architecture proposal only; no connection, no patient records | `docs/parenchyma/58` |
+| D24 | Viewer v1.15 and engine 1.0.0 stay frozen, although their text still names 15 % | no change |
+
+## Recorded from the project lead's instruction of 2026-12-26 ("Phase 2: Quantitative Validation Execution")
+
+| # | Decision | What was done |
+|---|---|---|
+| D25 | Run the frozen 5 % analysis, 33 and 5 scans kept apart | `docs/parenchyma/60` |
+| D26 | Download the 20 public DICOM series and validate the loader | `docs/parenchyma/61`; data outside Git |
+| D27 | A pinned lossless decoder may be added; no lossy measurement | python-gdcm 3.2.6, optional extra `dicom-lossless` |
+| D28 | The next viewer and the lung-edge experiment are specified only | `docs/parenchyma/62`, `64` |
+| D29 | The 1.2-point value of Kirby 2020 is not our tolerance | `docs/parenchyma/63` |
+| D30 | Local commits as vaniinfo; no push | see `git log` |
+
+Decisions now requested: `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)
 
@@ -80,4 +101,4 @@ Decisions now requested from the lead: `docs/parenchyma/48_research_readiness.md
 Frozen items stay frozen: QCT engine 1.0.0, viewer page type v1.15 and its measurement definitions
 (no features unless an actual human usability test finds a problem), earlier viewer versions v1.10–v1.14,
 the blinded viewer. Human QA (38 anatomical rows) and usability (31 items) stay PENDING until real
-review. The 15 % whole-lung LAA-950 criterion is a proposed research criterion only.
+review. The whole-lung LAA-950 criterion (15 % until 2026-12-26, now 5 %, D20) is a proposed research criterion only.

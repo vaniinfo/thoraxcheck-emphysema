@@ -1,16 +1,19 @@
-# Research topics: workstreams R01–R05
+# Research topics: workstreams R01–R06
 
 *Organisation of the existing research, made during the extraction (2026-12-25); summaries per workstream added 2026-12-26. These are **workstreams, not committed publications**. Everything below is taken from the existing records (paths given). Nothing new was measured to write it. Where a source doc is listed in `.gitignore` (D4: it contains scan identifiers), it is in the local working tree only.*
 
-**What the project studies.** How emphysema can be measured on chest CT, how far those measurements can be trusted, and what a physician needs in order to use them. Comparing vision-language models with quantitative CT is one of five workstreams (R04), not the project as a whole.
+**What the project studies.** How emphysema can be measured on chest CT, how far those measurements can be trusted, and what a physician needs in order to use them. Comparing vision-language models with quantitative CT is one of six workstreams (R04), not the project as a whole.
 
 | | Workstream | State of the evidence (2026-12-26) |
 |---|---|---|
-| R01 | Volumetric quantitative assessment | measurement works and is reproducible; clinical meaning not tested |
+| R01 | Volumetric quantitative assessment | arithmetic and file reading confirmed independently; 5 % criterion described, borderline cases untested; clinical meaning not tested |
 | R02 | Vessel and airway exclusion | effect measured on 33 scans; mask accuracy not reviewed |
 | R03 | Reconstruction and acquisition sensitivity | strongest result: a large, consistent kernel effect in 60 pairs |
 | R04 | Vision-language models | exploratory, against report labels only; several negative results |
 | R05 | Physician assessment and validation | prepared; no physician evidence yet |
+| R06 | Student project on institutional CT | workflow drafted; no data, no approval yet |
+
+**Update 2026-12-26 (clinical feedback, `docs/parenchyma/49`).** The proposed research criterion is now whole-lung LAA-950 of **5 %**. Statements about 15 % below describe the earlier work and are kept as history.
 
 **Words used below.** *Demonstrated* = observed in our own runs, under the stated conditions. *Hypothesis* = plausible, not tested. *Proposed* = an experiment that needs approval. No result here has a physician reference. No novelty is claimed: any such claim needs a new literature search first.
 
@@ -36,7 +39,8 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Not demonstrated** | That any value identifies emphysema; that 15 % is a useful criterion; that regions help in subtle disease (one case only) |
 | **Limitations** | Mostly low LAA-950 values; no scan near 15 %; one hospital; kernel and LAA-950 level are mixed together |
 | **Missing reference** | Physician extent and distribution grades; lung function; scans across the full severity range |
-| **Next (proposed)** | Decide which method the 15 % criterion is meant for. Then measure scans that span 10–20 %, which needs new segmentation |
+| **5 % criterion (2026-12-26)** | 3 of 33 scans at or above 5 %, all sharp-kernel; no crossing between methods or counting rules; no scan near 5 % (`docs/parenchyma/60`) |
+| **Next (proposed)** | Compare with independent software (`docs/parenchyma/63`). Scans between 3 and 8 % are needed and require new segmentation |
 | **Needs physicians for** | The criterion and its method; visual extent grades by region |
 | **Possible publication** | A transparent, versioned volumetric method with regional results against physician grades. Not publishable as a clinical result without them |
 
@@ -71,7 +75,7 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Hypothesis** | Method choice could change a result near 15 %: by arithmetic, a B value of about 14.1–14.4 % would cross under D. No scan was in that range |
 | **Limitations** | Automatic masks; small vessels and airways remain in every method; observed only up to about 13 % LAA-950 |
 | **Missing reference** | Physician review of our masks (38 rows PENDING); manual vessel and airway masks |
-| **Next (proposed)** | Finish the anatomical QA, then repeat the comparison without scans that fail. Later, test the segmentation on a public reference set (AirRC, AeroPath; needs a download and segmentation) |
+| **Next (proposed)** | Better handling of the lung edge, tested on synthetic lungs first (`docs/parenchyma/64`). Finish the anatomical QA, then repeat the comparison without scans that fail. Later, test the segmentation on a public reference set (AirRC, AeroPath; needs a download and segmentation) |
 | **Needs physicians for** | Mask accuracy; which definition of "lung tissue" is clinically intended |
 | **Possible publication** | A step-by-step account of how exclusion choices move LAA-950, with reviewed masks |
 
@@ -188,14 +192,27 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 
 ---
 
+## R06: Student project on institutional CT
+
+| | |
+|---|---|
+| **Clinical motivation** | The clinical lead wants a student to quantify emphysema on institutional scans |
+| **Question (suggested)** | How do region definition and segmentation failures affect LAA-950 on routine thin-slice scans? |
+| **Experiments so far** | None |
+| **Limitations** | No institutional DICOM read yet; no single program from DICOM to results |
+| **Next (proposed)** | Ethics, data agreement, approved storage; then practice on public data (`docs/parenchyma/57`) |
+| **Needs physicians for** | Research question, anatomical checks, supervision |
+
+---
+
 ## Cross-cutting: DICOM ingestion and padding
 
 | Item | Status |
 |---|---|
-| DICOM series loader (`src/lung_ct/ingest/dicom_series.py`) | 25 synthetic tests (`tests/test_dicom_series.py`); **no real DICOM read yet** |
+| DICOM series loader (`src/lung_ct/ingest/dicom_series.py`) | 41 synthetic tests (`tests/test_dicom_series.py`); 11 public series identical to an independent reader (`docs/parenchyma/61`) |
 | Padding safeguards | Loader: only tagged pixel padding is replaced, and untagged very low values are reported, not changed (`docs/parenchyma/24`). Viewer ROI: stored values below −1500 HU are excluded and counted. In CT-RATE NIfTI, padding was already converted to −1024 (`docs/parenchyma/35`) |
-| Real-DICOM validation | Plan and candidate public datasets in `docs/parenchyma/36`. **No download.** Recommended set of 20 series: `docs/parenchyma/47`, waiting for approval. Two loader gaps to fix first |
+| Real-DICOM validation | **Done** on 20 public series: `docs/parenchyma/61` (plan: `36`, `47`) |
 
 ## Literature
 
-`docs/emphysema/01`, `01b`, `02` (evidence register), `02b` (model and dataset register), `03a` (Fleischner definitions); manuscript drafts in `docs/manuscript_emphysema/`.
+`docs/emphysema/01`, `01b`, `02` (evidence register), `02b` (model and dataset register), `03a` (Fleischner definitions); review and matrix of 2026-12-26: `docs/parenchyma/50`, `51`; software: `52`; manuscript drafts in `docs/manuscript_emphysema/`.

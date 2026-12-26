@@ -8,7 +8,7 @@
 |---|---|---|
 | A1 | Ethics / IRB approval for the research question | pending: decision (institution) |
 | A2 | Data-use agreement; de-identification at the institution; secure local transfer (`04`, `docs/emphysema/52`) | pending: decision (institution) |
-| A3 | TotalSegmentator licence check for the intended use (`lung_vessels` is non-commercial) | to do |
+| A3 | TotalSegmentator licence check for the intended use (corrected 2026-12-26: the authors list `lung_vessels` as Apache-2.0, see `53`) | to do |
 | A4 | Permission to show embedded CT images to named physicians (separate from data access) | pending: decision (lead) |
 | A5 | Which method the 15 % criterion is meant for (Q-C1); confirmation that it is whole-lung only | pending: decision (clinical lead) |
 

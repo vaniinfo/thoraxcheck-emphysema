@@ -9,7 +9,7 @@ The emphysema and quantitative-parenchyma research workstream, taken out of the 
 repository on 2026-12-25. The extraction was a local copy: lung_ct and its results were not changed,
 and lung_ct stays the archive of the historical run outputs. **The migration is complete and accepted (2026-12-26, D16).** Its baseline is the first local commit `f567a73`
 (`docs/migration/MIGRATION_REPORT.md` §14). Work from here on is research, not restructuring; the open engineering items are listed in
-`STATUS.md` and block nothing locally. The current research plan is `docs/parenchyma/48_research_readiness.md`. Research workstreams R01–R05 are described
+`STATUS.md` and block nothing locally. The current plan is `docs/parenchyma/59_backlog_and_decisions.md`; it follows the clinical feedback recorded in `49` (proposed criterion now 5 %, not 15 %). Research workstreams R01–R06 are described
 in `RESEARCH_TOPICS.md`. They are research questions, not committed publications.
 
 ## Where things are
@@ -86,6 +86,18 @@ without approval; no CT images, masks or reports sent to any online service; not
 the GitHub repository is public (D19), so push only when the lead asks. Before each commit: stage files by name, not with
 `git add .`, and run `python scripts/privacy_audit.py` (0 errors). Reader names never go in
 repository files.
+
+## Read before touching the 5 % criterion
+
+- `docs/parenchyma/55` and `configs/criterion_5pct_analysis_v1.json` are frozen. A change needs version 2 with a reason. The analysis was run once on 2026-12-26 (`docs/parenchyma/60`).
+- Viewer v1.15 and engine 1.0.0 still say 15 %. Do not edit them; a new version needs approval.
+- Do not run it on Cohort B (kernel pairs) under this protocol.
+
+## Real DICOM test data
+
+- `<datasets>/idc_dicom_validation` (1.6 GB, public, outside Git). Series identifiers: `local/dicom_plan/inventory_v1.json`.
+- Repeat: `scripts/dicom_validation_download.py`, then `scripts/dicom_reference_reader.py`, then `scripts/dicom_validation_compare.py`. The reference reader must never import `lung_ct` or `pydicom`.
+- Lossless JPEG needs `pip install -e .[dicom-lossless]`.
 
 ## Pending human work
 
