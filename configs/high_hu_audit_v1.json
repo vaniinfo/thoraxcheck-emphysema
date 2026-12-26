@@ -1,0 +1,21 @@
+{
+ "config_id": "high_hu_audit_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before any of these scans was opened for this audit. A later change needs version 2 with the reason.",
+ "approval": "Reviewer hand-off a662c75, task Q02. Publication of totals confirmed by the project lead on 2026-12-26 (DECISIONS D48).",
+ "question": "Where are the values above 4095 HU in the 21 scans that the P04 audit refused, and what do the saved records say about their origin?",
+ "known_before_freeze": ["the 21 HU ranges from the P04 failure messages", "earlier review of 5 other scans (docs/parenchyma/25)", "all scans of this source were converted by scripts/ctrate_fetch.py from a dataset folder that already held HU; that script writes 16-bit integers", "Bits Stored and Pixel Representation are not in the dataset's metadata table"],
+ "scans": {"from": "runs/BF1_borderline_feasibility_20261226/per_scan_local.json", "rule": "status failed with 'InvalidHU: HU range'; exactly 21", "gate": "the P04 exclusion gate is run again; each scan must still be eligible and among the first 100 of the seeded order, otherwise it is skipped, counted and not replaced"},
+ "never_used": ["the 15 refused Cohort B pairs", "Cohorts A, B, C and reserves", "reports and labels", "values at or below -950 HU", "LAA-950 or any density result", "the 5 % criterion"],
+ "read": ["saved CT and five lobe masks", "conversion record: fields of the CT only", "metadata table: manufacturer, rescale slope, intercept and type"],
+ "high_hu_above": 4095,
+ "bands_mm": {"primary": 5.0, "also": 20.0},
+ "position_class": ["inside: any high voxel in the union of the lobe masks", "boundary: none inside, at least one within 5 mm", "outside: none inside or within 5 mm", "indeterminate: geometry or mask not usable"],
+ "concentration_class": {"one main cluster": "largest 26-connected cluster holds at least 90 % of the high voxels", "few clusters": "not so, and at most 10 clusters", "many clusters": "more than 10 clusters"},
+ "provenance": {"confirmed": "Bits Stored, sign, scaling and unit from the source image header", "partial": "scaling and unit recorded in the metadata table only", "unknown": "scaling not recorded"},
+ "encoding_facts": ["12-bit unsigned storage with the recorded scaling could hold the highest value: yes or no", "highest value equals the largest 12-bit value of the recorded scaling, or 32767"],
+ "lineage": ["checksum of the CT equals the conversion record", "lowest and highest value equal the conversion record (taken before the 16-bit conversion)", "file stores int16 without scaling"],
+ "outcome": "codes of high_hu_qc_design_v1, for information; no scan becomes eligible",
+ "publish": "numbers of scans per class and medians over all scans only",
+ "human_reading": "none; if wanted, a separate step"
+}

@@ -1,0 +1,27 @@
+{
+ "config_id": "high_hu_qc_design_v1",
+ "created": "2026-12-26",
+ "status": "PROPOSED DESIGN, frozen for its synthetic tests. Not a production rule. No engine, viewer or measurement script uses it; the existing limit of 4095 HU stays in force everywhere",
+ "code": "src/lung_ct/prospective/high_hu_qc.py", "tests": "tests/test_high_hu_design.py",
+ "limits": {"high_hu_above": 4095, "lower_bound_hu": -2048, "band_mm": 5.0, "untagged_low_share": 0.05, "untagged_low_below_hu": -1024},
+ "limits_note": "engineering choices. 4095 and -2048 are the existing limits; 5 mm is wider than one voxel of the coarse 3 mm masks; the padding share is the one of the DICOM loader",
+ "decision_table": [
+  ["S1_non_finite", "refused", "a value is not a number or infinite"],
+  ["S2_scaling_invalid", "refused", "slope or intercept missing, zero or not finite; unit not HU; Modality LUT table"],
+  ["S3_scaling_ambiguous", "refused", "records give different scaling, or bits or sign are unknown when raw values are converted"],
+  ["S4_bits_overflow", "refused", "stored values use bits above Bits Stored, or HU does not fit in 32 bits"],
+  ["S5_outside_documented_range", "refused", "a value cannot be produced by the documented encoding"],
+  ["P1_below_lower_bound", "refused", "a value below -2048 HU that no tag names as padding"],
+  ["P2_suspected_unnamed_padding", "refused", "more than 5 % of the voxels at one very low value that no tag names (the known GE fault)"],
+  ["P3_named_padding_in_lung", "refused", "named padding inside the lung mask"],
+  ["G1_geometry_or_mask_invalid", "refused", "oblique, sheared or invalid grid; mask on another grid"],
+  ["E1_encoding_not_source_confirmed", "indeterminate", "bits, sign, scaling and unit were not all read from the source image header"],
+  ["E2_at_storage_limit", "indeterminate", "the highest value is the largest the encoding can hold; it may be cut off"],
+  ["L1_high_in_lung", "indeterminate", "a high value inside the lung mask"],
+  ["L2_high_at_lung_boundary", "indeterminate", "a high value outside, within 5 mm of the lung mask"],
+  ["L3_no_lung_mask", "indeterminate", "position cannot be judged"],
+  ["none of these", "eligible_for_human_qc", "a person must still review the CT and the mask; this is not an acceptance"]
+ ],
+ "never": ["name a cause from size or position", "clip, truncate, rescale or ignore a value", "change a mask", "relax the lower bound", "raise the limit for all scans", "accept a scan automatically"],
+ "before_any_production_rule": ["source DICOM with Bits Stored, Pixel Representation, rescale values and padding for each vendor and software generation", "independent reader agreement on every voxel of such series", "review of flagged scans and masks by a qualified person", "a test of how far artifacts change density in the lung", "a new engine version and the lead's approval"]
+}
