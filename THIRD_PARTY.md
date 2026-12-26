@@ -108,3 +108,16 @@ non-commercial research. The four files carry an attribution notice. This is a t
 - Shared copies of the adapted parts must stay CC BY-NC-SA 4.0. They cannot be put under a permissive or commercial licence.
   If the project needs one, these parts must be removed or rewritten independently.
 - The CT-CLIP scripts do not run without the external package and weights.
+
+## 6. Software used for comparison only (2026-12-26)
+
+Installed outside the repository. No file, binary or source of these is in Git, and no project module imports them.
+
+| Software | Version, source | Licence | Use |
+|---|---|---|---|
+| 3D Slicer (with VTK, ITK, DCMTK) | 5.12.4, revision 34645, official download, SHA-512 checked | Slicer licence (BSD-style; states research use, no clinical use) | comparison of counts, volumes and geometry (`docs/parenchyma/67`); DCMTK as second DICOM reader (`68`) |
+| Chest Imaging Platform, Python source | commit `c73ca30a5f6d4e22ee2b812c7d38622190b03a0a`, official GitHub repository | CIP licence (BSD-style) | LAA-950, volume, Perc15 (`67`) |
+| SlicerCIP source | commit `47c90af818e2ef4bdd4420d9a7b2fec7307afe23` | BSD-3-Clause | read only, not run |
+| pandas 3.1.1, python-dateutil 4.0.0, six 1.17.0, tzdata 2026.6, future 1.0.0 | PyPI | BSD-3-Clause; BSD-3-Clause; MIT; Apache-2.0; MIT | needed by CIP |
+
+`scripts/software_comparison_slicer.py` is our own code. It calls CIP functions and contains no CIP source. It fills in the region codes from CIP's own files at run time.

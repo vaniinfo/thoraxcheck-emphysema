@@ -87,10 +87,18 @@ the GitHub repository is public (D19), so push only when the lead asks. Before e
 `git add .`, and run `python scripts/privacy_audit.py` (0 errors). Reader names never go in
 repository files.
 
+## Read first after the review of 2026-12-26
+
+- `docs/parenchyma/72_checkpoint_2026-12-26.md` (current state and open decisions), then `71` (what may and may not be said).
+- **Viewer v1.16 is a candidate**, built by `scripts/build_parenchyma_viewer_v1_16.py`. It changes v1.15 only through a list of replacements. Do not edit v1.15 to make something work in v1.16.
+- `configs/edge_experiment_v1.json` and `configs/software_comparison_v1.json` were run and are closed. A change needs version 2.
+- 3D Slicer and CIP are outside the repository and are never imported by project code. `software_comparison.py run` needs `--tools <folder>`.
+- Reviewer tasks arrive in `NEXT_STEPS.md` on the branch `research-validation-handoff`. They do not relax `CLAUDE.md`.
+
 ## Read before touching the 5 % criterion
 
 - `docs/parenchyma/55` and `configs/criterion_5pct_analysis_v1.json` are frozen. A change needs version 2 with a reason. The analysis was run once on 2026-12-26 (`docs/parenchyma/60`).
-- Viewer v1.15 and engine 1.0.0 still say 15 %. Do not edit them; a new version needs approval.
+- Viewer v1.15 and engine 1.0.0 still say 15 %. Do not edit them. The 5 % criterion is in v1.16 and engine 1.1.0 (`configs/research_criterion_v1.json`).
 - Do not run it on Cohort B (kernel pairs) under this protocol.
 
 ## Real DICOM test data

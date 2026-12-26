@@ -108,3 +108,11 @@ Two synthetic masks per loaded series (a central box and an ellipsoid; 22 measur
 **Decisions needed**
 1. GE scans with untagged −2000 corners cannot be measured today. Proposal: an explicit option, chosen by the user and recorded in the report, that treats a **named** value as padding. Never automatic.
 2. Phantoms: choose another public phantom with consistent headers (new download).
+
+## 10. Amendment, 2026-12-26
+
+The text above is unchanged. Details: `68` and `71`.
+- This is technical verification, not anatomical or clinical validation.
+- Of the 22 measurements, **18 used the full engine and 4 (V06, V07) the statistics function only**.
+- DCMTK has since been used as a further independent reader: 11 of 11 series, 0 different voxels.
+- The cause of the GE padding was found. The two series stay refused.

@@ -15,6 +15,8 @@
 
 **Update 2026-12-26 (clinical feedback, `docs/parenchyma/49`).** The proposed research criterion is now whole-lung LAA-950 of **5 %**. Statements about 15 % below describe the earlier work and are kept as history.
 
+**Update 2026-12-26 (independent review, `docs/parenchyma/71`).** The 5 % analysis and the DICOM tests are technical verification only. Excluding vessels and airways is an established method, not a novelty of this project.
+
 **Words used below.** *Demonstrated* = observed in our own runs, under the stated conditions. *Hypothesis* = plausible, not tested. *Proposed* = an experiment that needs approval. No result here has a physician reference. No novelty is claimed: any such claim needs a new literature search first.
 
 **Relation to the protocol.** The questions RQ1–RQ5 of protocol v0.4 (`docs/emphysema/07`) were written when the VLM comparison was the main line. They map to the workstreams as follows; the protocol itself is unchanged.
@@ -39,8 +41,9 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Not demonstrated** | That any value identifies emphysema; that 15 % is a useful criterion; that regions help in subtle disease (one case only) |
 | **Limitations** | Mostly low LAA-950 values; no scan near 15 %; one hospital; kernel and LAA-950 level are mixed together |
 | **Missing reference** | Physician extent and distribution grades; lung function; scans across the full severity range |
-| **5 % criterion (2026-12-26)** | 3 of 33 scans at or above 5 %, all sharp-kernel; no crossing between methods or counting rules; no scan near 5 % (`docs/parenchyma/60`) |
-| **Next (proposed)** | Compare with independent software (`docs/parenchyma/63`). Scans between 3 and 8 % are needed and require new segmentation |
+| **5 % criterion (2026-12-26)** | 3 of 33 scans at or above 5 %, all sharp-kernel, true status unknown. No crossing between methods or counting rules, but no value between 4.13 and 10.22 %, so equivalence near 5 % is not shown (`docs/parenchyma/60`, `71`) |
+| **Independent software (2026-12-26)** | Same CT and same mask in 3D Slicer and CIP: identical counts in 14 of 14 cases (`docs/parenchyma/67`). Arithmetic only |
+| **Next (proposed)** | Scans near 5 %: protocol in `docs/parenchyma/69`; needs download and segmentation. Published benchmark: access uncertain (`70`) |
 | **Needs physicians for** | The criterion and its method; visual extent grades by region |
 | **Possible publication** | A transparent, versioned volumetric method with regional results against physician grades. Not publishable as a clinical result without them |
 
@@ -71,11 +74,12 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 | **Clinical motivation** | Vessels are dense and airways contain air. Leaving either in the measured lung can shift the percentage of low-attenuation lung |
 | **Question** | How much do vessels, airways and the lung edge change LAA-950, and does the choice of method matter near a decision value? |
 | **Experiments so far** | Methods A–D on 33 scans; exact contribution of each step; 5-scan addendum |
-| **Demonstrated** | Removing segmented vessels always raises LAA-950; removing the airway lumen almost always lowers it (30 of 33). From B to D the value never fell (24 up, 9 unchanged), by 3.9–6.6 % of its value in the 7 scans at or above 1 %. About 90 % of that change comes from vessels |
+| **Demonstrated** | Removing segmented vessels always raises LAA-950; removing the airway lumen almost always lowers it (30 of 33). From B to D the value never fell (exact counts: 28 up, 5 unchanged; the earlier "24 up, 9 unchanged" used rounded values), by 3.9–6.6 % of its value in the 7 scans at or above 1 %. About 90 % of that change comes from vessels |
 | **Hypothesis** | Method choice could change a result near 15 %: by arithmetic, a B value of about 14.1–14.4 % would cross under D. No scan was in that range |
 | **Limitations** | Automatic masks; small vessels and airways remain in every method; observed only up to about 13 % LAA-950 |
 | **Missing reference** | Physician review of our masks (38 rows PENDING); manual vessel and airway masks |
-| **Next (proposed)** | Better handling of the lung edge, tested on synthetic lungs first (`docs/parenchyma/64`). Finish the anatomical QA, then repeat the comparison without scans that fail. Later, test the segmentation on a public reference set (AirRC, AeroPath; needs a download and segmentation) |
+| **Lung edge, synthetic (2026-12-26)** | A targeted edge method removed twice as much non-lung tissue as the one-voxel trim and lost almost no edge emphysema, **but deleted about two thirds of a dense scar. It failed 2 of 5 criteria and is not adopted** (`docs/parenchyma/66`) |
+| **Next (proposed)** | Decide how edge scars should be handled (`docs/parenchyma/72` §9). Finish the anatomical QA, then repeat the comparison without scans that fail. Later, test the segmentation on a public reference set (AirRC, AeroPath; needs a download and segmentation) |
 | **Needs physicians for** | Mask accuracy; which definition of "lung tissue" is clinically intended |
 | **Possible publication** | A step-by-step account of how exclusion choices move LAA-950, with reviewed masks |
 
@@ -209,7 +213,7 @@ R02 has no question in that protocol. Status of the evidence per question: `docs
 
 | Item | Status |
 |---|---|
-| DICOM series loader (`src/lung_ct/ingest/dicom_series.py`) | 41 synthetic tests (`tests/test_dicom_series.py`); 11 public series identical to an independent reader (`docs/parenchyma/61`) |
+| DICOM series loader (`src/lung_ct/ingest/dicom_series.py`) | 41 synthetic tests (`tests/test_dicom_series.py`); 11 public series identical to an independent reader (`docs/parenchyma/61`) and to DCMTK (`68`) |
 | Padding safeguards | Loader: only tagged pixel padding is replaced, and untagged very low values are reported, not changed (`docs/parenchyma/24`). Viewer ROI: stored values below −1500 HU are excluded and counted. In CT-RATE NIfTI, padding was already converted to −1024 (`docs/parenchyma/35`) |
 | Real-DICOM validation | **Done** on 20 public series: `docs/parenchyma/61` (plan: `36`, `47`) |
 

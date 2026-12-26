@@ -127,3 +127,58 @@ IHE: [AI Results (AIR)](https://www.ihe.net/uploadedFiles/Documents/Radiology/IH
 US rules: [21 CFR 892.2050](https://www.ecfr.gov/current/title-21/section-892.2050) · [45 CFR 164.514](https://www.ecfr.gov/current/title-45/section-164.514)
 Overview: [RSNA primer](https://doi.org/10.1148/radiol.232653)
 Section 6 is general engineering practice, to be replaced by the hospital's own rules.
+
+## 11. Amendment, 2026-12-26: operating rules for the roadmap
+
+*Still a proposal (D37). Nothing is implemented or connected, and no patient data was accessed.*
+
+### Receiving images
+
+| Situation | Rule |
+|---|---|
+| Same image sent twice, identical | keep one, count the copy |
+| Same image identifier, different content | **stop the study**, keep both, ask a person |
+| Series sent again later | new version of the input; the earlier result stays and is marked "replaced input" |
+| Transfer incomplete | wait for a quiet period, compare with the expected number of images, check for gaps. If still incomplete: status "incomplete", **no measurement** |
+| Images arrive after the measurement | result marked "input changed"; a person decides on a repeat |
+| Expected number unknown | the gap check alone cannot find missing slices at the top or bottom. Record "completeness not confirmed" and let a person check the lung coverage |
+
+### The right series and the right patient
+
+1. **Source series check** before measuring: CT, original image, kernel, slice spacing, orientation, HU scale, one Frame of Reference. The result stores the identifiers and a fingerprint of the exact images used.
+2. **Several suitable series:** the software proposes and gives reasons; a person chooses. It never chooses silently.
+3. **Association:** each result refers to the study, series and images it came from. A result is never attached by name or date alone.
+4. If the hospital corrects or merges patient records, the links are updated by the hospital's process. Results that cannot be matched are held back.
+
+### Failures
+
+- Every job has one visible state: received, incomplete, refused, waiting, running, failed, waiting for a person, approved, sent.
+- **Temporary faults** (network, busy GPU) are retried up to three times with growing pauses. **Refusals** (unsuitable images) are never retried.
+- Running a job twice must not create two results. The job key is input fingerprint + software version + configuration.
+- After the last retry the job goes to a list that a person checks. **No failure is silent.**
+- Sending counts as done only after storage is confirmed.
+
+### Human approval
+
+- Nothing leaves the service before a named, trained person has checked the segmentation and approved the result.
+- The approval stores who, when, what was seen and which version. A changed result needs a new approval.
+- A rejected result is kept with the reason and is not sent.
+
+### Versions and origin of each result
+
+Stored with every result: input fingerprint; loader, segmentation model and engine versions; configuration and criterion hashes; method (A–D); counting rule; warnings; approval. An old result is **never overwritten**. A new version creates a new result that refers to the old one.
+
+### Two separations
+
+| Separation | Rule |
+|---|---|
+| **Research archive / clinical archive** | separate systems, addresses and access rights. The service has **no write access to the clinical PACS**. Moving anything from research to clinical use is a separate project (step 6) |
+| **Quantitative service / vision-language service** | separate programs, queues, versions, logs and results. The measurement never uses language-model output, and a failure of one does not stop the other. Language-model text is never stored in the same report as measurements. **The first versions contain no language model** |
+
+### Tests to add to the roadmap
+
+| Step | Added exit condition |
+|---|---|
+| 2 | a result always leads back to the exact input and versions |
+| 3 | duplicate, changed, late, incomplete and mixed-patient transfers, each with synthetic data; restart in the middle of a job; full disk; unreachable archive |
+| 5 | test that the service cannot write to the clinical archive |

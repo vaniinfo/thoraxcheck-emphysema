@@ -1,5 +1,7 @@
 # 63. Comparison with other software: readiness and protocol (proposal)
 
+> **Update 2026-12-26:** stage 1 is done: `67`. QIDW access is uncertain: `70`. Stage 2 is not approved.
+
 *2026-12-26. Nothing was installed, requested or downloaded. It extends `56` §5 and uses `52`.*
 
 ## 1. What the "1.2 points" of Kirby 2020 mean

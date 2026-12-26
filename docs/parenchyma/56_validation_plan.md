@@ -7,9 +7,9 @@
 | Stage | Question | Reference | Needs | Status |
 |---|---|---|---|---|
 | A. Numbers | Is the arithmetic right? | synthetic lungs, hand calculation, second program | nothing | done for the engine on synthetic masks (`61`); synthetic lungs still open |
-| B. DICOM | Do we read real scanner files correctly? | three independent readers | 20 public series, 1.6 GB (`47`) | **done:** 11 series identical to the reference (`61`); phantom check open |
+| B. DICOM | Do we read real scanner files correctly? | three independent readers | 20 public series, 1.6 GB (`47`) | **done:** 11 series identical to the reference (`61`) and to DCMTK (`68`); phantom check open |
 | C. Segmentation | Are lung, lobes, airways, vessels right? | a trained person, then a radiologist | people | 38 reviews pending |
-| D. Open-source comparison | Same answer as independent software? | 3D Slicer with Chest Imaging Platform | installing the software | not started |
+| D. Open-source comparison | Same answer as independent software? | 3D Slicer with Chest Imaging Platform | installing the software | **same mask: done** (`67`); own mask: not started |
 | E. Commercial comparison | Same answer as established products? | one or more products (`52`) | access agreement, suitable scans | not started |
 | F. Radiologists | Does it agree with expert reading? | at least two independent readers | protocol, readers | concept in `docs/emphysema/50` |
 | G. Robustness | How much do kernel, dose and slices matter? | paired scans, phantoms | approval; partly protected data | 60 pairs analysed; more proposed |

@@ -74,7 +74,23 @@ of the interim state at that time.
 | D29 | The 1.2-point value of Kirby 2020 is not our tolerance | `docs/parenchyma/63` |
 | D30 | Local commits as vaniinfo; no push | see `git log` |
 
-Decisions now requested: `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
+## Recorded from the reviewer hand-off of 2026-12-26 (branch `research-validation-handoff`, commit `deae2cb`)
+
+D31 and D33 were also confirmed by the project lead directly in the working session, because `CLAUDE.md` requires it.
+
+| # | Decision | What was done |
+|---|---|---|
+| D31 | Build viewer v1.16 with engine 1.1.0. v1.15 and engine 1.0.0 stay frozen | candidate; human QA pending; `docs/parenchyma/65` |
+| D32 | Lung-edge experiment, stage 1, synthetic only. **No erosion is adopted if the targeted method fails** | it failed 2 of 5 criteria; nothing adopted; `66` |
+| D33 | Install 3D Slicer and CIP on D:, outside Git; compare on at most 10 development scans with existing masks | 14 of 14 cases as expected; `67` |
+| D34 | Scans near 5 %: protocol only | `69` |
+| D35 | QIBA / Kirby benchmark: discovery only, no registration or download | `70` |
+| D36 | Review amendments; dated records are kept | `71` |
+| D37 | PACS roadmap extended, on paper only | `58` §11 |
+| D38 | GE scans with untagged padding stay refused; no general option | `68` |
+| D39 | Local commits for approved work; no push without explicit approval | `git log` |
+
+Decisions now requested: `docs/parenchyma/72_checkpoint_2026-12-26.md` §9, then `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)
 

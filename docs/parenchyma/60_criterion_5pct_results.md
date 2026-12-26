@@ -112,3 +112,11 @@ No crossings; none in the 4–6 % band. With five scans, an interval has no usef
 - Masks have not been checked by a person. The tables will be repeated without scans that fail.
 - The threshold was not tuned, and no scan was added to obtain borderline values.
 - **To study 5 % properly we need smooth-kernel scans between about 3 and 8 %** (`56` §5).
+
+## 10. Amendment, 2026-12-26 (independent review)
+
+The text above is unchanged. Details: `71`.
+- "No scan between 4.2 and 10.5 %" holds for the inclusive rule. Under **all** methods and both rules, the empty range is **4.13 to 10.22 %**.
+- "No scan changed side" does not mean that the methods are equivalent.
+- The three scans at or above 5 % are sharp-kernel scans. They are not shown to be false positives.
+- D − B: 28 up, 5 unchanged with exact counts. The older "24 up, 9 unchanged" used rounded values.

@@ -1,5 +1,7 @@
 # 64. Lung-edge experiment: protocol (proposal)
 
+> **Update 2026-12-26:** stage 1 is done: `66`. The targeted method failed two criteria. No method is adopted, and stage 2 is not approved.
+
 *2026-12-26. **Not implemented, not run.** It turns the concept in `54` §7 into a test.*
 
 ## 1. Question

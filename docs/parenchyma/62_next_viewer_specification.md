@@ -1,5 +1,7 @@
 # 62. Specification for the next viewer version (proposal)
 
+> **Update 2026-12-26:** built as v1.16, candidate status: `65`. The text below is the specification as written.
+
 *2026-12-26. **Nothing is implemented.** Viewer v1.15 and engine 1.0.0 stay frozen. The next version gets its own files, tests and freeze record.*
 
 ## 1. Why

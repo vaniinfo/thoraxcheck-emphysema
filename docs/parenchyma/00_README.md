@@ -125,6 +125,14 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 59 | Backlog and decisions requested |
 | 60 | **Results:** 5 % criterion on development scans |
 | 61 | **Results:** real DICOM and numerical validation |
-| 62 | Specification for the next viewer version (not built) |
+| 62 | Specification for the next viewer version (built: 65) |
 | 63 | Comparison with other software: Kirby 2020 explained, readiness, protocol |
-| 64 | Lung-edge experiment: protocol (not run) |
+| 64 | Lung-edge experiment: protocol (stage 1 run: 66) |
+| 65 | Viewer v1.16 and engine 1.1.0: build and test record (candidate, human QA pending) |
+| 66 | **Results:** lung-edge experiment, stage 1, synthetic (targeted method not accepted) |
+| 67 | **Results:** same CT and same mask in 3D Slicer and CIP |
+| 68 | DICOM limitations: GE padding, second independent reader, public phantoms |
+| 69 | Protocol proposal: scans near 5 % (not started) |
+| 70 | The QIBA / Kirby benchmark: what is available (nothing requested) |
+| 71 | Amendments after the independent scientific review |
+| 72 | **Checkpoint 2026-12-26** for the reviewer |

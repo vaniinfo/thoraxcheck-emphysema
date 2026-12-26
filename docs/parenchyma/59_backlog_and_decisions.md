@@ -2,6 +2,8 @@
 
 *2026-12-26. Priority 1 comes first. "Approval" means that work has not started and will not start without it.*
 
+> **Update 2026-12-26, after the independent review:** B5 (second calculation), B6 and B7 are done (`67`, `66`). E3 is built as a candidate (`65`). B8 and E9 changed: see `70` and `68`. Q6, Q7, Q11 and Q13 are answered; Q12 was answered with **no general option**. Open decisions are in `72` §9.
+
 ## 1. Research backlog
 
 | # | Priority | Item | Needs | Stream |

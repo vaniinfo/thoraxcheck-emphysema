@@ -1,5 +1,20 @@
 # Status — ThoraxCheck Emphysema
 
+## 2026-12-26 — Independent review: amendments and technical checks
+
+Checkpoint: `docs/parenchyma/72_checkpoint_2026-12-26.md`.
+
+**Completed**
+- **Amendments** (`71`): earlier results are technical verification only. No value lies between 4.13 and 10.22 % under any method or rule. B to D: 28 up, 5 unchanged (exact counts).
+- **Viewer v1.16, engine 1.1.0** (`65`): built and tested; 5 % criterion from exact counts, hidden for sharp or unknown kernels. **Candidate; not frozen, not sent.**
+- **Lung edge, synthetic** (`66`): the targeted method **failed 2 of 5 criteria**. No method is adopted.
+- **Independent software** (`67`): Slicer and CIP give the same counts and volumes in 14 of 14 cases.
+- **DICOM** (`68`): DCMTK agrees on every voxel of 11 series. The GE padding is explained but stays refused.
+
+**On paper only:** study of scans near 5 % (`69`), benchmark access (`70`), PACS additions (`58` §11).
+
+**Pending:** all human QA (38 rows, 31 usability items, v1.16 pages and texts); all anatomical and clinical validation.
+
 ## 2026-12-26 — Phase 2: quantitative validation
 
 **Completed**

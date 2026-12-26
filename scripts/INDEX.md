@@ -6,7 +6,7 @@
 Setup and safety: `check_setup.py`, `privacy_audit.py`, `link_external_data.py`, `_paths.py`, `_case_ids.py`
 
 Modules: src/lung_ct/ingest/dicom_series.py (module; tests/test_dicom_series.py)
-
+- `dicom_dcmtk_check.py` (second independent reader; docs/parenchyma/68)
 
 ## Preprocessing and geometry
 Modules: src/lung_ct/qc, src/lung_ct/ingest/nifti_loader.py, src/lung_ct/parenchyma/hu.py
@@ -34,6 +34,8 @@ Modules: src/lung_ct/emphysema, src/lung_ct/qct
 - `emphysema_stats.py`
 - `emphysema_stats_multiplicity.py`
 - `qct_engine_regression.py`
+- Engine 1.1.0: `src/lung_ct/qct/engine_v1_1.py`, `criterion.py`, `configs/research_criterion_v1.json`
+- `software_comparison.py`, `software_comparison_slicer.py` (same mask in 3D Slicer and CIP; docs/parenchyma/67)
 
 ## Parenchymal analysis (methods A-D; PQ1, PQ2 33 scans, PQ3A 5-scan addendum)
 Modules: src/lung_ct/parenchyma
@@ -50,6 +52,7 @@ Modules: src/lung_ct/parenchyma
 - `parenchyma_summarise.py`
 - `parenchyma_visual_qa_plan.py`
 - `build_qa_review_index.py` (local index and working register for the human QA)
+- `edge_boundary_experiment.py`, `edge_boundary_report.py` (synthetic lung edge; docs/parenchyma/66)
 
 ## Reconstruction sensitivity
 - `emphysema_cohortB_manifest.py`
@@ -113,6 +116,8 @@ Modules: src/lung_ct/emphysema/active.py, src/lung_ct/agent/evidence.py (no scri
 - `parenchyma_viewer_assets_v1_14.py`
 - `parenchyma_viewer_assets_v1_15.py`
 - `parenchyma_viewer_quality.py`
+- `build_parenchyma_viewer_v1_16.py` (candidate v1.16)
+- `parenchyma_viewer_assets_v1_16.py` (replacements over the frozen v1.15)
 
 ## Frozen blinded physician viewer and reader-page chain (separate from the measurement viewer)
 - `agent_render_checklist.py`
@@ -145,6 +150,7 @@ Modules: src/lung_ct/emphysema/active.py, src/lung_ct/agent/evidence.py (no scri
 - `test_parenchyma_regions.py`
 - `test_parenchyma_roi.py`
 - `test_parenchyma_v115.py`
+- `test_parenchyma_v116.py` (viewer v1.16; docs/parenchyma/65)
 - `test_parenchyma_viewer.py`
 - `test_parenchyma_viewer_display.py`
 - `test_physician_zip.py`
