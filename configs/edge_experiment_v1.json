@@ -1,0 +1,49 @@
+{
+ "config_id": "edge_experiment_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before any run (docs/parenchyma/64 stage 1). A later change needs version 2 with the reason.",
+ "purpose": "Synthetic lungs with exact truth: which lung-edge method removes non-lung tissue while keeping genuine edge lung. No patient data. Not a validation.",
+ "object": {"fine_mm": [0.35, 0.35, 0.25], "voxel_xy_mm": 0.7, "margin_mm": 10, "lung_hu": -860, "lung_texture_sd_hu": 12, "lung_texture_mm": 4.0,
+  "wall_hu": 40, "emphysema_hu": -985, "bulla_hu": -992, "scar_hu": 10, "external_air_hu": -990},
+ "slice_mm": [0.75, 1.0, 1.5, 3.0, 5.0],
+ "slice_note": "0.75 mm stands for the 0.7 mm of document 64, because fine layers of 0.25 mm must add up to whole slices",
+ "simulation": {
+  "smooth": {"psf_sigma_mm": 0.65, "sharpen": 0.0, "noise_sd_hu": {"low": 12, "high": 25}, "noise_corr_mm": 0.7},
+  "sharp": {"psf_sigma_mm": 0.35, "sharpen": 1.0, "sharpen_sigma_mm": 1.0, "noise_sd_hu": {"low": 40, "high": 80}, "noise_corr_mm": 0.0},
+  "noise_rule": "SD given for 1 mm slices, times 1/sqrt(slice mm); values rounded to whole HU and clipped at -1024"
+ },
+ "mask": "segmentation = voxels at least half lung, plus the planted false inclusions of the scenario",
+ "scenarios": {
+  "clean": [], "central": ["central"], "paraseptal": ["paraseptal"], "bulla": ["bulla"], "scar": ["scar"],
+  "contamination": ["wall1", "wall2", "wall4", "diaphragm4"], "external_air": ["external_air"],
+  "paraseptal_contamination": ["paraseptal", "wall1", "wall2", "wall4", "diaphragm4"],
+  "all": ["central", "paraseptal", "bulla", "scar", "wall1", "wall2", "wall4", "diaphragm4", "external_air"]
+ },
+ "development": {"objects": [{"seed": 101, "semi_axes_mm": [32, 42, 46]}], "scenarios": ["paraseptal", "scar", "contamination", "all"], "slice_mm": [1.0, 3.0], "noise": ["low", "high"],
+  "rule": "choose the E3 setting with the smallest mean of (residual non-lung mL + genuine lung removed mL) over all development images; tie: less lung removed. LAA-950 and the 5 % criterion are never read"},
+ "evaluation": {"objects": [{"seed": 201, "semi_axes_mm": [35, 45, 50]}, {"seed": 202, "semi_axes_mm": [30, 47, 44]}], "scenarios": "all", "noise": ["low", "high"], "note": "different seeds, shapes and feature positions; opened once after E3 is fixed"},
+ "arms": {
+  "E0": "mask unchanged",
+  "E1": "one voxel layer removed (6 neighbours), as Methods B and D",
+  "E2": {"distance_mm": [0.5, 1.0, 1.5], "main": 1.0, "rule": "remove voxels whose centre is at most d from the nearest outside voxel centre; if the slice spacing is larger than d: edge not resolvable, nothing corrected"},
+  "E3": {"steps": ["1. on a copy smoothed with sigma smooth_mm (decisions only), dense mask voxels above dense_hu, within depth_mm of the mask surface and connected (6 neighbours) to dense tissue outside the mask, are removed",
+                   "2. of the remaining mask, voxels within band_mm of the outside and above mixed_hu are removed; all other edge voxels stay"],
+         "band_mm": 1.0, "grid": {"smooth_mm": [0.0, 0.7], "dense_hu": [-500, -300, -200], "depth_mm": [3.0, 6.0], "mixed_hu": [-750, -650, -500]}}
+ },
+ "endpoints": ["non-lung removed and residual (mL, %)", "genuine lung removed (mL)", "genuine low-density lung removed (mL, % of planted)", "total volume error (mL, %)", "low-attenuation volume error against planted volume (mL)",
+  "LAA-950 bias against (a) the same image measured in the exact lung region and (b) the planted truth, both counting rules", "range of the bias over slice spacings and between smooth and sharp",
+  "dense-voxel removal bias: LAA-950 of the arm minus LAA-950 after putting back only the genuine lung it removed"],
+ "volume_accounting": "exact fractions: a removed voxel that is 30 % lung counts 0.3 of its volume as lung and 0.7 as non-lung",
+ "primary_counting_rule": "HU <= -950",
+ "acceptance_E3": {
+  "scope": "evaluation images with slices up to 1.5 mm; every criterion must hold; mean over images unless stated",
+  "A1": "less planted low-density lung lost than E1 at EVERY slice spacing up to 1.5 mm, for each kernel, in the scenarios with edge emphysema (paraseptal, bulla, paraseptal_contamination, all)",
+  "A2": "at least as much non-lung tissue removed as E1 at every slice spacing up to 1.5 mm, for each kernel, in the scenarios contamination, paraseptal_contamination and all",
+  "A3": "largest absolute LAA-950 bias against the exact lung region over all images at most 0.5 points and not larger than for E1",
+  "A4": "largest absolute dense-voxel removal bias at most 0.2 points",
+  "A5": "at least 80 % of the planted scar volume kept in every image of the scar scenario",
+  "limits_note": "0.5 and 0.2 points and 80 % are engineering limits set before the run (a tenth and a twenty-fifth of the 5 % value); they are not clinical limits",
+  "if_failed": "E3 is not proposed. No erosion method is adopted instead; the decision goes to the lead"
+ },
+ "limits_known_before": ["simple shapes, no vessels, airways or fissures", "mask errors are planted, not produced by a segmentation model", "sharp kernel and noise are simulated", "no reader and no patient data"]
+}
