@@ -1,0 +1,35 @@
+{
+ "config_id": "phantom_size_check_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before any lesion was measured. A later change needs version 2 with the reason.",
+ "approval": "One phantom series (DECISIONS D44).",
+ "question": "Is the physical size of known objects correct after our DICOM reading (pixel spacing, slice spacing, voxel volume)?",
+ "not_a_test_of": ["emphysema", "HU accuracy", "lung segmentation", "any clinical use"],
+ "data": {"collection": "Lung Phantom, The Cancer Imaging Archive, version 2", "doi": "10.7937/k9/tcia.2015.08a1ixoo", "licence": "CC BY 3.0", "series": "1 series, 237 images, 127,503,952 bytes", "scanner": "GE LightSpeed VCT, LUNG kernel, 1.25 mm slices, 0.703 mm pixels"},
+ "reference": {
+  "source": "sheet 'Nodule Locations' for the phantom, published by the archive with QIN-LungCT-Seg (doi 10.7937/K9/TCIA.2015.1BUVFJR7), CC BY 3.0",
+  "definition": "column 'True Volume (ul)'. The sheet does not say how the volumes were obtained. The maker of this phantom type describes weight divided by density (doi 10.1364/OE.18.015244). The values look rounded to 10 ul",
+  "lesions": [[1, "left", 384, 289, 62, 4350], [2, "left", 386, 224, 73, 4210], [3, "left", 422, 268, 104, 710], [4, "left", 418, 206, 116, 680], [5, "left", 416, 285, 122, 4210], [6, "left", 343, 314, 171, 4210], [7, "right", 120, 265, 57, 4320], [8, "right", 117, 263, 111, 4230], [9, "right", 155, 213, 116, 4290], [10, "right", 127, 254, 131, 570], [11, "right", 178, 354, 133, 4400], [12, "right", 134, 291, 170, 610]],
+  "columns": ["lesion", "lung", "column", "row", "image", "true volume ul"],
+  "image_number_rule": "the sheet does not say whether 'Loc_Z' counts from the first or the last image. Both directions are tested, counted from 1; the direction in which more lesions have a core above -800 HU is used for all 12. No volume is calculated for this choice"
+ },
+ "size_class": "large if the reference volume is 2000 ul or more (8 lesions, nominal 20 mm), otherwise small (4 lesions, nominal 10 mm)",
+ "measurement": {
+  "core_hu": "median within 2 mm of the given position; below -800 HU: lesion not found, reported",
+  "background_hu": "median of voxels below -850 HU in a shell from nominal radius + 3 mm to nominal radius + 8 mm",
+  "threshold": "half-way between core and background, per lesion",
+  "region": "voxels at or above the threshold within nominal radius + 5 mm of the position",
+  "attached_vessels": "primary: opening with a ball of 2 mm radius in physical units, then the connected part nearest the position. Also reported: the same without opening",
+  "volume": "voxel count x voxel volume"
+ },
+ "expected_error": {"boundary_mm": 0.3515625, "explanation": "half a pixel. A boundary that is wrong by this distance changes the volume of a sphere by about 3 x 0.35 / radius: 10 % for the large and 20 % for the small lesions. The edge-enhancing LUNG kernel, partial volume and attached vessels act in this size range", "reference_rounding_ul": 5},
+ "acceptance": {
+  "P1": "all 12 lesions found",
+  "P2": "large lesions: median signed error within +/- 5 %",
+  "P3": "large lesions: each within +/- 10.4 %",
+  "P4": "small lesions: each within +/- 20 %",
+  "P5": "voxel counts and volumes from the project loader, the independent reference reader and SimpleITK agree (counts identical, volume to 1e-6)",
+  "note": "engineering limits derived from half a pixel; not clinical limits. A failure is reported and nothing is tuned"
+ },
+ "sensitivity_of_the_test": "a slice spacing that is wrong by 5 % would shift all volumes by 5 % and would only just reach P2; smaller geometry errors are not excluded by this phantom"
+}
