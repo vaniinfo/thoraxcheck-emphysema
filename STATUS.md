@@ -1,5 +1,11 @@
 # Status — ThoraxCheck Emphysema
 
+## 2026-12-26 — Checkpoint published; review workflow set
+
+- The lead approved publishing the checkpoint below on `main` (D40). No new experiment was run.
+- Later rounds follow the review workflow in `CLAUDE.md` (D41): approved work is pushed when all checks pass, then work stops for review.
+- **Waiting for:** the next scientific review, human QA, and the decisions in `docs/parenchyma/72_checkpoint_2026-12-26.md` §9 (number 10, the push, is answered).
+
 ## 2026-12-26 — Independent review: amendments and technical checks
 
 Checkpoint: `docs/parenchyma/72_checkpoint_2026-12-26.md`.

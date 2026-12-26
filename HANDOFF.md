@@ -83,7 +83,7 @@ Earlier documents refer to these files. None of them is in the lung_ct working t
 
 No Cohort C access; no downloads without approval; no new segmentation, inference, training or experiments
 without approval; no CT images, masks or reports sent to any online service; nothing sent to physicians;
-the GitHub repository is public (D19), so push only when the lead asks. Before each commit: stage files by name, not with
+the GitHub repository is public (D19), so push only under the standing authorization in `CLAUDE.md` ("Review workflow", D41) or when the lead asks. Before each commit: stage files by name, not with
 `git add .`, and run `python scripts/privacy_audit.py` (0 errors). Reader names never go in
 repository files.
 
@@ -93,7 +93,7 @@ repository files.
 - **Viewer v1.16 is a candidate**, built by `scripts/build_parenchyma_viewer_v1_16.py`. It changes v1.15 only through a list of replacements. Do not edit v1.15 to make something work in v1.16.
 - `configs/edge_experiment_v1.json` and `configs/software_comparison_v1.json` were run and are closed. A change needs version 2.
 - 3D Slicer and CIP are outside the repository and are never imported by project code. `software_comparison.py run` needs `--tools <folder>`.
-- Reviewer tasks arrive in `NEXT_STEPS.md` on the branch `research-validation-handoff`. They do not relax `CLAUDE.md`.
+- Reviewer tasks arrive in `NEXT_STEPS.md` on the branch `research-validation-handoff`. They do not relax `CLAUDE.md`. The full round, from reading the tasks to the push and the stop for review, is in `CLAUDE.md`, "Review workflow". Never change that branch.
 
 ## Read before touching the 5 % criterion
 

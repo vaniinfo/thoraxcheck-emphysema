@@ -88,7 +88,14 @@ D31 and D33 were also confirmed by the project lead directly in the working sess
 | D36 | Review amendments; dated records are kept | `71` |
 | D37 | PACS roadmap extended, on paper only | `58` §11 |
 | D38 | GE scans with untagged padding stay refused; no general option | `68` |
-| D39 | Local commits for approved work; no push without explicit approval | `git log` |
+| D39 | Local commits for approved work; no push without explicit approval | `git log`; replaced by D40 and D41 |
+
+## Recorded from the project lead's instructions of 2026-12-26 (publication and review workflow)
+
+| # | Decision | What was done |
+|---|---|---|
+| D40 | Push the eight local commits (`cd96b52` to `c1d505e`) to public `main` after privacy, licensing, regression and currency checks | all checks passed; pushed together with the commit that records D41 |
+| D41 | Permanent review workflow, with standing authorization to commit and push approved deliverables when all checks pass. Exclusions are listed in the rule | `CLAUDE.md`, "Review workflow and standing push authorization" |
 
 Decisions now requested: `docs/parenchyma/72_checkpoint_2026-12-26.md` §9, then `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 

@@ -2,7 +2,7 @@
 
 *Updated 2026-12-26 after the independent review. State and decisions: `docs/parenchyma/72_checkpoint_2026-12-26.md`. Full backlog: `docs/parenchyma/59_backlog_and_decisions.md`.*
 
-**Work has stopped for review. Nothing below starts without its approval.**
+**Work has stopped for review. Nothing below starts without its approval.** The next tasks are expected from the reviewer on the branch `research-validation-handoff` (`CLAUDE.md`, "Review workflow").
 
 ## Research, in order
 
@@ -21,4 +21,4 @@ Licence for the project code (O-4); pinned NiiVue file; manual cleanup; which ag
 
 ## Not to do without a new instruction
 
-Cohorts A, B, C and the reserves; new segmentation; VLM inference; training; downloads or registration; lung-edge stage 2; a GE padding option; physician distribution; changes to v1.15 or engine 1.0.0; a new measurement method; any PACS connection; a push.
+Cohorts A, B, C and the reserves; new segmentation; VLM inference; training; downloads or registration; lung-edge stage 2; a GE padding option; physician distribution; changes to v1.15 or engine 1.0.0; a new measurement method; any PACS connection; a push outside the standing authorization (D41).
