@@ -1,0 +1,22 @@
+{
+ "config_id": "software_comparison_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before any value was compared (docs/parenchyma/63 stage 1). A later change needs version 2 with the reason.",
+ "question": "Same CT, same mask: does independent software give the same counts, volumes and density values? Arithmetic, file reading and geometry only; nothing about anatomy or clinical accuracy.",
+ "software": {
+  "3D Slicer": {"version": "5.12.4", "revision": "34645", "source": "https://download.slicer.org/bitstream/6aa1db04ce9de556d30112bb", "sha512_starts": "5ba320cb67f0acda", "licence": "Slicer licence (BSD-style, research use statement)", "install": "archive extracted on D:, no system installation, temporary settings"},
+  "Chest Imaging Platform (cip_python)": {"commit": "c73ca30a5f6d4e22ee2b812c7d38622190b03a0a", "source": "https://github.com/acil-bwh/ChestImagingPlatform", "licence": "CIP licence (BSD-style)",
+   "note": "official Python source, unmodified, run inside Slicer's Python. No SlicerCIP extension build exists in the Slicer extension catalogue. pandas.DataFrame.append, removed from pandas, is supplied from outside; the conventions file is generated with CIP's own template and XML"}
+ },
+ "stage_synthetic": "small NIfTI scans with counts fixed by construction: different orientations, anisotropic spacing, stored scaling, voxels at -950 HU, a mask exactly on the 5 % line, an off-centre mask",
+ "stage_scans": {"source": "the 33-scan development analysis (runs/PQ2_parenchyma_existing_masks_20261225_074000)", "eligible": "scan measured with all four methods, whole-number HU, CT and all masks present",
+  "rule": "eligible scans in the order of their research code; the first five with a soft kernel and the first five with a sharp kernel. No LAA-950 value, label or method difference is used", "maximum": 10},
+ "masks": "our saved segmentation, Methods A-D; no new segmentation",
+ "quantities": {
+  "voxel count": "Slicer Segment Statistics; VTK histogram", "volume": "Slicer Segment Statistics; CIP Volume", "LAA-950 (< -950)": "CIP LAA950; VTK histogram with 1 HU bins", "LAA-950 (<= -950)": "VTK histogram only; CIP has no inclusive measure (reported as unavailable)",
+  "low-attenuation volume": "from the VTK count and Slicer's voxel volume; CIP does not report it", "Perc15": "CIP; Slicer Segment Statistics has none", "mean, median, SD": "Slicer Segment Statistics; CIP", "histogram, 10 HU": "VTK histogram"
+ },
+ "expected": {"counts": "identical", "volume_relative": 1e-6, "laa_points": 1e-9, "perc15_hu": 0.001, "mean_hu": 0.001, "histogram": "identical", "corner_mm": 0.01},
+ "rule": "any difference is explained before stage 2 of document 63; our method is not changed because of the result",
+ "shared_parts_to_disclose": ["CIP's percentile and sums use numpy, as ours do", "the masks and the CT files are ours", "Slicer reads the NIfTI files with its own reader (ITK), ours uses nibabel"]
+}
