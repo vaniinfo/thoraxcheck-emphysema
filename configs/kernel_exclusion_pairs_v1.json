@@ -1,0 +1,60 @@
+{
+ "config_id": "kernel_exclusion_pairs_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before any Method A, C or D value of these pairs was calculated. A later change needs version 2 with the reason.",
+ "approval": "Single exception for the 60 existing Cohort B pairs (DECISIONS D43), confirmed by the project lead in the working session of 2026-12-26. Every other protection of Cohort B stays in force.",
+ "question": "Does leaving out segmented airways and vessels, without edge erosion, change the gap in LAA-950 between a sharp and a soft reconstruction of the same patient?",
+ "nature": "exploratory; reused development pairs, not an independent validation; no physician reference; no diagnosis",
+ "known_before_freeze": [
+  "Method B, strict counting, is known for these pairs from an earlier study (docs/emphysema/33): median sharp minus soft +9.06 points, sharp higher in 60 of 60",
+  "one pair failed the earlier mapping check (lung centre offset 7.73 mm)",
+  "no Method A, C or D value and no inclusive count of these pairs had been calculated; only the presence of files, kernel names, spacing and matrix sizes were read to write this design",
+  "arithmetic expectation: Method C removes mostly dense voxels, so it raises LAA-950 by a nearly constant factor; a gap in points is then expected to grow a little even if no low-density voxel is treated differently. The decomposition below separates this from the rest"
+ ],
+ "data": {
+  "sample": "runs/EM11_cohortB_manifest_20261221_191632/sample.csv",
+  "columns_read": ["patient_id", "sharp_volume", "soft_volume", "sharp_kernel", "soft_kernel", "manufacturer", "acquisition_equivalence", "sharp_z_spacing_mm", "soft_z_spacing_mm", "sharp_xy_spacing_mm", "soft_xy_spacing_mm", "sharp_matrix", "soft_matrix"],
+  "earlier_measurement": "runs/EM12_cohortB_20261221_220345/pairs.csv",
+  "earlier_columns_read": ["patient_id", "map_mapping_validated", "laa950_A_sharp", "laa950_A_soft"],
+  "never_read": ["report labels", "report text", "model outputs", "physician data"],
+  "masks": "saved masks named in configs/parenchyma_feasibility_v1.json; no new segmentation, no resampling"
+ },
+ "engine": {"module": "lung_ct.qct.engine", "version": "1.0.0", "config": "configs/qct_engine_v1.json", "note": "frozen core of all later versions; the research criterion is removed from the configuration, so no scan is compared with any threshold"},
+ "counting": {"primary": "HU <= -950", "sensitivity": "HU < -950"},
+ "exclusion_rules": [
+  "X1 CT file or a mask is missing, or the CT checksum differs from the segmentation record",
+  "X2 the CT is not native HU by the engine's rule, or a mask is not on the CT grid",
+  "X3 a lobe, the airway lumen, the arteries or the veins are empty inside the lung",
+  "X4 the left lobes do not lie on the patient's left in world coordinates",
+  "X5 the engine reports a failure"
+ ],
+ "exclusion_note": "a pair is used only if both reconstructions pass; excluded pairs are counted with the reason and never replaced",
+ "qc_concern_rules": [
+  "Q1 the earlier mapping check was not passed",
+  "Q2 lung on the first or last image in either reconstruction",
+  "Q3 the automatic lung-mask plausibility check gives a warning in either reconstruction",
+  "Q4 the segmented lung volume differs by more than 5 % between the two reconstructions"
+ ],
+ "unit": "patient (one pair each)",
+ "primary_endpoint": {"name": "C_minus_A", "formula": "(LAA_C_sharp - LAA_C_soft) - (LAA_A_sharp - LAA_A_soft)", "unit": "percentage points", "sign": "positive: the gap between reconstructions is larger with Method C than with Method A; negative: smaller", "population": "all complete pairs"},
+ "secondary_contrasts": {"B_minus_A": ["B", "A"], "D_minus_A": ["D", "A"], "D_minus_B": ["D", "B"], "D_minus_C": ["D", "C"]},
+ "secondary_note": "descriptive; intervals are not adjusted for the number of comparisons; no hypothesis test",
+ "statistics": {"summary": ["n", "median", "mean", "min", "max", "quartiles", "number positive, negative, zero (exact fractions)"], "bootstrap": {"resamples": 10000, "seed": 20261226, "unit": "patient", "interval": "95 % percentile, for the median and for the mean", "report": "number of valid resamples"}},
+ "also_reported": [
+  "LAA-950 per method, soft and sharp; gap per method; absolute gap per method; ratio of sharp to soft is not reported because soft values are near zero",
+  "lung volume, low-attenuation volume, removed voxels by cause",
+  "decomposition of C - A in each scan: denominator part = 100 * low_A * (1/n_C - 1/n_A); removed-low-voxel part = -100 * low_removed / n_C; the two add up exactly to LAA_C - LAA_A",
+  "low-attenuation voxels inside each excluded structure (structures may overlap; not additive)"
+ ],
+ "groups": {"kernel_only": "same matrix, same voxel spacing and same position of both grids, and only the kernel differs in the record", "kernel_and_geometry": "all other pairs", "rule": "reported separately; no cause is assigned in the second group"},
+ "common_mask_sensitivity": {
+  "eligible": "kernel_only pairs in which both CTs and all 12 masks of both reconstructions have the same shape and affine (0.001 mm)",
+  "arms": ["both images with the soft masks", "both images with the sharp masks"],
+  "use": "the primary contrast under each common mask set shows the effect of intensity alone; the difference to the own-mask result shows the effect of mask changes",
+  "otherwise": "not available; no registration and no resampling"
+ },
+ "sensitivity": ["strict counting", "pairs without any QC concern", "each group"],
+ "stop_rules": ["Method B with strict counting must reproduce the earlier stored values to 0.001 points in every measured scan; otherwise stop before any contrast is calculated", "component counts must equal the engine counts exactly"],
+ "not_allowed": ["comparison with 5 % or any other threshold", "report labels", "choosing or tuning an exclusion from these results", "correction from sharp to soft values", "other Cohort B analyses"],
+ "outputs": "new folder runs/KX1_*; values per patient stay local; only aggregates may be published"
+}

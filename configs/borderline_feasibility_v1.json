@@ -1,0 +1,24 @@
+{
+ "config_id": "borderline_feasibility_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before any value of these scans was calculated. A later change needs version 2 with the reason.",
+ "approval": "Reviewer hand-off 1173c90, task P04. Audit of data that already exist; no download, no segmentation, no selection of a study cohort.",
+ "question": "How many eligible patients with an existing CT and lung mask fall in each LAA-950 stratum, and what would it cost to fill the strata of docs/parenchyma/69?",
+ "known_before_freeze": ["counts of patients after each exclusion rule, and of kernel, spacing, contrast and inflation flags", "all remaining patients have only fast-mode (3 mm) lung masks", "an older proxy value (Method B-like, strict, other airway rule) exists for these scans; it is not read and was not looked up"],
+ "frame": {"file": "runs/EM3_cohort_pool_20261221_120948/pool_measurements.csv", "columns_read": ["case", "seg_mode", "hu_valid", "laterality_verified", "qc_status", "lobes_missing", "coverage_cut", "kernel_class", "z_spacing_mm", "contrast", "poor_inflation_flag"], "never_read": ["report label", "proxy values", "model outputs"]},
+ "gates": {
+  "protected_config": "configs/parenchyma_feasibility_v1.json",
+  "unavailable_here": {"cohort_C": "the list is never linked to this repository. Cohort C was defined as patients whose image had never been downloaded or listed; every scan of this frame was on disk before that definition, so the two sets are disjoint by construction", "reader_grades_received": "folder not linked; the lists of patients already seen by readers and of all pilot and demonstration pages are applied instead"},
+  "already_analysed": ["runs/PQ2_parenchyma_existing_masks_20261225_074000", "runs/PQ3A_addendum_20261225_144650"],
+  "rule": "identifiers are read by the program only to exclude; no protected CT, report or label is opened"
+ },
+ "eligible_main": {"kernel_class": "soft", "contrast": "non_contrast", "max_z_spacing_mm": 3.0, "qc": "status ok, HU valid, laterality verified, lung not cut, five lobes"},
+ "order": {"seed": 20261226, "rule": "eligible patients sorted by identifier, then one seeded permutation; the first 100 are measured in that order, never replaced because of a value"},
+ "cap": 100,
+ "baseline": {"method": "A (union of the five saved lobe masks)", "counting": "HU <= -950, exact counts", "not_calculated": ["Method B", "Method C", "Method D", "strict counting"]},
+ "strata": [["below 1 %", 0, 1], ["1 to below 3 %", 1, 3], ["3 to below 5 %", 3, 5], ["5 to below 8 %", 5, 8], ["8 to below 15 %", 8, 15], ["15 % or more", 15, 101]],
+ "strata_rule": "lower limit included, upper limit excluded, from whole counts",
+ "targets": {"below 1 %": 8, "1 to below 3 %": 10, "3 to below 5 %": 17, "5 to below 8 %": 17, "8 to below 15 %": 10, "15 % or more": 8},
+ "report": ["flow of exclusions", "number and share per stratum with 95 % Wilson interval", "the same by inflation flag", "failures with reasons", "time", "patients needed to fill each stratum: target / share, with the interval"],
+ "outputs": "new folder runs/BF1_*; values per scan stay local; the ordered list is not a study cohort"
+}

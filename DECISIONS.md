@@ -97,6 +97,18 @@ D31 and D33 were also confirmed by the project lead directly in the working sess
 | D40 | Push the eight local commits (`cd96b52` to `c1d505e`) to public `main` after privacy, licensing, regression and currency checks | all checks passed; pushed together with the commit that records D41 |
 | D41 | Permanent review workflow, with standing authorization to commit and push approved deliverables when all checks pass. Exclusions are listed in the rule | `CLAUDE.md`, "Review workflow and standing push authorization" |
 
+## Recorded from the reviewer hand-off of 2026-12-26 (branch `research-validation-handoff`, commit `1173c90`, tasks P01–P08)
+
+D42 to D45 were also confirmed by the project lead directly in the working session, because `CLAUDE.md` requires it.
+
+| # | Decision | What was done |
+|---|---|---|
+| D42 | Build a new candidate viewer and engine version after v1.16 / 1.1.0 with stricter acquisition checks. All earlier versions stay unchanged; no freeze, no distribution | `docs/parenchyma/73` |
+| D43 | **Single exception for Cohort B:** one new exploratory analysis of the 60 existing pairs, Methods A–D, saved CTs and masks only. No reports, labels, downloads or new segmentation. All other protection stays | design frozen first: `configs/kernel_exclusion_pairs_v1.json`; `docs/parenchyma/77` |
+| D44 | Download one public phantom series if licence and exact reference sizes are confirmed first | `docs/parenchyma/78` |
+| D45 | Group-level results of P04, P05 and P06 may be published after all checks. No value for a single patient | – |
+| D46 | Human-review material, clinical question list, existing-data audit and inquiry drafts. Nothing is sent | `docs/parenchyma/74`, `75`, `76`, `79` |
+
 Decisions now requested: `docs/parenchyma/72_checkpoint_2026-12-26.md` §9, then `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)
