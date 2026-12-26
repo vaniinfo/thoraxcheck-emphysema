@@ -1,5 +1,28 @@
 # Status — ThoraxCheck Emphysema
 
+## 2026-12-26 — migration closed; research phase
+
+**Migration: COMPLETE and accepted by the lead (D16).** Baseline: local commit `f567a73` (423 files). No further restructuring. Public GitHub repository approved on 2026-12-26 (D19). All new emphysema work happens in this repository; lung_ct stays unchanged as the archive.
+
+**Outstanding engineering items. None of them blocks local research.**
+
+| Item | State |
+|---|---|
+| GitHub repository | public by the lead's decision (D19): `github.com/vaniinfo/thoraxcheck-emphysema` |
+| Licensing | no general licence chosen yet (O-4); the CT-CLIP parts are CC BY-NC-SA 4.0 (`THIRD_PARTY.md` section 5) |
+| NiiVue 0.69.0 | used by two older page builders, not in this repository; needs a pinned copy with its hash (`docs/BLINDED_VIEWER_VERSIONS.md`) |
+| Temporary acceptance files | three items to delete by hand (listed in the migration hand-over) |
+
+**Prepared on 2026-12-26 (nothing sent to physicians, downloaded or reviewed by a person)**
+- Research-readiness report: `docs/parenchyma/48_research_readiness.md`.
+- First demonstration, PQ-05: `docs/parenchyma/44`. Page and freeze hashes unchanged (22 / 22).
+- Anatomical QA guide and local index: `docs/parenchyma/45`. Answers go to `local/human_review/`, not to the archive.
+- Usability walkthrough, all 31 items: `docs/parenchyma/46`.
+- Real-DICOM plan, 20 public series, 1.6 GB: `docs/parenchyma/47`. **Two loader gaps found** (projection series accepted; padding tag read from the first file only); code not changed yet.
+- Research portfolio R01–R05: `RESEARCH_TOPICS.md`.
+
+**Unchanged:** viewer v1.15 FROZEN; demonstration NOT SENT; anatomical QA 38 rows PENDING; usability 31 items NOT TESTED; no real DICOM read; the 15 % criterion is proposed, not validated.
+
 ## 2026-12-25 — migration complete; first local commit
 
 - The final checks passed and the first commit was made locally as `vaniinfo`: 423 files. **No remote, nothing pushed.**

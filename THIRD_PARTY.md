@@ -1,6 +1,6 @@
 # Code ownership and third-party licence inventory
 
-*2026-12-25, made during the extraction (decision D7: the repository stays private, with no licence granted until this inventory is reviewed). Sources:*
+*2026-12-25, made during the extraction (decision D7). Since 2026-12-26 the repository may be public (D19); no general licence is granted. Sources:*
 - *the lung_ct model / dataset register `docs/emphysema/02b_model_dataset_register.csv` (licences as recorded there; re-check before any distribution);*
 - *installed package metadata (read with `importlib.metadata` from the lung_ct core and model environments on 2026-12-25).*
 
@@ -9,7 +9,7 @@
 | Item | Finding | Open point |
 |---|---|---|
 | 197 Python files copied from lung_ct (scripts, `src/lung_ct`, tests) | written in the lung_ct project. No file carries a third-party copyright line, licence header or "adapted from / copied from / ported from" note (search of all copied `.py` files; the 6 hits refer to the project's own runs or scripts) | The absence of a marker is not proof of authorship. CT-CLIP parts: reviewed, see section 5. Still to review: the browser test harness (`scripts/test_canvas_viewer.py`, DevTools protocol, stdlib only) |
-| lung_ct licence | **lung_ct has no LICENSE file** | The owner of the project code decides the licence (D7). Until then: private, all rights reserved by the owner |
+| lung_ct licence | **lung_ct has no LICENSE file** | The owner of the project code decides the licence (D7). Until then: all rights reserved by the owner, except the CT-CLIP-adapted parts (section 5) |
 | New files (`scripts/_paths.py`, `link_external_data.py`, `privacy_audit.py`, `tools/migration/*`, `tests/isolation/*`, docs) | written during the extraction | same owner |
 | Third-party source code vendored | **none**. Model code (CT-CLIP, COLIPRI, TotalSegmentator, NV-Segment-CT, MedGemma, NV-Reason-CT) is used from external environments. NiiVue 0.69.0 (BSD-2-Clause), which two page builders embed, is not in the repository either. Adapted code: section 5 | keep external |
 
@@ -98,11 +98,12 @@ No upstream file is copied into the repository.
 | Training data (CT-RATE training split) | gated; no redistribution | never used or stored here |
 | Research data (CT-RATE validation split) | the same terms | external, read-only; nothing from it in Git |
 
-**Conclusion:** the licence itself, not the fact that the repository is private, permits storing the adapted parts here for
+**Conclusion:** the licence itself permits storing the adapted parts here for
 non-commercial research. The four files carry an attribution notice. This is a technical review, not legal advice.
 
 **Restrictions that remain:**
-- No distribution, including a push that gives others access, until the lead has resolved the licensing questions (D7).
+- The lead approved public distribution on 2026-12-26 (D19). The adapted parts listed above are shared under CC BY-NC-SA 4.0
+  (https://creativecommons.org/licenses/by-nc-sa/4.0/), with attribution and a note of changes.
 - Shared copies of the adapted parts must stay CC BY-NC-SA 4.0. They cannot be put under a permissive or commercial licence.
   If the project needs one, these parts must be removed or rewritten independently.
 - The CT-CLIP scripts do not run without the external package and weights.

@@ -7,8 +7,9 @@ then `STATUS.md`, `DECISIONS.md` and `NEXT_STEPS.md`.
 
 The emphysema and quantitative-parenchyma research workstream, taken out of the lung_ct (ThoraxCheck)
 repository on 2026-12-25. The extraction was a local copy: lung_ct and its results were not changed,
-and lung_ct stays the archive of the historical run outputs. The migration ended with the first local commit
-(`docs/migration/MIGRATION_REPORT.md` §14); work from here on is research, not restructuring. Research workstreams R01–R05 are described
+and lung_ct stays the archive of the historical run outputs. **The migration is complete and accepted (2026-12-26, D16).** Its baseline is the first local commit `f567a73`
+(`docs/migration/MIGRATION_REPORT.md` §14). Work from here on is research, not restructuring; the open engineering items are listed in
+`STATUS.md` and block nothing locally. The current research plan is `docs/parenchyma/48_research_readiness.md`. Research workstreams R01–R05 are described
 in `RESEARCH_TOPICS.md`. They are research questions, not committed publications.
 
 ## Where things are
@@ -82,11 +83,12 @@ Earlier documents refer to these files. None of them is in the lung_ct working t
 
 No Cohort C access; no downloads without approval; no new segmentation, inference, training or experiments
 without approval; no CT images, masks or reports sent to any online service; nothing sent to physicians;
-no push or remote until the lead approves it (D12, D15). Before each commit: stage files by name, not with
+the GitHub repository is public (D19), so push only when the lead asks. Before each commit: stage files by name, not with
 `git add .`, and run `python scripts/privacy_audit.py` (0 errors). Reader names never go in
 repository files.
 
 ## Pending human work
 
-- Anatomical QA: 38 rows PENDING. Usability checklist: 31 items NOT TESTED.
+- Anatomical QA: 38 rows PENDING (`docs/parenchyma/45`). Usability checklist: 31 items NOT TESTED (`docs/parenchyma/46`).
+  Record answers in `local/human_review/`. The archive copies are part of the v1.15 freeze record and are never written.
 - Physician demonstration package (archive run `PD4_…`) is NOT SENT.

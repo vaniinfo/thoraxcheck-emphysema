@@ -1,6 +1,8 @@
 # ThoraxCheck emphysema (research repository)
 
-**Research use only. Not a diagnosis. Not validated for clinical use. Private repository; no licence granted (see `DECISIONS.md`, D7).**
+**Research use only. Not a diagnosis. Not validated for clinical use. No general licence is granted for this repository (see `DECISIONS.md`, D19).**
+
+Parts of four scripts are adapted from [CT-CLIP](https://github.com/ibrahimethemhamamci/CT-CLIP) (I. E. Hamamci et al.) and are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): attribution, non-commercial use, share-alike. The parts and the changes made are listed in `THIRD_PARTY.md`, section 5. No CT images, masks, model weights or scan identifiers are included.
 
 This repository holds the ThoraxCheck emphysema research line, extracted on 2026-12-25 from the earlier `lung_ct` working repository (which stays unchanged as the archive of record):
 - quantitative CT densitometry (the historical EM1 engine and the versioned QCT engine 1.0.0);

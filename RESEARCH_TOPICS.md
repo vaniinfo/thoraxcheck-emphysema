@@ -1,19 +1,46 @@
 # Research topics: workstreams R01–R05
 
-*Organisation of the existing research, made during the extraction (2026-12-25). These are **workstreams, not committed publications**. Everything below is taken from the existing records (paths given). Nothing new was measured to write it. Where a source doc is listed in `.gitignore` (D4: it contains scan identifiers), it is in the local working tree only.*
+*Organisation of the existing research, made during the extraction (2026-12-25); summaries per workstream added 2026-12-26. These are **workstreams, not committed publications**. Everything below is taken from the existing records (paths given). Nothing new was measured to write it. Where a source doc is listed in `.gitignore` (D4: it contains scan identifiers), it is in the local working tree only.*
 
-**Research questions (protocol v0.4, `docs/emphysema/07`).**
-- RQ1 (primary): does a 3D vision-language model add emphysema detection information beyond quantitative CT densitometry?
-- RQ2 (primary): are VLM assessments more stable across reconstruction differences while keeping acceptable physician-referenced accuracy?
-- RQ3 (secondary): can quantitative and VLM evidence identify disagreements that need physician review?
-- RQ4 (exploratory): can regional quantitative analysis characterise subtle emphysema that whole-lung LAA-950 represents poorly?
-- RQ5 (exploratory): what limitations do current generative medical LVLMs show for emphysema?
+**What the project studies.** How emphysema can be measured on chest CT, how far those measurements can be trusted, and what a physician needs in order to use them. Comparing vision-language models with quantitative CT is one of five workstreams (R04), not the project as a whole.
 
-Status of the evidence per question: `docs/emphysema/07` (evidence table), `docs/emphysema/28a` (Phase 4 executive summary).
+| | Workstream | State of the evidence (2026-12-26) |
+|---|---|---|
+| R01 | Volumetric quantitative assessment | measurement works and is reproducible; clinical meaning not tested |
+| R02 | Vessel and airway exclusion | effect measured on 33 scans; mask accuracy not reviewed |
+| R03 | Reconstruction and acquisition sensitivity | strongest result: a large, consistent kernel effect in 60 pairs |
+| R04 | Vision-language models | exploratory, against report labels only; several negative results |
+| R05 | Physician assessment and validation | prepared; no physician evidence yet |
+
+**Words used below.** *Demonstrated* = observed in our own runs, under the stated conditions. *Hypothesis* = plausible, not tested. *Proposed* = an experiment that needs approval. No result here has a physician reference. No novelty is claimed: any such claim needs a new literature search first.
+
+**Relation to the protocol.** The questions RQ1–RQ5 of protocol v0.4 (`docs/emphysema/07`) were written when the VLM comparison was the main line. They map to the workstreams as follows; the protocol itself is unchanged.
+- RQ1 (primary): does a 3D vision-language model add emphysema detection information beyond quantitative CT densitometry? → R04
+- RQ2 (primary): are VLM assessments more stable across reconstruction differences while keeping acceptable physician-referenced accuracy? → R03, R04
+- RQ3 (secondary): can quantitative and VLM evidence identify disagreements that need physician review? → R04, R05
+- RQ4 (exploratory): can regional quantitative analysis characterise subtle emphysema that whole-lung LAA-950 represents poorly? → R01
+- RQ5 (exploratory): what limitations do current generative medical LVLMs show for emphysema? → R04
+
+R02 has no question in that protocol. Status of the evidence per question: `docs/emphysema/07` (evidence table), `docs/emphysema/28a` (Phase 4 executive summary).
 
 ---
 
 ## R01: Volumetric quantitative emphysema assessment
+
+| | |
+|---|---|
+| **Clinical motivation** | Visual grading of emphysema varies between readers. A volumetric density measure could describe extent and distribution in a repeatable way |
+| **Question** | Can whole-lung and regional density measures describe emphysema extent consistently, and do regions show what the whole-lung value hides? |
+| **Experiments so far** | 33-scan analysis; separate 5-scan addendum; engine regression; ten regions; ROI and histogram in viewer v1.15 |
+| **Demonstrated** | QCT engine 1.0.0 reproduces all 33 + 5 archived measurements exactly. In the 33 scans, whole-lung LAA-950 (method B) has a median of 0.26 % and a maximum of 12.8 % |
+| **Not demonstrated** | That any value identifies emphysema; that 15 % is a useful criterion; that regions help in subtle disease (one case only) |
+| **Limitations** | Mostly low LAA-950 values; no scan near 15 %; one hospital; kernel and LAA-950 level are mixed together |
+| **Missing reference** | Physician extent and distribution grades; lung function; scans across the full severity range |
+| **Next (proposed)** | Decide which method the 15 % criterion is meant for. Then measure scans that span 10–20 %, which needs new segmentation |
+| **Needs physicians for** | The criterion and its method; visual extent grades by region |
+| **Possible publication** | A transparent, versioned volumetric method with regional results against physician grades. Not publishable as a clinical result without them |
+
+**Where the evidence is**
 
 | Item | Where |
 |---|---|
@@ -35,6 +62,21 @@ Status of the evidence per question: `docs/emphysema/07` (evidence table), `docs
 
 ## R02: Pulmonary vessel and airway exclusion
 
+| | |
+|---|---|
+| **Clinical motivation** | Vessels are dense and airways contain air. Leaving either in the measured lung can shift the percentage of low-attenuation lung |
+| **Question** | How much do vessels, airways and the lung edge change LAA-950, and does the choice of method matter near a decision value? |
+| **Experiments so far** | Methods A–D on 33 scans; exact contribution of each step; 5-scan addendum |
+| **Demonstrated** | Removing segmented vessels always raises LAA-950; removing the airway lumen almost always lowers it (30 of 33). From B to D the value never fell (24 up, 9 unchanged), by 3.9–6.6 % of its value in the 7 scans at or above 1 %. About 90 % of that change comes from vessels |
+| **Hypothesis** | Method choice could change a result near 15 %: by arithmetic, a B value of about 14.1–14.4 % would cross under D. No scan was in that range |
+| **Limitations** | Automatic masks; small vessels and airways remain in every method; observed only up to about 13 % LAA-950 |
+| **Missing reference** | Physician review of our masks (38 rows PENDING); manual vessel and airway masks |
+| **Next (proposed)** | Finish the anatomical QA, then repeat the comparison without scans that fail. Later, test the segmentation on a public reference set (AirRC, AeroPath; needs a download and segmentation) |
+| **Needs physicians for** | Mask accuracy; which definition of "lung tissue" is clinically intended |
+| **Possible publication** | A step-by-step account of how exclusion choices move LAA-950, with reviewed masks |
+
+**Where the evidence is**
+
 | Item | Where |
 |---|---|
 | Methods A–D (whole lung; edge-trimmed; minus segmented vessels and airways; both) | `src/lung_ct/parenchyma/methods.py`, `docs/parenchyma/03`, `10` |
@@ -49,6 +91,21 @@ Status of the evidence per question: `docs/emphysema/07` (evidence table), `docs
 
 ## R03: Reconstruction kernel and acquisition sensitivity
 
+| | |
+|---|---|
+| **Clinical motivation** | The same patient can get a different LAA-950 only because the images were reconstructed differently. That affects follow-up and any fixed threshold |
+| **Question** | How far do kernel, slice geometry and noise move density measures, and what must be recorded or controlled? |
+| **Experiments so far** | 15 pairs, then 60 sharp / soft pairs (Cohort B) with common-mask controls; texture tests; crop-placement tests |
+| **Demonstrated** | LAA-950 was higher on the sharp kernel in 60 / 60 pairs (median +9.06 points, 95 % CI 6.65–11.12). The gap stayed with a common lung mask (+9.05). In the 22 Siemens pairs, where only the kernel differed on record, it was +9.65. Absolute agreement was poor (ICC 0.12) |
+| **Hypothesis** | Higher noise pushes voxels below −950 HU. Noise was higher in 60 / 60 sharp images, but the cause was not tested |
+| **Limitations** | One hospital; same acquisition is probable, not confirmed; 48 of 60 report-negative; Philips pairs also differ in slice geometry |
+| **Missing reference** | Phantom or repeat scans; a physician reading of both reconstructions |
+| **Next (proposed)** | Test whether vessel exclusion changes the kernel gap, using masks that already exist. Cohort B is protected, so this needs approval. Validate the DICOM loader so that kernel and dose are read from real files |
+| **Needs physicians for** | Whether a sharp-kernel value would mislead them; which reconstruction they would accept |
+| **Possible publication** | The most mature line: paired kernel sensitivity with segmentation controls. The effect itself is already described in the literature (`docs/emphysema/01`), so any contribution lies in the paired design and controls |
+
+**Where the evidence is**
+
 | Item | Where |
 |---|---|
 | Reconstruction pairs (EM4), robustness (EM7), Cohort B 60 sharp / soft pairs (EM11 / EM12) | `docs/emphysema/16`, `20`, `24`, `33` |
@@ -62,6 +119,22 @@ Status of the evidence per question: `docs/emphysema/07` (evidence table), `docs
 - Most Cohort B pairs are report-negative (48 / 60).
 
 ## R04: VLM-based emphysema assessment and quantitative evidence
+
+| | |
+|---|---|
+| **Clinical motivation** | A model that reads the whole scan might notice patterns that a density threshold misses, or flag doubtful cases for review |
+| **Question** | Do vision-language models add information to quantitative CT, and how reliable are their answers? |
+| **Experiments so far** | CT-CLIP and COLIPRI scores on 278 development scans; 60-pair stability; crop placement; MedGemma and NV-Reason-CT probes |
+| **Demonstrated** | Against report labels (32 of 278 positive), AUROC was 0.827 for COLIPRI, 0.751 for CT-CLIP and 0.704 for LAA-950. The COLIPRI and LAA-950 difference did not survive correction for multiple comparisons. Adding COLIPRI to LAA-950 raised report-label AUROC by 0.142; adding LAA-950 to COLIPRI gave 0.007 (interval includes 0) |
+| **Also demonstrated** | Model scores moved less than LAA-950 between reconstructions, but changed with crop placement. Generative models gave unreliable severity and structured answers |
+| **Not demonstrated** | Clinical accuracy; superiority to quantitative CT; that combining the two helps physicians |
+| **Limitations** | Report labels favour models trained on the same hospital's reports; development data were reused; stable is not the same as correct |
+| **Missing reference** | Blinded physician readings; data from another hospital |
+| **Next (proposed)** | No new model runs now. Wait for physician readings, then the frozen comparison in `docs/emphysema/50`. Cohort C comes last |
+| **Needs physicians for** | The reference for every accuracy claim; review of disagreements |
+| **Possible publication** | Reconstruction and crop sensitivity of CT vision-language scores, with the negative results for generative models |
+
+**Where the evidence is**
 
 | Item | Where |
 |---|---|
@@ -83,6 +156,21 @@ Status of the evidence per question: `docs/emphysema/07` (evidence table), `docs
 - All results are on development data; they are descriptive and unadjusted where stated.
 
 ## R05: Physician assessment and validation
+
+| | |
+|---|---|
+| **Clinical motivation** | No measure is useful unless physicians understand it, trust it for the right reasons, and agree on what it is compared with |
+| **Question** | How consistently do physicians grade emphysema on these scans, and is the measurement display understandable and useful? |
+| **Experiments so far** | None with physicians under protocol. Blinded pilot (14 + 2 pages), analysis plan, demonstration package, viewer v1.15 |
+| **Demonstrated** | Technical readiness only: pages, measurements and controls pass automated tests |
+| **Not demonstrated** | Reader agreement, usability, diagnostic value. The only gradings (4 scans, one reader) were not blinded |
+| **Limitations** | The pilot measures agreement between two readers and usability. It cannot test accuracy or compare readers with the measurements |
+| **Missing reference** | All of it: at least two blinded readers and an adjudication rule (`docs/emphysema/50`) |
+| **Next (proposed)** | Human QA and usability of PQ-05; one supervised demonstration; then a decision on sending the blinded pilot |
+| **Needs physicians for** | Everything beyond engineering |
+| **Possible publication** | A reader-agreement and usability study first; a validation study only with a separate protocol |
+
+**Where the evidence is**
 
 | Item | Where |
 |---|---|
@@ -106,7 +194,7 @@ Status of the evidence per question: `docs/emphysema/07` (evidence table), `docs
 |---|---|
 | DICOM series loader (`src/lung_ct/ingest/dicom_series.py`) | 25 synthetic tests (`tests/test_dicom_series.py`); **no real DICOM read yet** |
 | Padding safeguards | Loader: only tagged pixel padding is replaced, and untagged very low values are reported, not changed (`docs/parenchyma/24`). Viewer ROI: stored values below −1500 HU are excluded and counted. In CT-RATE NIfTI, padding was already converted to −1024 (`docs/parenchyma/35`) |
-| Real-DICOM validation | Plan and candidate public datasets in `docs/parenchyma/36`. **No download.** It resumes only after the lead approves a specific dataset selection |
+| Real-DICOM validation | Plan and candidate public datasets in `docs/parenchyma/36`. **No download.** Recommended set of 20 series: `docs/parenchyma/47`, waiting for approval. Two loader gaps to fix first |
 
 ## Literature
 

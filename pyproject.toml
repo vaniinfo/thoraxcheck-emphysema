@@ -8,7 +8,7 @@ name = "thoraxcheck-emphysema"
 version = "0.1.0"
 description = "ThoraxCheck emphysema research: quantitative CT, parenchymal methods A-D, VLM experiments, physician viewer (research use only)"
 requires-python = ">=3.11"
-# Private repository; no licence granted yet (decision D7, 2026-12-25). See THIRD_PARTY.md for dependency licences.
+# No general licence granted yet (decision D19, 2026-12-26). See THIRD_PARTY.md for dependency licences.
 # Core environment only. Versions pinned to the lung_ct core environment used for all frozen results (2026-12-25).
 # Model environments (segmentation, CT-CLIP, COLIPRI, NV-Reason-CT, MedGemma) stay external (config / HANDOFF.md).
 dependencies = [

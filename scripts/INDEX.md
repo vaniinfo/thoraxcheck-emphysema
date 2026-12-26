@@ -49,6 +49,7 @@ Modules: src/lung_ct/parenchyma
 - `parenchyma_qc_register.py`
 - `parenchyma_summarise.py`
 - `parenchyma_visual_qa_plan.py`
+- `build_qa_review_index.py` (local index and working register for the human QA)
 
 ## Reconstruction sensitivity
 - `emphysema_cohortB_manifest.py`

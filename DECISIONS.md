@@ -44,6 +44,17 @@ of the interim state at that time.
 | D14 | Sanitised successor of the frozen blinded viewer builder | `docs/BLINDED_VIEWER_VERSIONS.md` |
 | D15 | No open-source licence; CT-CLIP provenance reviewed before the commit; no remote distribution until licensing is resolved | `THIRD_PARTY.md` section 5 |
 
+## Decided (project lead, 2026-12-26, "Transition from Migration to Research")
+
+| # | Decision | What was done |
+|---|---|---|
+| D16 | Migration accepted and complete; baseline `f567a73`. No further restructuring. All emphysema work continues here | `STATUS.md`, `HANDOFF.md` |
+| D17 | GitHub setup, licensing, a pinned NiiVue file and manual cleanup are separate engineering items and do not block local research | listed in `STATUS.md` |
+| D18 | R01–R05 stay distinct workstreams; the project is not only a VLM comparison | `RESEARCH_TOPICS.md` |
+| D19 | The repository may be public; commit and push to `github.com/vaniinfo/thoraxcheck-emphysema` approved. Replaces the private-only and no-distribution parts of D7, D12 and D15. No general licence has been chosen (O-4 stays open) | CT-CLIP notice in `README.md`; `THIRD_PARTY.md` section 5; privacy audit of the files and of the first commit |
+
+Decisions now requested from the lead: `docs/parenchyma/48_research_readiness.md` §7.
+
 ## Outstanding — questions as asked (answered above)
 
 | # | Exact question | Recommendation (Phase 0) | Interim state now (reversible) |

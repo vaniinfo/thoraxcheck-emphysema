@@ -1,28 +1,21 @@
 # Next steps — ThoraxCheck Emphysema
 
-In order. Each step waits on the decision it names in `DECISIONS.md`.
+*Updated 2026-12-26. The migration is closed. Reasons and decisions: `docs/parenchyma/48_research_readiness.md`.*
 
-The migration is complete (first local commit, 2026-12-25). What is left is research work and three open decisions.
+## Research, in order
 
-## Research work
+1. **PQ-05 human checks**: technical and anatomical QA, and usability (`docs/parenchyma/44`–`46`).
+2. **One supervised demonstration** of PQ-05, once the lead authorises it and decides how it is shown.
+3. **DICOM loader:** correct the two gaps with synthetic tests, then download and test the approved series (`docs/parenchyma/47`, O-2).
+4. **Anatomical QA of the other 37 scans**, then repeat the method A–D comparison without scans that fail.
+5. **Decide what the 15 % criterion is measured on** (Q-C1), with physician input.
+6. **Kernel and vessel exclusion together**, on the 60 existing pairs. Needs approval because Cohort B is protected.
+7. **Scans near 15 %, the blinded physician pilot, and external data**: each needs its own decision.
 
-1. **Human anatomical QA** (38 rows) and the **usability test** (31 items) of viewer v1.15. These are human tasks; their
-   entries stay PENDING until the review actually happens.
-2. **Clinical feedback** on the physician demonstration package. It is NOT SENT; sending it needs authorization.
-3. **Real-DICOM validation** of `src/lung_ct/ingest/dicom_series.py` and the padding safeguards (O-2 dataset selection; plan
-   in `docs/parenchyma/36`). Until then: synthetic tests only.
-4. **Open decisions from the parenchyma checkpoints** (Q-C1, Q-P2-x, Q-P3-x; see `docs/parenchyma/30`, `32`). This includes
-   which measurement method the proposed 15 % whole-lung criterion applies to.
+## Engineering, in parallel; blocks nothing local
 
-## Open decisions outside the research
-
-5. **Remote:** the GitHub repository was public (and empty) when last checked. It must be private, with its contents
-   and history reviewed, before any push.
-6. **Licensing (D7, D15):** the CT-CLIP parts are CC BY-NC-SA 4.0. This limits any future licence for the whole repository
-   (`THIRD_PARTY.md` section 5). To resolve before anything is shared.
-7. **O-3:** which reviewed aggregate results go into `results/`.
+Licence for the project code (O-4); pinned NiiVue file; manual cleanup; which aggregate results enter `results/` (O-3).
 
 ## Not to do without a new instruction
 
-Cohort C, new segmentation, VLM inference, training, downloads, physician distribution, viewer features
-(v1.15 is frozen), remote repository.
+Cohort C, new segmentation, VLM inference, training, downloads, physician distribution, viewer changes (v1.15 is frozen), further restructuring.

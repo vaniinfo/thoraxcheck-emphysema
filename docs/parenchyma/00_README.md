@@ -107,3 +107,8 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 41 | Control parity audit: original QCT demo pages vs v1.13 (audit only) |
 | 42 | Viewer v1.14: MIP 10 mm restored, MinIP 10 mm added (display only) |
 | 43 | Viewer v1.15: final physician controls (ten regions, highlight, drag window, cross-hair, scale bar, ROI lobe location, scan information, CSV export, layout); control parity matrix; tests |
+| 44 | First demonstration, PQ-05: file, checks, sharing permission, short instructions |
+| 45 | Anatomical QA guide with the local index (replaces the recording steps of 33) |
+| 46 | Usability walkthrough, all 31 items (replaces the recording steps of 34) |
+| 47 | Real-DICOM validation: recommended 20 series (replaces 36 §3), loader gaps |
+| 48 | Research-readiness report, 2026-12-26 |
