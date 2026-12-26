@@ -1,0 +1,54 @@
+{
+ "config_id": "criterion_5pct_analysis_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN DESIGN, NOT EXECUTED. Execution needs the project lead's approval. Any later change needs a new version (v2) with the reason recorded.",
+ "purpose": "Development-only description of how the clinician-proposed 5 % whole-lung LAA-950 research criterion behaves with Methods A-D. Not a validation, not a diagnosis.",
+ "data": {
+  "main": {"run": "runs/PQ2_parenchyma_existing_masks_20261225_074000", "scans": 33},
+  "addendum": {"run": "runs/PQ3A_addendum_20261225_144650", "scans": 5, "rule": "reported separately, never pooled with the 33 scans"},
+  "source_of_values": "saved integer voxel counts per scan, method and lobe; no CT is read, no mask is computed, no scan is added or dropped",
+  "excluded_sources": ["Cohort A physician set", "Cohort B", "Cohort C and reserve", "report labels", "physician responses", "model scores"]
+ },
+ "known_before_freeze": [
+  "33 scans: 26 have LAA-950 (method A) below 1 %; 7 are at or above 1 %, of which three are 10.9-12.7 % and the other four lie between 1 % and 10.9 %",
+  "5 addendum scans: all below 3 % under every method",
+  "method D is 3.9-6.6 % (relative) above method B in the 7 scans at or above 1 %",
+  "no classification at 5 % had been tabulated when this design was written, and no per-scan value was opened to write it"
+ ],
+ "primary_outputs": {
+  "type": "continuous",
+  "variables": ["LAA-950 strict (HU < -950), %", "LAA-950 inclusive (HU <= -950), %", "low-attenuation volume, mL", "measured lung volume, mL", "Perc15, HU"],
+  "paired_differences": ["inclusive - strict within each method", "B - A", "C - A", "D - A", "D - B", "D - C"],
+  "summary": "n, median, IQR, range, numbers up / down / unchanged; bootstrap 95 % CI of the median (10000 resamples of scans, seed 20261226)"
+ },
+ "secondary_outputs": {
+  "criterion_definitions": {
+   "K1_source": {"voxel": "HU <= -950", "operator": ">=", "value_pct": 5, "note": "as written in COPDGene 2019; reference definition"},
+   "K2_strict_strict": {"voxel": "HU < -950", "operator": ">", "value_pct": 5},
+   "K3_strict_inclusive": {"voxel": "HU < -950", "operator": ">=", "value_pct": 5},
+   "K4_inclusive_strict": {"voxel": "HU <= -950", "operator": ">", "value_pct": 5},
+   "H15_historical": {"voxel": "HU < -950", "operator": ">", "value_pct": 15, "note": "earlier proposal, for comparison only"}
+  },
+  "decision_arithmetic": "from integer counts (100 * n_low compared with value_pct * n_total), never from rounded percentages",
+  "applies_to": "whole lung only",
+  "tables": ["number of scans meeting each definition per method", "scans that change side between methods", "scans that change side between definitions", "margin to 5 % in points for every scan (local file only)"],
+  "near_band_pct": [4.0, 6.0],
+  "near_band_note": "fixed here, before any tabulation; contains the largest projected method effect at 5 % (about 0.33 points) and most of the published between-software difference (1.2 points)"
+ },
+ "regional": {
+  "regions": ["whole", "right", "left", "upper (RUL + LUL)", "lower (RLL + LLL)", "RUL", "RML", "RLL", "LUL", "LLL"],
+  "rule": "continuous values and paired differences only; the 5 % criterion is not applied to any region"
+ },
+ "crossing_causes": "for each scan that changes side between methods, the change is attributed to edge, airway lumen, airway wall, arteries and veins with the existing exact component counts",
+ "reconstruction_module": {"status": "NOT AUTHORISED", "needs": "separate written approval, because the paired scans are Cohort B (protected)", "rule": "if approved, a separate config is frozen first; nothing from it changes this analysis"},
+ "interpretation_rules": [
+  "no scan is called normal, abnormal, positive or negative for emphysema; the wording is 'at or above' or 'below the proposed research criterion'",
+  "no threshold is chosen, changed or recommended from these results",
+  "no report label and no physician response is used",
+  "the number of scans near 5 % is expected to be very small; an absence of crossings is not evidence that the methods agree near 5 %",
+  "kernel and LAA-950 level are mixed in these 33 scans; results are listed by kernel and not adjusted",
+  "anatomical QA is pending; results are repeated without scans that later fail, and both versions are kept"
+ ],
+ "stop_rules": ["stop if the counts do not reproduce the published method A-D values exactly", "stop if a scan or method is missing; report it, never skip it"],
+ "outputs": "new folder runs/K5_criterion_5pct_<time>/; per-scan values stay local; only reviewed aggregate counts may enter documents"
+}
