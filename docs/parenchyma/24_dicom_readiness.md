@@ -30,6 +30,9 @@ One DICOM CT series → native HU volume (exact), RAS affine, padding mask and a
 | Fractional slope / intercept | `test_fractional_slope_intercept_float` | 100 × 0.5 − 1000.25 = −950.25 kept as float64 |
 | Bits Stored < Bits Allocated | `test_bits_stored_12_signed` | 12-bit two's complement 0xF00 → −256 |
 | Pixel padding | `test_pixel_padding_air_and_keep`, `test_padding_range_limit` | Tagged padding counted; set to −1024 (air) or kept; a range limit selects only the range; −1100 outside the range is kept as measured |
+| Padding tag that names the wrong value; padding value that real air can have (added 2026-12-26) | same file | Both reported as warnings; no value changed |
+| Projection and reformatted series (added 2026-12-26) | see `tests/test_dicom_series.py` | MIP, MinIP, average, MPR, reformatted: refused from Image Type; "derived" alone: warning |
+| Padding tag missing in some files (added 2026-12-26) | same file | Common value applied and counted; conflicting values refused |
 | Untagged padding | `test_untagged_padding_reported_not_changed` | Reported; values unchanged |
 | Slice ordering | `test_order_by_position_not_instance_or_filename` | Shuffled files, reversed instance numbers → sorted by position |
 | Orientation and position | `test_ras_affine_from_lps` | LPS position (−100, −120, 0) → RAS origin (100, 120, 0); spacing on the diagonal with correct signs |
@@ -55,6 +58,8 @@ One DICOM CT series → native HU volume (exact), RAS affine, padding mask and a
 | Tagged pixel padding (value or range) | Oblique, sheared or tilted acquisitions | DICOMDIR-based reading (the loader scans files directly) |
 | Axis-aligned orientation (only the standard axial orientation 1,0,0 / 0,1,0 was tested; other axis-aligned orientations are accepted by the code but untested) | Missing, duplicate-conflicting or irregularly spaced slices | Private vendor tags (ignored) |
 | Several series in a folder (caller chooses) | Mixed Frame of Reference or Series UID in one file list | Dual-energy, photon-counting and virtual monoenergetic images (would load as CT; HU meaning must be checked per protocol) |
+
+**Real files:** 11 public series loaded with every voxel identical to an independent reader, including big-endian and lossless JPEG (`61`). The table above is about synthetic tests.
 
 ## 4. Before any institutional use
 

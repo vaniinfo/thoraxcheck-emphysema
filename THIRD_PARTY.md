@@ -44,6 +44,7 @@ A public dataset does not by itself permit redistribution of derived per-scan va
 | nibabel | 5.4.2 | MIT |
 | SimpleITK | 2.5.7 | Apache-2.0 |
 | pydicom | 3.0.2 | MIT |
+| python-gdcm (optional extra `dicom-lossless`; PyPI wheel, SHA-256 `c752d94d…5213`) | 3.2.6 | Apache-2.0 (package metadata and licence file); contains GDCM, which bundles other codecs whose notices are not listed in the wheel |
 | scikit-image | 0.26.0 | BSD |
 | pandas | 3.1.1 | BSD-3-Clause |
 | matplotlib | 3.11.2 | matplotlib licence (PSF-based) |

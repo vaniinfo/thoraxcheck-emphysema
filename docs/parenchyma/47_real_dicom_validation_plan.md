@@ -1,6 +1,6 @@
 # 47. Real-DICOM validation: recommended set and plan
 
-*2026-12-26. Proposal for approval. **No DICOM file was downloaded.** It replaces the 15-series set of `36` §3 and keeps that document's protocol (V1–V9) and reference readers.*
+*2026-12-26. **Approved and carried out the same day: results in `61`.** The text below is the plan as written before the download. It replaces the 15-series set of `36` §3 and keeps that document's protocol (V1–V9) and reference readers.*
 
 **Source of the facts below:** the public text catalogue of NCI Imaging Data Commons (IDC), release v26, queried on 2026-12-26. The catalogue gives storage format, kernel, thickness, spacing and geometry flags for each series. It does **not** give rescale slope, intercept or padding values. Those are known only after a download.
 
@@ -35,7 +35,7 @@ Exact series identifiers are kept locally in `local/dicom_plan/selection_v1.json
 | V16 | QIN LUNG CT, Siemens | uneven slice spacing | 33 | refused |
 | V17 | QIN LUNG CT, Siemens | several images at one position | 46 | refused, or identical copies dropped and reported |
 | V18 | TCGA-LUAD, GE | gantry tilt 10° | 9 | refused |
-| V19 | CPTAC-LUAD, GE | 10 mm MIP series, not original CT | 18 | **not reliably refused: see section 3** |
+| V19 | CPTAC-LUAD, GE | 10 mm MIP series, not original CT | 18 | refused as a projection (since the correction in section 3) |
 | V20 | NLST, GE | mixes signed and unsigned files | 60 | refused |
 
 V01 with V02, V03–V05, and V06–V08 are also loaded as whole folders. The loader must then report several candidates and choose none.
@@ -72,7 +72,9 @@ V01 with V02, V03–V05, and V06–V08 are also loaded as whole folders. The loa
 | Missing, uneven or conflicting slices; tilted or oblique series; mixed geometry | refused |
 | Localizers, PET and other modalities | skipped and listed |
 
-**Two gaps, found by reading the code and confirmed on synthetic files (2026-12-26).** The code was not changed.
+**Two gaps, found by reading the code and confirmed on synthetic files (2026-12-26).** **Both were corrected on 2026-12-26 with 14 new synthetic tests; not yet tried on real files.** The text below describes the earlier behaviour and the proposal.
+
+   *As built:* MIP, MinIP, average, MPR, reformatted and volume-rendered image types are refused. "Derived" alone, or such words only in a description, give a warning. The padding tag is read from every file. If some files lack it and the others agree, the common value is used and the number of files is reported; if the others disagree, the series is refused.
 
 1. **Projection and reformatted series are accepted.** Files marked MIP, MinIP or AVERAGE load as ordinary CT. Their HU are not the original values, so LAA-950 would be wrong without a warning. The catalogue lists 1,893 MIP series in 36 collections, so this is a realistic case.
    - *Proposed:* refuse image types MIP, MinIP, AVERAGE and REFORMATTED. Allow other derived images with a warning, because GE marks ordinary thin reconstructions, including V06, as derived.
@@ -83,7 +85,7 @@ Also to watch: slice positions rounded to 0.1 mm are refused as uneven at 0.625 
 
 ## 4. Order of work
 
-1. Approve the set, and the two loader corrections with new synthetic tests.
+1. Approve the set. (The two loader corrections are done.)
 2. Decide on a local lossless-JPEG decoder (a new package). Without it, V14 tests refusal only.
 3. Download only the listed series.
 4. **Read the headers first** and tabulate slope, intercept, padding, orientation and storage format. Write the expected result for each series **before** running the loader.

@@ -1,7 +1,7 @@
 """DICOM CT series -> native HU volume + RAS affine, with explicit refusal of unsupported or ambiguous input (Phase 3).
 
-Built and tested on SYNTHETIC files only (tests/test_dicom_series.py); no institutional data has been read.
-See docs/parenchyma/23_dicom_readiness.md for the supported / unsupported list.
+Tested on synthetic files (tests/test_dicom_series.py) and on 20 public series (docs/parenchyma/61); no institutional data has been read.
+See docs/parenchyma/24_dicom_readiness.md for the supported / unsupported list.
 
 Rules
   * One series at a time. A directory with several CT image series (several reconstructions, kernels or phases) is
@@ -9,14 +9,19 @@ Rules
   * Supported: single-frame CT Image Storage, MONOCHROME2, 1 sample per pixel, uncompressed or a losslessly compressed
     transfer syntax that pydicom can decode locally. Refused: Enhanced (multi-frame) CT, lossy compression
     (LossyImageCompression = 01 or a lossy transfer syntax), MONOCHROME1, Rescale Type other than HU, other modalities,
-    localizer / scout images (skipped when listing candidates), mixed Frame of Reference.
+    localizer / scout images (skipped when listing candidates), mixed Frame of Reference, and projection or reformatted
+    series (MIP, MinIP, average, MPR, volume rendering), recognised from Image Type only. Such a series stays in the
+    candidate list with the reason. 'DERIVED' alone is not refused: it is reported, as are projection words in the
+    Series or Derivation Description (free text is not reliable enough to refuse a scan).
   * HU = stored value * RescaleSlope + RescaleIntercept, per slice, exactly (lung_ct.parenchyma.hu.stored_to_hu):
     Pixel Representation (signed / unsigned) and Bits Stored honoured; fractional slope or intercept gives float64; no
     rounding, clipping or min-max scaling.
   * Pixel padding: only voxels named by Pixel Padding Value (0028,0120) [and Range Limit (0028,0121)], compared in
     STORED values before rescaling, are treated as padding. Policy (argument): 'air' sets them to -1024 HU and records
     the count; 'keep' leaves the converted values. Values are never guessed to be padding from their magnitude; a
-    large share of voxels at one very low value without the tag is reported as 'suspected untagged padding'.
+    large share of voxels at one very low value that no tag names is reported as 'suspected untagged padding'.
+    The tag is read from every file. If only some files carry it and they all name the same value(s), those values apply
+    to the whole series and the files without the tag are counted; if they disagree, the series is refused.
   * Geometry: slices ordered by Image Position (Patient) projected on the slice normal (never by Instance Number or
     file name); identical duplicate files (same SOP Instance UID and pixels) are dropped and reported; two different
     images at one position, missing slices, irregular spacing, gantry tilt, oblique or sheared orientation, and
@@ -29,6 +34,7 @@ Rules
 from __future__ import annotations
 
 import hashlib
+import re
 from pathlib import Path
 
 import numpy as np
@@ -45,6 +51,10 @@ ACQ_TAGS = ("Manufacturer", "ManufacturerModelName", "ConvolutionKernel", "Filte
             "ContrastBolusAgent", "PatientPosition", "BodyPartExamined", "ImageType", "ReconstructionAlgorithm",
             "IterativeReconstructionMethod", "SoftwareVersions")
 UNTAGGED_PAD_SHARE = 0.05
+# Words of Image Type (0008,0008) that mean the pixels are not original axial CT samples
+PROJECTION_WORDS = {"MIP", "MINIP", "MNIP", "MAXIP", "MPR", "MPVR", "REFORMATTED", "PROJECTION", "AVERAGE", "AVERAGED", "MEAN", "VRT",
+                    "VOLREN", "SSD", "RAYSUM"}
+PROJECTION_PAIRS = {("MIN", "IP"), ("MAX", "IP")}
 
 
 class UnsupportedSeries(ValueError):
@@ -62,6 +72,37 @@ def _h(uid) -> str | None:
 def _get(ds, name, default=None):
     v = getattr(ds, name, default)
     return default if v is None or v == "" else v
+
+
+def _words(text) -> list[str]:
+    return [w for w in re.split(r"[^A-Z0-9]+", str(text).upper()) if w]
+
+
+def projection_words(text) -> list[str]:
+    """Projection / reformat words in a text, compared as whole words ('MIP' matches 'CT_SOM5 MIP', not 'MIPSET')."""
+    w = _words(text)
+    return sorted({x for x in w if x in PROJECTION_WORDS} | {" ".join(p) for p in zip(w, w[1:]) if p in PROJECTION_PAIRS})
+
+
+def image_type_problem(ds) -> str | None:
+    """Why this image must not be measured as CT, from Image Type alone (None = no objection)."""
+    values = [str(x) for x in (_get(ds, "ImageType") or [])]
+    hit = sorted({h for v in values for h in projection_words(v)})
+    return f"projection or reformatted image, not original CT (Image Type {'/'.join(hit)})" if hit else None
+
+
+def _series_padding(dss) -> dict:
+    """Padding range of the series in stored values, read from every file (never guessed from the pixels)."""
+    tags = []
+    for d in dss:
+        v, lim = _get(d, "PixelPaddingValue"), _get(d, "PixelPaddingRangeLimit")
+        tags.append(None if v is None else (int(v), None if lim is None else int(lim)))
+    found = sorted({t for t in tags if t is not None}, key=str)
+    without = sum(t is None for t in tags)
+    if len(found) > 1 and without:
+        raise InvalidHU("Pixel Padding Value differs between files and is missing in others: padding cannot be identified safely")
+    per_file = [t if t is not None else (found[0] if found else None) for t in tags]
+    return {"per_file": per_file, "found": found, "files_without_tag": without if found else None}
 
 
 def read_headers(root) -> tuple[list[dict], list[dict]]:
@@ -96,15 +137,16 @@ def candidates(root) -> dict:
             continue
         uid = str(_get(ds, "SeriesInstanceUID", "unknown"))
         s = series.setdefault(uid, {"series_uid": uid, "series_hash": _h(uid), "files": [], "sop_classes": set(),
-                                    "kernels": set(), "slice_thickness": set(), "series_description": _get(ds, "SeriesDescription")})
+                                    "kernels": set(), "slice_thickness": set(), "problems": set(), "series_description": _get(ds, "SeriesDescription")})
         s["files"].append(f["path"])
         s["sop_classes"].add(sop)
+        s["problems"].update(filter(None, [image_type_problem(ds)]))
         s["kernels"].add(str(_get(ds, "ConvolutionKernel", "")))
         s["slice_thickness"].add(str(_get(ds, "SliceThickness", "")))
     out = []
     for s in series.values():
         out.append({**s, "n_files": len(s["files"]), "sop_classes": sorted(s["sop_classes"]), "kernels": sorted(s["kernels"]),
-                    "slice_thickness": sorted(s["slice_thickness"])})
+                    "slice_thickness": sorted(s["slice_thickness"]), "problems": sorted(s["problems"])})
     return {"series": sorted(out, key=lambda s: s["series_hash"] or ""), "skipped": skipped}
 
 
@@ -120,7 +162,8 @@ def load(root, series_uid: str | None = None, padding: str = "air") -> dict:
         raise UnsupportedSeries("no CT image series found" + (" with that SeriesInstanceUID" if series_uid else ""))
     if len(ser) > 1:
         raise AmbiguousSeries(f"{len(ser)} CT image series (e.g. several reconstructions); choose one SeriesInstanceUID: "
-                              + "; ".join(f"{s['series_hash']} n={s['n_files']} kernel={s['kernels']} thickness={s['slice_thickness']}" for s in ser))
+                              + "; ".join(f"{s['series_hash']} n={s['n_files']} kernel={s['kernels']} thickness={s['slice_thickness']}"
+                                          + (f" [{'; '.join(s['problems'])}]" if s["problems"] else "") for s in ser))
     return load_files(ser[0]["files"], padding=padding) | {"skipped_files": c["skipped"]}
 
 
@@ -130,6 +173,8 @@ def _check_format(ds) -> None:
         raise UnsupportedSeries("Enhanced / multi-frame CT is not supported")
     if sop and sop != CT_IMAGE_STORAGE:
         raise UnsupportedSeries(f"SOP class {sop} is not CT Image Storage")
+    if (why := image_type_problem(ds)):
+        raise UnsupportedSeries(why)
     ts = str(getattr(getattr(ds, "file_meta", None), "TransferSyntaxUID", "") or "")
     if ts in LOSSY_TS or str(_get(ds, "LossyImageCompression", "00")) == "01":
         raise UnsupportedSeries("lossy compressed pixel data: not acceptable for HU measurement")
@@ -202,7 +247,8 @@ def load_files(paths, padding: str = "air") -> dict:
                                        else "not monotonic") + " along the slice normal (ordering used positions)"
     # pixels -> HU per slice
     bs, pr = int(ref.BitsStored), int(ref.PixelRepresentation)
-    pad_v, pad_l = _get(ref, "PixelPaddingValue"), _get(ref, "PixelPaddingRangeLimit")
+    pad = _series_padding(dss)
+    pad_v, pad_l = pad["found"][0] if pad["found"] else (None, None)
     slopes = sorted({float(d.RescaleSlope) for d in dss})
     inters = sorted({float(d.RescaleIntercept) for d in dss})
     integral = all(float(x).is_integer() for x in slopes + inters)
@@ -216,8 +262,9 @@ def load_files(paths, padding: str = "air") -> dict:
             raise UnsupportedSeries(f"pixel data could not be decoded locally ({type(e).__name__}); transfer syntax "
                                     f"{getattr(d.file_meta, 'TransferSyntaxUID', '?')}") from e
         stored = stored_to_hu(raw, 1, 0, bits_stored=bs, pixel_representation=pr)        # sign / bits only
-        if pad_v is not None:
-            lo, hi = (int(pad_v), int(pad_v)) if pad_l is None else sorted((int(pad_v), int(pad_l)))
+        if pad["per_file"][k] is not None:
+            pv, pl = pad["per_file"][k]
+            lo, hi = (pv, pv) if pl is None else sorted((pv, pl))
             if pr == 0 and lo < 0:
                 raise InvalidHU("negative Pixel Padding Value with unsigned pixel representation")
             pm = (stored >= lo) & (stored <= hi)
@@ -230,11 +277,25 @@ def load_files(paths, padding: str = "air") -> dict:
     if padding == "air" and n_pad:
         vol[pad_mask] = -1024
     vmin = float(vol[~pad_mask].min()) if (~pad_mask).any() else None
-    untagged = None
-    if pad_v is None:
-        mn = vol.min()
-        share = float((vol == mn).mean())
-        untagged = bool(mn < -1024 and share > UNTAGGED_PAD_SHARE)
+    # Low values that no tag explains. Also checked when a tag exists, because real files name one value and are padded with
+    # another (seen in public GE series: tag 32767, corners at stored -2000). Reported, never changed.
+    untagged = bool(vmin is not None and vmin < -1024 and float(((vol == vmin) & ~pad_mask).mean()) > UNTAGGED_PAD_SHARE)
+    warn = []
+    if untagged:
+        warn.append(f"many voxels at {vmin:g} HU are not named by a Pixel Padding tag: suspected untagged padding, left unchanged")
+    if n_pad and any((lo_hu := t[0] * float(d.RescaleSlope) + float(d.RescaleIntercept)) >= -1024 and lo_hu <= -900
+                     for d, t in zip(dss, pad["per_file"]) if t is not None):
+        warn.append("the padding value is also a possible value of real air: do not remove padding voxels inside the body from a measurement")
+    if any("DERIVED" in [str(x).upper() for x in (_get(d, "ImageType") or [])] for d in dss):
+        warn.append("Image Type says DERIVED: confirm that this is an original reconstruction")
+    for name in ("SeriesDescription", "DerivationDescription"):
+        hit = sorted({h for d in dss for h in projection_words(_get(d, name, ""))})
+        if hit:
+            warn.append(f"{name} contains {'/'.join(hit)}: confirm that this is not a projection or reformatted series")
+    if pad["files_without_tag"]:
+        warn.append(f"{pad['files_without_tag']} of {len(dss)} files lack the Pixel Padding tag; the series value was applied")
+    if len(pad["found"]) > 1:
+        warn.append("Pixel Padding Value differs between files; each file's own value was used")
     col_sp, row_sp = float(ps[0, 1]), float(ps[0, 0])
     lps = np.eye(4)
     lps[:3, 0], lps[:3, 1], lps[:3, 2], lps[:3, 3] = r * col_sp, cdir * row_sp, n * sp["spacing_mm"], pos[0]
@@ -249,10 +310,11 @@ def load_files(paths, padding: str = "air") -> dict:
                   rescale_slopes=slopes, rescale_intercepts=inters, hu_dtype=str(vol.dtype), bits_stored=bs,
                   pixel_representation="signed" if pr == 1 else "unsigned",
                   padding={"tag_value": None if pad_v is None else int(pad_v), "range_limit": None if pad_l is None else int(pad_l),
-                           "voxels": n_pad, "policy": padding if n_pad else None, "suspected_untagged_padding": untagged},
+                           "voxels": n_pad, "policy": padding if n_pad else None, "files_without_tag": pad["files_without_tag"],
+                           "values_in_series": [list(x) for x in pad["found"]], "suspected_untagged_padding": untagged},
                   hu_min_non_padding=vmin, hu_max=float(vol.max()), voxels_above_3071=int((vol > 3071).sum()),
                   series_hash=_h(_get(ref, "SeriesInstanceUID")), frame_of_reference_hash=_h(_get(ref, "FrameOfReferenceUID")),
-                  acquisition=acq, orientation_note="affine is RAS (DICOM LPS with x and y negated)")
+                  acquisition=acq, warnings=warn, orientation_note="affine is RAS (DICOM LPS with x and y negated)")
     return {"hu": vol, "affine_ras": ras, "padding_mask": pad_mask, "report": report}
 
 

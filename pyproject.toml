@@ -25,6 +25,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest==9.2.0"]
+dicom-lossless = ["python-gdcm==3.2.6"]  # lossless-JPEG DICOM only; Apache-2.0 / BSD (THIRD_PARTY.md)
 
 [tool.setuptools.packages.find]
 where = ["src"]

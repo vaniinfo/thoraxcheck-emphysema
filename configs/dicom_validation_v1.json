@@ -1,0 +1,278 @@
+{
+ "config_id": "dicom_validation_v1",
+ "created": "2026-12-26",
+ "status": "FROZEN before download and before any loader run",
+ "source": "NCI Imaging Data Commons v26, public buckets; licences checked per series in IDC and, except NLST, in the TCIA series service; NLST on its TCIA page",
+ "inventory_sha256": "bbe5ab14fbe031eb44492c81624f2837fa937f5d24153cae23e3ef4d6f53b0e8",
+ "inventory_note": "series identifiers and object keys stay local (local/dicom_plan/inventory_v1.json)",
+ "storage": "D:/datasets/idc_dicom_validation/<label>/ (outside Git)",
+ "totals": {
+  "series": 20,
+  "files": 3215,
+  "bytes": 1597050580
+ },
+ "series": [
+  {
+   "label": "V01",
+   "collection": "lung_pet_ct_dx",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.2020.nnc2-0461",
+   "files": 352,
+   "bytes": 185776448,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V02",
+   "collection": "lung_pet_ct_dx",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.2020.nnc2-0461",
+   "files": 352,
+   "bytes": 185776448,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V03",
+   "collection": "lung_pet_ct_dx",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.2020.nnc2-0461",
+   "files": 300,
+   "bytes": 158195428,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V04",
+   "collection": "lung_pet_ct_dx",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.2020.nnc2-0461",
+   "files": 300,
+   "bytes": 158203828,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V05",
+   "collection": "lung_pet_ct_dx",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.2020.nnc2-0461",
+   "files": 60,
+   "bytes": 31639966,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V06",
+   "collection": "rider_lung_ct",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/k9/tcia.2015.u1x8a5nr",
+   "files": 217,
+   "bytes": 114273152,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V07",
+   "collection": "rider_lung_ct",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/k9/tcia.2015.u1x8a5nr",
+   "files": 81,
+   "bytes": 42662402,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V08",
+   "collection": "rider_lung_ct",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/k9/tcia.2015.u1x8a5nr",
+   "files": 2,
+   "bytes": 2544264,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "skip",
+   "expected_reason": "no CT image series"
+  },
+  {
+   "label": "V09",
+   "collection": "qin_lung_ct",
+   "licence": "CC BY 3.0",
+   "doi": "10.7937/k9/tcia.2015.npgzyzbz",
+   "files": 170,
+   "bytes": 89936326,
+   "transfer_syntax_catalogue": "Implicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V10",
+   "collection": "qin_lung_ct",
+   "licence": "CC BY 3.0",
+   "doi": "10.7937/k9/tcia.2015.npgzyzbz",
+   "files": 75,
+   "bytes": 39605656,
+   "transfer_syntax_catalogue": "Implicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V11",
+   "collection": "cptac_lscc",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/k9/tcia.2018.6emub5l2",
+   "files": 109,
+   "bytes": 57504130,
+   "transfer_syntax_catalogue": "Explicit VR Big Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V12",
+   "collection": "phantom_fda",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/k9/tcia.2015.orbjkmux",
+   "files": 191,
+   "bytes": 100795662,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V13",
+   "collection": "phantom_fda",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/k9/tcia.2015.orbjkmux",
+   "files": 425,
+   "bytes": 227397210,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "load",
+   "expected_reason": null
+  },
+  {
+   "label": "V14",
+   "collection": "nlst",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.hmq8-j677",
+   "files": 118,
+   "bytes": 24998950,
+   "transfer_syntax_catalogue": "JPEG Lossless",
+   "expected": "load",
+   "expected_reason": "with an approved lossless decoder; without it: refuse, could not be decoded"
+  },
+  {
+   "label": "V15",
+   "collection": "nlst",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.hmq8-j677",
+   "files": 147,
+   "bytes": 11108622,
+   "transfer_syntax_catalogue": "JPEG Extended",
+   "expected": "refuse",
+   "expected_reason": "lossy"
+  },
+  {
+   "label": "V16",
+   "collection": "qin_lung_ct",
+   "licence": "CC BY 3.0",
+   "doi": "10.7937/k9/tcia.2015.npgzyzbz",
+   "files": 63,
+   "bytes": 33236422,
+   "transfer_syntax_catalogue": "Implicit VR Little Endian",
+   "expected": "refuse",
+   "expected_reason": "irregular slice spacing or missing slice"
+  },
+  {
+   "label": "V17",
+   "collection": "qin_lung_ct",
+   "licence": "CC BY 3.0",
+   "doi": "10.7937/k9/tcia.2015.npgzyzbz",
+   "files": 88,
+   "bytes": 46422734,
+   "transfer_syntax_catalogue": "Implicit VR Little Endian",
+   "expected": "refuse",
+   "expected_reason": "two different images at the same slice position, or identical copies dropped and then judged on spacing"
+  },
+  {
+   "label": "V18",
+   "collection": "tcga_luad",
+   "licence": "CC BY 3.0",
+   "doi": "10.7937/k9/tcia.2016.jgnihep5",
+   "files": 17,
+   "bytes": 9000548,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "refuse",
+   "expected_reason": "gantry tilt or oblique"
+  },
+  {
+   "label": "V19",
+   "collection": "cptac_luad",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/k9/tcia.2018.pat12tbs",
+   "files": 35,
+   "bytes": 18466536,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "refuse",
+   "expected_reason": "projection or reformatted"
+  },
+  {
+   "label": "V20",
+   "collection": "nlst",
+   "licence": "CC BY 4.0",
+   "doi": "10.7937/tcia.hmq8-j677",
+   "files": 113,
+   "bytes": 59505848,
+   "transfer_syntax_catalogue": "Explicit VR Little Endian",
+   "expected": "refuse",
+   "expected_reason": "inconsistent PixelRepresentation"
+  }
+ ],
+ "folder_tests": {
+  "V01+V02": "ambiguous, 2 candidates, none chosen",
+  "V03+V04+V05": "ambiguous, 3 candidates, none chosen",
+  "V06+V07+V08": "ambiguous, 2 candidates; localizer skipped"
+ },
+ "order": [
+  "reference values are computed and saved without importing the project loader",
+  "then the loader is run",
+  "then the two are compared; no expectation is changed afterwards"
+ ],
+ "references": {
+  "R1": "SimpleITK / GDCM, file by file, stored values and header strings",
+  "R2": "own arithmetic in the check script from R1 header values (positions, spacing, padding, rescale)",
+  "R3": "own lossless JPEG (process 14, SV1) decoder in pure Python, V14 only, because SimpleITK and the approved decoder both use GDCM",
+  "not_used": "DCMTK and 3D Slicer (named in document 36) are not installed"
+ },
+ "pass_rules": {
+  "stored_and_hu": "0 differing voxels, maximum difference 0",
+  "slice_order": "identical",
+  "spacing_mm": "difference <= 0.001 in plane, <= 0.01 between slices",
+  "corners_mm": "< 0.01 at the 8 volume corners",
+  "padding": "identical voxel set",
+  "volume_and_laa": "identical counts; volume relative difference < 1e-6",
+  "perc15_hu": "difference <= 1e-9 with the same linear percentile rule",
+  "refusals": "refused, and the reason is the expected one; a refusal for another reason is reported as such"
+ },
+ "numerical_masks": {
+  "box": "central box: middle half of each axis",
+  "ellipsoid": "inscribed ellipsoid of 0.45 of each axis",
+  "note": "synthetic masks without anatomical meaning"
+ },
+ "phantom": {
+  "scans": [
+   "V12 (layout 3)",
+   "V13 (layout 2)"
+  ],
+  "truth": "TCIA Phantom FDA page, Table 3 (estimated volumes in microlitres)",
+  "primary": "spheres of +100 HU with nominal diameter >= 10 mm: V12 10, 20, 40 mm; V13 10 mm",
+  "method": "component above the midpoint between the sphere core median and the local background median",
+  "pass": "extent along x, y and z within one voxel of the nominal diameter; volume difference is reported, not judged",
+  "secondary": "-630 HU spheres of V12, reported only"
+ }
+}
