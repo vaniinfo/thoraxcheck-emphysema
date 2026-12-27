@@ -23,6 +23,7 @@ Start with:
 | `DECISIONS.md` | Decision history, including this repository's extraction decisions |
 | `NEXT_STEPS.md` | What is pending (nothing new is started without approval) |
 | `CLAUDE.md` | Working rules for agents and people (data, privacy, cohorts, page format) |
+| `docs/studies/README.md` | Drafts of two proposed studies (planning only) |
 | `scripts/INDEX.md` | Scripts grouped by component |
 | `THIRD_PARTY.md` | Licence inventory of models, datasets and Python packages |
 | `docs/migration/` | Extraction record and validation results |

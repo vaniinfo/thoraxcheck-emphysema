@@ -19,6 +19,8 @@
 
 **Update 2026-12-27 (`docs/parenchyma/88`).** Viewer v1.18 shows on which side of the 5 % research reference a scan lies, for comparison only. This is a display change and adds no evidence to any workstream.
 
+**Update 2026-12-27 (`docs/studies/README.md`).** Two study plans were drafted. P01 draws on R01, R02, R03 and R05; P02 on R03, R04 and R05; R06 could supply a feasibility exercise. The workstreams, their order and RQ1–RQ5 are unchanged. A new literature search was made (`docs/studies/00_literature_search_2026-12-27.md`): it supports a narrower question for R02 and shows a close competitor for R04. It does not support any claim to be first.
+
 **Words used below.** *Demonstrated* = observed in our own runs, under the stated conditions. *Hypothesis* = plausible, not tested. *Proposed* = an experiment that needs approval. No result here has a physician reference. No novelty is claimed: any such claim needs a new literature search first.
 
 **Relation to the protocol.** The questions RQ1–RQ5 of protocol v0.4 (`docs/emphysema/07`) were written when the VLM comparison was the main line. They map to the workstreams as follows; the protocol itself is unchanged.

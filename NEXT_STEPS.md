@@ -1,10 +1,17 @@
 # Next steps — ThoraxCheck Emphysema
 
-> **WAITING FOR HUMAN REVIEW / NO FURTHER RESEARCH EXECUTION AUTHORIZED**
+> **STOP FOR SCIENTIFIC/FACULTY REVIEW — PLANNING ONLY / NO RESEARCH EXECUTION AUTHORIZED**
 
-*Updated 2026-12-27 after viewer v1.18. State and decisions: `docs/parenchyma/90_checkpoint_2026-12-27.md`. Full backlog: `docs/parenchyma/59_backlog_and_decisions.md`.*
+*Updated 2026-12-27 after the planning round. State and decisions: `docs/studies/90_checkpoint_2026-12-27_studies.md`; viewer: `docs/parenchyma/90_checkpoint_2026-12-27.md`. Full backlog: `docs/parenchyma/59_backlog_and_decisions.md`.*
 
 **Work has stopped for review. Nothing below starts without its approval.** The next tasks are expected from the reviewer on the branch `research-validation-handoff` (`CLAUDE.md`, "Review workflow").
+
+## Study plans P01 and P02 (new, drafts)
+
+- **Discuss** `docs/studies/03_faculty_discussion_note.md` with the faculty lead. Eight decisions; not sent by the agent.
+- **P01** can be frozen after its ten decisions (`docs/studies/P01_anatomical_exclusion_reconstruction/06_decision_gates.md`).
+- **P02** has its own ten decisions (`docs/studies/P02_qct_vlm_complementarity/06_decision_gates.md`), and the first is whether to go on.
+- Every experiment in both registries is blocked. The list below keeps its order; items 1, 2 and 4 are also the first gates of both studies.
 
 ## Research, in order
 

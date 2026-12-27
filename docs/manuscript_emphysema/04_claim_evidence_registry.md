@@ -8,6 +8,8 @@ Added 2026-12-26: C38–C46 (quantitative CT work, `docs/parenchyma/60`–`78`).
 
 Amended 2026-12-26 (D49): C39 and C43 reworded, because the first wording claimed too much (C39 "comes from image intensity and not from changed masks"; C43 "the existing public development scans are enough"). Limitations of C38 and C44 extended. No number changed. C47 and C48 added (`docs/parenchyma/81`, `82`). Later the same day (D50): C48 extended and C49 added (`86`). 2026-12-27 (D52): C50 added (`88`).
 
+Planning note 2026-12-27 (D54): the drafts in `docs/studies/` add **no claim** and change no status. They cite C01–C04, C07, C10, C14, C23–C26 and C37 as development evidence. Outside results that bear on C23 and C24 (lower values for the same models against radiologist labels, another population, preprint) are in `docs/studies/00_literature_search_2026-12-27.md`, S34.
+
 Phase 7 changes (2026-12-22): C26 reworded to the exploratory out-of-fold report-label gain from adding COLIPRI to LAA-950 (methodology audit: `docs/emphysema/49_cv_complementarity_audit.md`); C37 added ("combining improves over COLIPRI alone", not supported); C27 and C28 now state that the current physician pilot cannot answer RQ4 and that a separate clinical validation study is required; C25 and C09 wording aligned with the terms "report-label discrimination" and "reconstruction stability under the evaluated conditions". No negative or inconclusive claim was removed.
 
 | claim_id | proposed_claim | supporting_experiment | cohort | reference_standard | sample_size | numerical_result | confidence_interval | limitations | original_run_artifact | exploratory_or_confirmatory | additional_validation_required | status |

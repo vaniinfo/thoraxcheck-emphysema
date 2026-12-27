@@ -21,6 +21,7 @@ in `RESEARCH_TOPICS.md`. They are research questions, not committed publications
 | Configs used by the code | `configs/` |
 | Local paths (git-ignored) and the safe example | `config/paths.local.toml`, `config/paths.example.toml` |
 | Research documents, including negative findings and limitations | `docs/emphysema/`, `docs/parenchyma/`, `docs/manuscript_emphysema/`, `docs/prompt_tests/` |
+| Drafts of the proposed studies P01 and P02, literature record of 2026-12-27 | `docs/studies/` |
 | lung_ct history needed for context (verbatim extracts) | `docs/history/` |
 | Migration record (id-masked) | `docs/migration/` |
 | Migration and isolation tools | `tools/migration/` |
@@ -89,7 +90,8 @@ repository files.
 
 ## Read first after the reviews of 2026-12-26
 
-- **`docs/parenchyma/90_checkpoint_2026-12-27.md`: work is paused until people have reviewed.** Then `87`, `85` (corrected wording and open decisions), `80`, `72` and `71`.
+- **`docs/studies/90_checkpoint_2026-12-27_studies.md`: planning only; work is paused.** The study plans P01 and P02 are drafts. No entry of their registries may be run without its own approval. Their identifiers (P1-RQ, P1-E, P2-RQ, P2-E, P2-S) are new and do not replace R01–R06, RQ1–RQ5 or EM/PX run names.
+- **`docs/parenchyma/90_checkpoint_2026-12-27.md`: viewer v1.18 waits for human review.** Then `87`, `85` (corrected wording and open decisions), `80`, `72` and `71`.
 - NiBabel clears the scaling in the header of a loaded image. Read `img.dataobj.slope` and `.inter`, or the file header with `scripts/nifti_scaling_provenance.py` (`86`).
 - Unused bits in DICOM pixel cells may hold anything. Never judge them (`86`).
 - **Documents `73` and `76`–`80` carry amendments at the top. Quote the amended wording.**

@@ -131,6 +131,15 @@ D42 to D45 were also confirmed by the project lead directly in the working sessi
 | D52 | Display-only viewer v1.18: show the 5 % research reference for every valid whole-lung measurement, Methods A–D, also with incomplete or unsuitable scan information, always marked "for comparison only". Replaces, for this display, the rule of D49 that the value is never used with incomplete scan information. The acquisition check, engines, measurements and earlier viewers stay unchanged. Proposed candidate: no freeze, no distribution. Confirmed by the project lead in the working session | `docs/parenchyma/88`, `89` |
 | D53 | **Pause again.** No further features or research work without a new authorization. The header recheck of the 584 files (`86` §4) is not authorized | `docs/parenchyma/90` |
 
+## Recorded from the reviewer hand-off of 2026-12-27 (branch `research-validation-handoff`, commit `470fb46`, tasks S01–S06)
+
+| # | Decision | What was done |
+|---|---|---|
+| D54 | **Plan two separate studies, documents and literature check only.** P01: lung region and reconstruction. P02: quantitative CT plus a 3D vision-language model. This approves the planning, not the experiments, any data access or any clinical use | `docs/studies/`: drafts, not frozen and not registered. New identifiers are mapped to R01–R06 and RQ1–RQ5, which stay |
+| D55 | **Stop for scientific and faculty review.** Each study is frozen separately. Every experiment needs a later approval. Viewer v1.18 stays a proposed candidate | `docs/studies/90_checkpoint_2026-12-27_studies.md` §8 |
+
+Requested first since 2026-12-27: the decisions in that checkpoint, §8. The earlier requests below stay open.
+
 Decisions now requested: `docs/parenchyma/87_checkpoint_2026-12-26d.md` §4 and §6, then `85` §8 (without number 6), `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)

@@ -1,6 +1,17 @@
 # Status — ThoraxCheck Emphysema
 
-> **WAITING FOR HUMAN REVIEW / NO FURTHER RESEARCH EXECUTION AUTHORIZED** (2026-12-27, `docs/parenchyma/90_checkpoint_2026-12-27.md`)
+> **STOP FOR SCIENTIFIC/FACULTY REVIEW — PLANNING ONLY / NO RESEARCH EXECUTION AUTHORIZED** (2026-12-27, `docs/studies/90_checkpoint_2026-12-27_studies.md`)
+
+## 2026-12-27 — Two study plans, documents only (S01–S06)
+
+Index: `docs/studies/README.md`. **Drafts; not frozen, not registered, not approved by a physician. Nothing was measured and no model was run.**
+
+- **P01, lung region and reconstruction:** continue to a feasibility stage with a narrower question. Leaving out vessels and airways is already standard practice.
+- **P02, quantitative CT plus a vision-language model:** plan only. A preprint of December 2026 is close, and our own data did not show a gain over the best single model.
+- **Literature:** 45 numbered sources, mostly abstracts, one screener.
+- **Checks:** 821 unit tests passed; privacy audit 0 errors; links in `docs/studies/` resolve; no code, configuration, engine or viewer file changed. The browser suites were not repeated, because no page changed.
+
+**Pending, unchanged:** PQ-05 review, 38 anatomical and 31 usability items, clinical answers (`75`), faculty sponsor (`84`). New: the decisions to freeze P01 and P02 (checkpoint §8). Viewer v1.18 is still a candidate.
 
 ## 2026-12-27 — Viewer v1.18, display change only (V01–V03)
 
