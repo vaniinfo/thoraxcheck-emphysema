@@ -1,6 +1,18 @@
 # Status — ThoraxCheck Emphysema
 
-> **STOP FOR SCIENTIFIC/FACULTY REVIEW — PLANNING ONLY / NO RESEARCH EXECUTION AUTHORIZED** (2026-12-27, `docs/studies/90_checkpoint_2026-12-27_studies.md`)
+> **STOP FOR SCIENTIFIC/FACULTY REVIEW — PLANNING ONLY / NO RESEARCH EXECUTION AUTHORIZED** (2026-12-27, `docs/studies/91_checkpoint_2026-12-27b_studies.md`)
+
+## 2026-12-27 — Study plans version 0.2, documents only (S07–S12)
+
+**Drafts; not frozen, not registered, not approved by a physician. Nothing was measured and no model was run.**
+
+- **Viewer v1.18:** the lead accepted one behavior (D56): no 5 % comparison after a failed technical check. The viewer is still a candidate.
+- **P01:** formula corrected (factor 100). New focus: mask errors and the change in the single patient. Recommendation: feasibility stage, after approval.
+- **P02:** a supervised emphysema model with public weights exists and becomes a conditional comparator. P01 patients are no longer allowed in P02. Recommendation: postpone.
+- **Literature:** 8 new entries (S46–S53), exact queries, two corrections.
+- **Checks:** 821 unit tests passed; privacy audit 0 errors; links in `docs/studies/` resolve; planning numbers recalculated. Only documents changed, so the browser suites were not repeated.
+
+**Pending, unchanged:** PQ-05 review, 38 anatomical and 31 usability items, clinical answers (`75`), faculty sponsor (`84`), decisions in checkpoint `91` §7.
 
 ## 2026-12-27 — Two study plans, documents only (S01–S06)
 

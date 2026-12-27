@@ -1,6 +1,7 @@
 # Validation layers, cohort separation and shared infrastructure
 
 > **DRAFT / PROPOSED — NOT FROZEN OR AUTHORIZED FOR EXECUTION**
+> Version 0.2, 2026-12-27 (S11).
 
 ## 1. Three validation layers
 
@@ -37,7 +38,7 @@ flowchart LR
       C1["Cohort C and reserves"]
     end
     subgraph NEW["New patients: need approval, permission and a sponsor"]
-      F["Feasibility cases"]
+      F["Feasibility cases<br/>belong to no main cohort and no test"]
       P1T["P01 main cohort"]
       P1P["Confirmed same-acquisition pairs"]
       P2D["P02 development"]
@@ -57,19 +58,32 @@ flowchart LR
 | DICOM reading, original density values, geometry checks | Existing versions; no change now |
 | Acquisition checks and the refusal rule at 4095 HU | Unchanged; refused scans are counted and reported |
 | Versioned masks | Same version in both studies, recorded per scan |
-| Anatomical review | One review, two uses |
+| Method of the anatomical review | Same form and rules; separate patients |
 | Reader form and adjudication rules | Frozen once, before either study reads |
 | Data agreements, storage, access list | One governance file per data source |
 
-## 4. Rules for overlap
+## 4. Rules for separate patients
 
-1. Shared patients or readings are allowed only if **both** protocols, splits and endpoints were frozen first.
-2. **No result from one study's held-out patients may change the other study.** Example: the P02 measurement region is not chosen by looking at P01 test results.
-3. P02 test patients are never used in P01 development, and the reverse.
+**Default: new patients, separate for every role, and separate hospitals where feasible.**
+
+| Role | P01 main cohort | P01 mask reference | P02 development | P02 locked test |
+|---|---|---|---|---|
+| P01 main cohort | – | Yes, a subset | **No** | **No** |
+| P02 development | **No** | **No** | – | **No** |
+| P02 locked test | **No** | **No** | **No** | – |
+
+1. **No P01 test patient in P02 development, and the reverse.**
+2. **The P01 sample is not a P02 test.** It is selected by LAA-950, which P02 tests.
+3. No P01 result is used for P02 fitting, choice of a method, a region, a feature or a cutoff, and the reverse.
 4. All images of one patient stay in one group: reconstructions, repeat scans, duplicates and bootstrap copies.
-5. Any overlap is disclosed in both papers, with the number of patients.
-6. Lobar results are the most likely duplicate content. P1-RQ5 reports **measurement** by lobe; P2-E7 reports **model performance** by region.
+5. **Two exceptions can be proposed,** with approval before any result exists:
+   - a separately defined common feasibility or development group, which belongs to no main cohort and no test;
+   - a common test whose sampling and questions fit both protocols from the start.
+6. Both plans are frozen first, as far as they are affected. Any overlap is disclosed in both papers, with numbers and roles.
+7. Lobar results are the most likely duplicate content. P1-RQ5 reports **measurement** by lobe; P2-E7 reports **model performance** by region.
+
+*Version 0.1 allowed shared patients more freely, and the P02 data plan contradicted it. This version replaces both.*
 
 ## 5. Not changed by this plan
 
-Engines 1.0.0, 1.1.0 and 1.2.0; the 4095 HU limit; all viewer versions; reader pages. Viewer v1.18 stays a proposed candidate. It hides the 5 % comparison when a technical check failed ([90](../parenchyma/90_checkpoint_2026-12-27.md)); that point is still open for the lead.
+Engines 1.0.0, 1.1.0 and 1.2.0; the 4095 HU limit; all viewer versions; reader pages. Viewer v1.18 stays a proposed candidate. It hides the 5 % comparison when a technical check failed ([90](../parenchyma/90_checkpoint_2026-12-27.md)); the lead accepted this narrow behavior on 2026-12-27 (D56). Everything else about v1.18 is still open.

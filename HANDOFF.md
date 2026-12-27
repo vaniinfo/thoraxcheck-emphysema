@@ -90,8 +90,8 @@ repository files.
 
 ## Read first after the reviews of 2026-12-26
 
-- **`docs/studies/90_checkpoint_2026-12-27_studies.md`: planning only; work is paused.** The study plans P01 and P02 are drafts. No entry of their registries may be run without its own approval. Their identifiers (P1-RQ, P1-E, P2-RQ, P2-E, P2-S) are new and do not replace R01–R06, RQ1–RQ5 or EM/PX run names.
-- **`docs/parenchyma/90_checkpoint_2026-12-27.md`: viewer v1.18 waits for human review.** Then `87`, `85` (corrected wording and open decisions), `80`, `72` and `71`.
+- **`docs/studies/91_checkpoint_2026-12-27b_studies.md`: planning only; work is paused.** The study plans P01 and P02 are drafts, version 0.2. Quote version 0.2 only: version 0.1 had a wrong formula, a wrong statement on exposure and a conflict on shared patients. `90` in the same folder is history. No entry of their registries may be run without its own approval. Their identifiers (P1-RQ, P1-E, P2-RQ, P2-E, P2-S) are new and do not replace R01–R06, RQ1–RQ5 or EM/PX run names.
+- **`docs/parenchyma/90_checkpoint_2026-12-27.md`: viewer v1.18 waits for human review.** Only the rule for failed technical checks is accepted (D56, `90` §4, with known limits: an empty structure mask gives no warning). Then `87`, `85` (corrected wording and open decisions), `80`, `72` and `71`.
 - NiBabel clears the scaling in the header of a loaded image. Read `img.dataobj.slope` and `.inter`, or the file header with `scripts/nifti_scaling_provenance.py` (`86`).
 - Unused bits in DICOM pixel cells may hold anything. Never judge them (`86`).
 - **Documents `73` and `76`–`80` carry amendments at the top. Quote the amended wording.**

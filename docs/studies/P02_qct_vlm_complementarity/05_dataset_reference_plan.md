@@ -1,6 +1,7 @@
 # P02 data and reference plan
 
 > **DRAFT / PROPOSED — NOT FROZEN OR AUTHORIZED FOR EXECUTION**
+> Version 0.2, 2026-12-27 (S10, S11).
 > No application, download, registration or contact was made.
 
 ## 1. Requirements
@@ -8,7 +9,7 @@
 | Requirement | Development | Locked test |
 |---|---|---|
 | Physician labels, blinded to QCT and VLM | Yes | Yes |
-| Patients not in the training data of the models | Preferred; disclose | **Required, or stated as unknown** |
+| Exposure of each exact model version | Documented | **Documented and acceptable for the primary claim.** Unknown: secondary analysis only, with label |
 | Never used by us | No | **Yes** |
 | Hospital different from development | – | Preferred |
 | Enough emphysema and enough healthy or doubtful cases | Yes | Yes |
@@ -18,8 +19,8 @@
 
 | Source | Development | Test | Reason |
 |---|---|---|---|
-| **New institutional CT** | Possible | **Best candidate for exposure,** if never published | Needs ethics review, agreement and storage. One hospital only |
-| **COPDGene** | Possible | Possible | Many patients with emphysema. Exposure of both VLMs is **not reported**: ask the authors. Existing grades come from trained analysts (S28); release not verified. Not external for networks trained on it (S37) |
+| **New institutional CT** | Possible | **Candidate** after checks of origin, duplicates and earlier sharing | "Never published" does not prove "never used". Needs ethics review, agreement and storage. One hospital only |
+| **COPDGene** | Possible | Possible | Many patients with emphysema. Exposure of both VLMs is **unknown**. A question to the authors would need approval. Existing grades come from trained analysts (S28); release not verified. Not external for networks trained on it (S37, S46) |
 | **NLST** | Not advised | **No** for COLIPRI | COLIPRI was pretrained on its images |
 | **CT-RATE training or validation part** | Exposed | **No** | Training, prompt choice and published tests |
 | **RAD-ChestCT** | – | Weak | Published test set for these models; labels from reports |
@@ -28,7 +29,7 @@
 
 Access details: [84](../../parenchyma/84_faculty_proposal_and_access.md) and [36](../../emphysema/36_external_datasets_COPDGene_MESA.md).
 
-**Preferred combination:** development at one source, locked test at another. If only one source is available, split by patient before any result and call the test "internal".
+**Preferred combination:** development at one source, locked test at another. If only one source is available, split by patient before any result and call the test "internal". A different hospital alone does not prove that data are unseen.
 
 ## 3. Reference
 
@@ -47,7 +48,13 @@ Access details: [84](../../parenchyma/84_faculty_proposal_and_access.md) and [36
 
 ## 5. Relation to P01
 
-P01 and P02 could read the same **new** patients once. This saves about 56 of 180 reading hours in the illustrative sizes, if all 140 P01 patients also served P02. Conditions: both protocols frozen first, overlap disclosed, and no P01 test result used for a P02 choice. P01 selects patients by LAA-950 level. **That selection would bias the P02 comparison, because LAA-950 is itself under test there.** Shared patients therefore suit P02 *development* better than the P02 test.
+**Separate patients.** No patient of the P01 main cohort serves in P02 development or test, and the reverse. P01 selects patients by LAA-950. That method is under test in P02, so the comparison would be biased.
+
+Only two exceptions can be proposed. Each needs approval **before any result exists**:
+1. a separately defined common **feasibility or development** group, which belongs to neither main cohort nor test;
+2. a common test whose sampling fits both protocols from the start. The present P01 sample does not.
+
+Details: [shared plan](../02_shared_validation_and_cohort_separation.md) §4. *Correction:* version 0.1 suggested that the 140 P01 patients could serve P02 development and save about 56 reading hours. That conflicted with the shared plan and is withdrawn.
 
 ## 6. Data handling
 

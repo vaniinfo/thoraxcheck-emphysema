@@ -1,6 +1,8 @@
 # Two proposed emphysema studies: note for a faculty discussion
 
-*Draft, 2026-12-27. For discussion only. No study has been approved, and no patient data has been requested.*
+*Draft 2, 2026-12-27. For discussion only. No study has been approved, and no patient data has been requested.*
+
+One-page summaries: [Study 1](05_concept_sheet_P01.md) · [Study 2](06_concept_sheet_P02.md)
 
 ## What we would like to find out
 
@@ -8,55 +10,66 @@ On CT, emphysema looks dark. A computer can report the share of very dark lung, 
 
 | | Study 1: measurement | Study 2: added value of AI |
 |---|---|---|
-| **Question** | How much does LAA-950 change when airways and vessels are left out, and does this change with the image reconstruction? | Do LAA-950 and an AI model that reads the whole scan agree better with physicians *together* than the better one *alone*? |
-| **Already known** | Airways and vessels are usually left out. Sharp images raise LAA-950. 5 % is a common research value, not a diagnosis | AI can detect emphysema. Visual reading and LAA-950 often disagree |
-| **What we could add** | The size of the effect on the same scan, near 5 %, with masks checked by people | A fair test in patients the AI has not seen, judged by blinded physicians |
-| **Our evidence so far** | In 33 scans the change was very small. In 45 pairs, leaving out vessels did **not** reduce the effect of sharp images | With labels taken from reports, the combination was **not shown** to be better than the best AI model alone |
-| **Main weakness** | Masks not reviewed. Hardly any patients near 5 % | No physician reading. Models were trained on data from the same source |
-| **Maturity** | Higher: the measurement exists and was checked for calculation errors | Lower: needs new patients and more readers |
+| **Question** | When airways and vessels are left out, how much does LAA-950 change in a single patient, and how much of this comes from mistakes in the computer's outlines? | Do LAA-950 and an AI model agree better with physicians *together* than the better one *alone*? |
+| **Already known** | Airways and vessels are usually left out. Sharp images raise LAA-950. Leaving out dense tissue raises the percentage by simple arithmetic | AI can detect and grade emphysema, also with specially trained networks. Visual reading and LAA-950 often disagree |
+| **Our early results** | In 33 scans the typical change was very small. In 45 image pairs, leaving out vessels did **not** reduce the effect of sharp images | With labels taken from reports, the combination was **not shown** to be better than the best AI model alone |
+| **What could be new** | Human-checked outlines, and their effect on the result of each patient | A fair test in separate patients, judged by blinded physicians |
+| **Main weakness** | Outlines not reviewed. Hardly any patients near 5 % | No physician reading. A preprint of December 2026 is close |
+| **Our suggestion** | **Go on to a small feasibility stage** | **Plan only, start later or not at all** |
 
-Neither study would show that a measurement diagnoses emphysema. A small or negative result is possible in both.
+"What could be new" rests on a limited search by one AI-assisted screener.
 
-## Eight decisions we need
+## Three different checks
 
-1. **Lung region.** Which tissue belongs to the measured lung? What about scars at the edge and bullae?
-2. **Vessels and airways.** How far should they be removed, and who checks the outlines by hand?
+1. **Is the calculation right?** Tested on small sets. Other software gave the same counts.
+2. **Are the outlines right?** **Not tested.**
+3. **Does the number agree with physicians?** **Not tested.**
+
+Neither study would show that a measurement diagnoses emphysema. 5 % is a research reference, not a diagnostic limit.
+
+## Ten decisions we need
+
+1. **Lung region.** What belongs to the measured lung? What about scars at the edge and bullae?
+2. **Reference outlines.** Who draws or corrects airways and vessels, and in how many scans? This may take 240–480 hours for 60 scans.
 3. **Scan quality.** Which image type, slice thickness, breath and contrast are acceptable?
-4. **Important difference.** How many percentage points would matter to you? Is 5 % useful as a reference line only?
-5. **Institutional cases.** Is a small feasibility exercise (about 15 cases) possible, and what permission does it need? It would test the workflow, not accuracy.
-6. **Second reader.** Who could read independently, and who decides disagreements?
-7. **Larger source.** Who could sponsor access to a cohort such as COPDGene? Can two reconstructions of the same scan be confirmed?
-8. **Statistics.** Who reviews the design? May the two studies share readings, and under which rules?
+4. **Important difference.** How many percentage points matter to you?
+5. **Main result of Study 1.** The average change, or the share of patients with an important change?
+6. **"Trace" emphysema.** Does it count as present?
+7. **Institutional cases.** Is a small exercise (about 15 cases) possible, and what permission does it need? It would test the workflow, not accuracy.
+8. **Readers.** Who could read independently, and who decides disagreements?
+9. **Larger source.** Who could sponsor access? It needs patients near 5 % and confirmed image pairs. These patients are rare: if they are 1 % of a group, 2,500 must be measured to find 25.
+10. **Study 2.** Go on, reduce, or stop? A statistician should advise on both studies.
 
 ## People and time
 
-| Role | Main tasks |
-|---|---|
-| Faculty lead | Clinical questions, sponsorship, ethics, permission |
-| Two radiologists and a third reader | Blinded readings: about 56 hours for Study 1 and 180 for Study 2, assuming 12 minutes each |
-| Student | Image and mask checks, literature, AI methods under supervision |
-| Statistician | Sample size, frozen analysis plan, joining of the data |
-| Project lead | Program, documentation, data protection |
+| Role | Main tasks | Study 1 | Study 2 |
+|---|---|---|---|
+| Faculty lead | Clinical questions, sponsorship, ethics | | |
+| Two radiologists and a third | Blinded readings, about 12 minutes each (assumption) | about 111 hours | about 250 hours |
+| Two outline reviewers | Reference outlines | 240–480 hours | – |
+| Student | Image checks, literature, supervised methods work | | |
+| Statistician | Size, frozen plan, joining of the data | | |
+| Project lead | Program, documentation, data protection | | |
 
-**Illustrative 16 weeks for Study 1. The clock starts only after approval and data access, which may take months.**
+**Study 1, only after approval and data access, which may take months:**
 
-| Weeks | Step | Continue only if |
+| Step | Weeks | Continue only if |
 |---|---|---|
-| 1–2 | Final decisions, reader training | Questions 1–4 answered |
-| 3–5 | Feasibility | Masks acceptable; needed number of patients is realistic |
-| 6–7 | Freeze of the plan, patient selection | Statistician agrees |
-| 8–9 | Measurements locked | Failures counted |
-| 8–14 | Blinded readings and mask review | Two readers finished |
-| 15–16 | Analysis and first draft | All data locked |
+| Decisions, reader training | 1–2 | Decisions 1–6 made |
+| Feasibility | 3–6 | Outlines acceptable; enough patients near 5 % |
+| Freeze, patient selection | 7–9 | Statistician agrees |
+| Measurement, readings, reference outlines | 10–20 | Two readers finished |
+| Analysis, first draft | 21–24 | All data locked |
 
-This is tight. Sixteen weeks do not include Study 2, which would start later.
+## When to stop
 
-## Where such work might be submitted
+- **Study 1:** the change is small in nearly all patients and mistakes in the outlines do not matter. Then a short technical note is enough.
+- **Study 2:** no separate test patients, fewer than two readers, or another group publishes the answer.
 
-Study 1: medical physics or thoracic imaging journals, for example *Medical Physics*, *European Journal of Radiology* or *Academic Radiology*; if small, as a technical note. Study 2: radiology AI journals, for example *Radiology: Artificial Intelligence* or *European Radiology*. These are ideas, not expectations of acceptance.
+Stopping early would be a good use of the plan, not a failure.
 
 ## Open on our side
 
 - Review of one example case, then **38 anatomical checks**: not done.
 - **31 usability checks** of the viewer: not done.
-- A local demonstration page is ready for a supervised look (`local/human_review/START_HERE_v1_18.html`, on the project computer only). The viewer version is a proposal and has not been accepted.
+- A demonstration page is ready for a supervised look, on the project computer only. The viewer is a proposal and has not been accepted. Only one safety rule is settled: it hides the 5 % comparison when a technical check has failed.

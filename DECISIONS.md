@@ -138,7 +138,14 @@ D42 to D45 were also confirmed by the project lead directly in the working sessi
 | D54 | **Plan two separate studies, documents and literature check only.** P01: lung region and reconstruction. P02: quantitative CT plus a 3D vision-language model. This approves the planning, not the experiments, any data access or any clinical use | `docs/studies/`: drafts, not frozen and not registered. New identifiers are mapped to R01–R06 and RQ1–RQ5, which stay |
 | D55 | **Stop for scientific and faculty review.** Each study is frozen separately. Every experiment needs a later approval. Viewer v1.18 stays a proposed candidate | `docs/studies/90_checkpoint_2026-12-27_studies.md` §8 |
 
-Requested first since 2026-12-27: the decisions in that checkpoint, §8. The earlier requests below stay open.
+## Recorded from the reviewer hand-off of 2026-12-27 (branch `research-validation-handoff`, commit `bf4d011`, tasks S07–S12)
+
+| # | Decision | What was done |
+|---|---|---|
+| D56 | **Viewer v1.18, one behavior accepted as built:** no comparison with the 5 % research reference after a failed critical technical check. No replacement by zero; a refusal is never overridden. Incomplete or unsuitable scan information alone keeps the comparison "for comparison only". **This accepts nothing else:** v1.18 stays a candidate, not frozen, not released, not sent | Record only, no code or page changed. Situations and limits of the implementation: `docs/parenchyma/90` §4 |
+| D57 | **Revise the drafts of P01 and P02 (version 0.2) and stop again.** Planning only. No faculty decision is approved by this, and no experiment, model use, data access or contact | `docs/studies/91_checkpoint_2026-12-27b_studies.md` |
+
+Requested first since 2026-12-27: the decisions in checkpoint `docs/studies/91` §7 (it replaces `90` §8). The earlier requests below stay open.
 
 Decisions now requested: `docs/parenchyma/87_checkpoint_2026-12-26d.md` §4 and §6, then `85` §8 (without number 6), `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 

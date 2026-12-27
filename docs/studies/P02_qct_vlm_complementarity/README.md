@@ -1,6 +1,7 @@
 # P02: Complementary Assessment of Emphysema Using 3D Vision-Language Models and Quantitative Chest CT
 
 > **DRAFT / PROPOSED — NOT FROZEN OR AUTHORIZED FOR EXECUTION**
+> Version 0.2, 2026-12-27 (S10, S11).
 
 ## In plain words
 
@@ -9,12 +10,12 @@ There are two very different ways for a computer to look for emphysema on CT:
 - **Quantitative CT (QCT)** counts very dark voxels. It is easy to explain, but it reacts strongly to scanner settings and can miss small visible disease.
 - **A 3D vision-language model (VLM)** has learned from many scans and their reports. It gives a score for how well a scan matches a phrase such as "emphysema". It may notice patterns, but it cannot easily explain them.
 
-**The question:** judged by independent physicians, does a combination of both agree better than the **best single method**, not just better than the weaker one?
+**The question:** judged by independent physicians, does a combination of both agree better than the **best single method that we test**, not just better than the weaker one? Specialized networks trained for emphysema exist. Without testing one on the same patients, we cannot claim to beat them.
 
 ## Possible contribution
 
 Automatic emphysema detection, disagreement between visual and density assessment, and the idea of combining images with QCT are **already published**. P02 could add:
-1. a fair test of the *added value* against the strongest single method, fixed before the test;
+1. a fair test of the *added value* against the strongest single method, chosen on development data and locked before the test;
 2. test patients whose possible use in model training was checked;
 3. a reference from at least two blinded physicians, not from reports or from LAA-950 itself;
 4. stability **and** accuracy across reconstructions of the same scan.
@@ -49,7 +50,8 @@ All results are exploratory. **No physician reference was used.** Labels came fr
 | Models, code, input checks | Exist from earlier work; versions recorded |
 | Physician-labeled development set | **Missing** |
 | Independent test set with a known exposure status | **Missing.** CT-RATE and NLST do not qualify |
-| Readers: about 180 hours for the illustrative size | **Missing** |
+| Readers: about 250 hours for 450 patients, with third reader, repeats and pairs | **Missing** |
+| Supervised comparator | One model with public weights found (S46); conditions not yet met ([protocol](02_protocol_DRAFT.md) §2) |
 | Sponsor and permissions | **Missing** |
 
 **Main risks:** no gain over the best single model (our pilot suggests this); too few positive patients; a competitor publishes the same analysis; hidden overlap with training data.

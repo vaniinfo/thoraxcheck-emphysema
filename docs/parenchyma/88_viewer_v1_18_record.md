@@ -27,7 +27,7 @@ One box below the method selector, for the whole lung only:
 - The box always counts voxels **at or below −950 HU**. If the reader selects "below −950 HU", the box says so. The alternative comparison appears only in "Compare the four measurements", named as an alternative count.
 - No comparison for lobes, combined regions or an ROI.
 - **No result** when there are no measured voxels, or when counts are missing, impossible or contradict the stored percentage. Such a method is also left out of "methods differ".
-- **No result after a failed technical check:** geometry not valid, lung cut off, lung mask not plausible, or scan on the exclusion list. *This is our reading of "never override a refusal". Please confirm.*
+- **No result after a failed technical check:** geometry not valid, lung cut off, lung mask not plausible, or scan on the exclusion list. *This is our reading of "never override a refusal". Please confirm.* **Confirmed for this point only on 2026-12-27 (D56); details in [90](90_checkpoint_2026-12-27.md) §4.**
 
 **CSV:** every row of v1.17 stays, except for the version label. New rows start with `reference` and carry `reference_display_v1`: status, reasons, counting rule, method, numerator, denominator, comparison, "comparison only" and mask review, each in its own row. The strict count has its own rows, marked as not the reference definition.
 

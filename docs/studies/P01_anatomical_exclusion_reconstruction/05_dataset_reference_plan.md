@@ -7,7 +7,8 @@
 
 | Need | Why |
 |---|---|
-| Patients across the LAA-950 range, above all 4 to 6 % | P1-RQ2 cannot be answered without them |
+| Patients across the LAA-950 range, above all 4 to 6 % | P1-RQ2 cannot be answered without them. At a hypothetical share of 1 % per narrow stratum, 2,500 suitable patients must be measured to find 25 |
+| A complete list of eligible patients | Otherwise no weighted statement about the source |
 | Original images with recorded kernel, thickness, breath and contrast | Suitability |
 | Two reconstructions of one confirmed acquisition | P1-RQ3 |
 | Manual reference for lung edge, airways and vessels in a subset | Layer 2 |
@@ -38,7 +39,7 @@
 | Layer | Reference | Independent of |
 |---|---|---|
 | Computation | Another decoder and program, same mask | Our code |
-| Anatomy | Two human reviewers or drawings | Our segmentation model. No teacher-model masks |
+| Anatomy | Corrected or newly drawn masks by two reviewers; looking at overlays is not enough | Our segmentation model. No teacher-model masks |
 | Clinical | Two blinded physicians, third for disagreements | LAA-950, masks, reports, models |
 
 Existing COPDGene grades come from trained analysts. They would be a useful secondary reference, and must be named as such.

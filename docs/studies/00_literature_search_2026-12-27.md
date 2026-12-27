@@ -2,6 +2,8 @@
 
 *Planning document. It records what was searched, what was read, and what each study does and does not answer for the two proposed studies. It extends the earlier matrix in [docs/parenchyma/51](../parenchyma/51_literature_evidence_matrix.csv) and the review in [docs/parenchyma/50](../parenchyma/50_quantitative_emphysema_literature_review.md); it does not replace them.*
 
+> **Update, same day:** [04](04_literature_update_2026-12-27.md) adds S46–S53, exact queries, and higher access levels for S36 and S37. The row S20 below was corrected.
+
 ## 1. How to read this record
 
 - **Date of all searches:** 2026-12-27. One screener (an AI coding agent). No second person checked the selection.
@@ -85,7 +87,7 @@
 | S17 | Krishnan 2024, PMID 38530135, [doi](https://doi.org/10.1002/mp.17028); 2025, PMID 41206352, [doi](https://doi.org/10.1002/mp.70120); 2026, PMID 42832530, [doi](https://doi.org/10.1371/journal.pone.0352075) | Up to 105,191 NLST scans of 23,669 participants; 1,000 same-session pairs in the first study | Paired reconstructions | Large-scale harmonization of emphysema values | AB | Kernel effect at scale | As above |
 | S18 | Mets 2012. PMID 22618522, [doi](https://doi.org/10.1007/s00330-012-2489-z) | 75 patients, iterative reconstruction | Paired reconstructions | Reconstruction changes emphysema values | AB | Reconstruction effect | As above |
 | S19 | Rodriguez 2017. PMID 28376262, [doi](https://doi.org/10.1002/mp.12255) | Phantom | Known phantom values | Cutting values at −1024 HU can bias density | AB | Technical limit relevant to stored CT values | No patients |
-| S20 | Kroschke 2026. PMID 42760429, [doi](https://doi.org/10.1007/s00330-026-12887-9) | 101 patients, low and ultra-low dose in one session, two kernels, two readers | Paired acquisitions and visual reading | Quantitative index +6.2 points at ultra-low dose; visual shift smaller | AB | Paired design with readers | Region definition not varied in the abstract |
+| S20 | Kroschke 2026. PMID 42760429, [doi](https://doi.org/10.1007/s00330-026-12887-9) | 101 patients, low and ultra-low dose in one session, two kernels, two readers | Paired acquisitions and visual reading | Quantitative index "6.2 %" higher at ultra-low dose; the abstract does not say whether points or relative (*corrected: first recorded as points*); visual scores shifted toward lower severity | AB | Paired design with readers | Region definition not varied in the abstract |
 | S21 | Kerber 2025, PMID 39729642, [doi](https://doi.org/10.1097/RLI.0000000000001128); Ledda 2025, PMID 39704802, [doi](https://doi.org/10.1007/s00330-024-11254-w) | 101 and 361 patients, dose comparisons | Paired doses | Visual kappa 0.70 between doses; LAA strata weighted kappa 0.57 between doses | AB | Dose effect | As above |
 | S22 | Theilig 2015, PMID 25604910; Chan 2016, PMID 26776294 | Lung "peel and core" analysis (Theilig: in lymphangioleiomyomatosis) | None for this purpose | Regional concept only | AB | Lung edge treated separately | Not a test of edge removal in emphysema |
 

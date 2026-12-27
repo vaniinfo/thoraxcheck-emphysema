@@ -1,6 +1,7 @@
 # P01: Impact of Anatomical Exclusion and CT Reconstruction on Quantitative Emphysema Assessment
 
 > **DRAFT / PROPOSED — NOT FROZEN OR AUTHORIZED FOR EXECUTION**
+> Version 0.2, 2026-12-27
 
 ## In plain words
 
@@ -13,10 +14,12 @@ That percentage depends on what counts as "lung". Airways contain air and look d
 ## Possible contribution
 
 Leaving out airways and vessels is **already standard practice**. The study does not propose a new method. It could add:
-1. the size of the change, measured with the same images, masks and program, so that nothing else differs;
-2. how much of the change is simple arithmetic and how much depends on the anatomy;
+1. **how often the masks are wrong** at the lung edge, in scars, bullae, airways and vessels, judged by people, and what this does to LAA-950;
+2. how large the change is in the **single patient**, not only on average;
 3. how often a scan moves across the 5 % reference;
-4. whether the structures that were left out were identified correctly, checked by people.
+4. whether the change differs between sharp and soft images of one confirmed acquisition.
+
+A smaller denominator raises a percentage. That is arithmetic and not a contribution.
 
 See the [novelty matrix](01_novelty_matrix.md).
 
@@ -59,6 +62,6 @@ All values are from exposed development scans with automatic masks that nobody h
 | Two physicians, a third for disagreements | **Missing** |
 | Faculty sponsor and permission | **Missing** |
 
-**Main risk:** the effect may be small and mostly predictable from arithmetic ([protocol](02_protocol_DRAFT.md) §5). Then a short technical note is the honest result.
+**Main risks:** the change may be small and harmless; then a short technical note is the honest result. Patients near 5 % are rare, so many must be screened. Drawing reference masks may take 240–480 hours.
 
 Next: [protocol](02_protocol_DRAFT.md) · [statistics](03_statistical_analysis_plan_DRAFT.md) · [experiments](04_experiment_registry.md) · [data](05_dataset_reference_plan.md) · [decisions](06_decision_gates.md)

@@ -6,11 +6,11 @@
 
 **Work has stopped for review. Nothing below starts without its approval.** The next tasks are expected from the reviewer on the branch `research-validation-handoff` (`CLAUDE.md`, "Review workflow").
 
-## Study plans P01 and P02 (new, drafts)
+## Study plans P01 and P02 (drafts, version 0.2)
 
-- **Discuss** `docs/studies/03_faculty_discussion_note.md` with the faculty lead. Eight decisions; not sent by the agent.
-- **P01** can be frozen after its ten decisions (`docs/studies/P01_anatomical_exclusion_reconstruction/06_decision_gates.md`).
-- **P02** has its own ten decisions (`docs/studies/P02_qct_vlm_complementarity/06_decision_gates.md`), and the first is whether to go on.
+- **Discuss** `docs/studies/03_faculty_discussion_note.md` with the faculty lead. Ten decisions; not sent by the agent. One-page sheets: `docs/studies/05_concept_sheet_P01.md` and `06_concept_sheet_P02.md`.
+- **P01** can be frozen after its 13 decisions (`docs/studies/P01_anatomical_exclusion_reconstruction/06_decision_gates.md`).
+- **P02** has its own 12 decisions (`docs/studies/P02_qct_vlm_complementarity/06_decision_gates.md`), and the first is whether to go on. Recommendation: postpone.
 - Every experiment in both registries is blocked. The list below keeps its order; items 1, 2 and 4 are also the first gates of both studies.
 
 ## Research, in order

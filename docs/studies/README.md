@@ -7,16 +7,18 @@ These are plans for two **original research studies**. They are not literature r
 
 | | Study | Main question | Folder |
 |---|---|---|---|
-| **P01** | Impact of Anatomical Exclusion and CT Reconstruction on Quantitative Emphysema Assessment | How much does LAA-950 change when segmented airways and vessels are left out of the measured lung? | [P01](P01_anatomical_exclusion_reconstruction/README.md) |
-| **P02** | Complementary Assessment of Emphysema Using 3D Vision-Language Models and Quantitative Chest CT | Does combining quantitative CT with a 3D vision-language model agree better with physicians than the best single method? | [P02](P02_qct_vlm_complementarity/README.md) |
+| **P01** | Impact of Anatomical Exclusion and CT Reconstruction on Quantitative Emphysema Assessment | How much does LAA-950 change in a patient when segmented airways and vessels are left out, and how much of it comes from mistakes in the masks? | [P01](P01_anatomical_exclusion_reconstruction/README.md) |
+| **P02** | Complementary Assessment of Emphysema Using 3D Vision-Language Models and Quantitative Chest CT | Does combining quantitative CT with a 3D vision-language model agree better with physicians than the best single method tested? | [P02](P02_qct_vlm_complementarity/README.md) |
 
 *LAA-950: the percentage of the measured lung at or below −950 HU. QCT: quantitative CT. VLM: vision-language model.*
 
 ## Recommendation after the literature search
 
-- **P01: continue, with a narrower question.** Leaving out vessels and airways is already standard. The open part is the *size* of the effect on the same scan, whether it is more than simple arithmetic, and whether the removed structures were identified correctly. **If the feasibility stage shows only a small, predictable effect, report it as a technical note or merge it with a validation paper.**
-- **P02: continue planning only, with a gate.** A December 2026 preprint already tests several of our candidate models against radiologist labels. Our remaining question is the added value *in combination with* QCT. Our own development data did not show a gain over the best single model. **Start only if an independent, exposure-checked test source and physician readers are confirmed.**
+- **P01: continue to a feasibility stage, with a narrower question.** Leaving out vessels and airways is standard, and a smaller denominator raises a percentage by arithmetic. The open part is how often masks are wrong, what this does to a single patient, and confirmed image pairs. **If the change is small and harmless, write a technical note.**
+- **P02: plan only, with a gate; postponing is reasonable.** A preprint of December 2026 is close, a supervised model with public weights exists, and our own data did not show a gain. **Start only with an independent, exposure-checked test source and physician readers.**
 - Freeze each study on its own. P01 does not wait for P02.
+
+*Version 0.2 of 2026-12-27 (handoff `bf4d011`, S07–S12). Changes: [checkpoint 91](91_checkpoint_2026-12-27b_studies.md).*
 
 ## Documents
 
@@ -25,8 +27,11 @@ These are plans for two **original research studies**. They are not literature r
 | [00 Literature search](00_literature_search_2026-12-27.md) | Queries, 45 numbered sources, access level, what each one leaves open |
 | [01 Reader and reference plan](01_shared_reader_reference_plan.md) | Readers, blinding, form content, adjudication |
 | [02 Validation and cohort separation](02_shared_validation_and_cohort_separation.md) | Diagrams, shared infrastructure, overlap rules |
-| [03 Faculty discussion note](03_faculty_discussion_note.md) | Two pages, eight decisions |
-| [90 Checkpoint 2026-12-27](90_checkpoint_2026-12-27_studies.md) | State, open decisions, what was not done |
+| [03 Faculty discussion note](03_faculty_discussion_note.md) | Two pages, ten decisions |
+| [04 Literature update](04_literature_update_2026-12-27.md) | S46–S53, exact queries, corrections |
+| [05](05_concept_sheet_P01.md) and [06](06_concept_sheet_P02.md) Concept sheets | One page per study |
+| [91 Checkpoint, second round](91_checkpoint_2026-12-27b_studies.md) | **Current state and open decisions** |
+| [90 Checkpoint, first round](90_checkpoint_2026-12-27_studies.md) | Historical; unchanged |
 
 | Per study | Content |
 |---|---|
@@ -44,11 +49,12 @@ The workstreams R01–R06 ([RESEARCH_TOPICS.md](../../RESEARCH_TOPICS.md)) and q
 
 | New question | Short form | Workstream | Original question |
 |---|---|---|---|
-| P1-RQ1 | Change in LAA-950, C minus A | R02 | none (R02 had no question in v0.4) |
+| P1-RQ1, RQ1b | Change in LAA-950, C minus A: mean and single patient | R02 | none (R02 had no question in v0.4) |
 | P1-RQ2 | Crossings of the 5 % reference | R01, R02 | none |
 | P1-RQ3 | Does exclusion change the kernel effect? | R02, R03 | QCT side of RQ2 |
 | P1-RQ4 | Relation to independent visual assessment | R01, R05 | supports RQ4 |
 | P1-RQ5 | Lobes, sides, components (exploratory) | R01, R02 | RQ4 |
+| P1-RQ6 | Effect of mask errors | R02, R05 | none |
 | P2-RQ1 | Combined model versus best single method | R04 | RQ1 |
 | P2-RQ2 | VLM evidence when LAA-950 is low | R04 | RQ1 |
 | P2-RQ3 | QCT evidence when the VLM score is low | R04 | RQ1 |
@@ -76,4 +82,4 @@ R05 (physician assessment) supplies the [shared reader plan](01_shared_reader_re
 
 - 38 anatomical review rows and 31 usability items: **not done**.
 - Clinical questions ([75](../parenchyma/75_clinical_questions.md)) and a faculty sponsor: **open**.
-- Viewer v1.18 is a proposed candidate. It is not accepted, frozen or released.
+- Viewer v1.18 is a proposed candidate. The lead accepted one narrow behavior (D56: no 5 % comparison after a failed technical check). The viewer as a whole is not accepted, frozen or released.
