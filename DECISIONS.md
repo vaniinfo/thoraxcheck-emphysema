@@ -124,6 +124,13 @@ D42 to D45 were also confirmed by the project lead directly in the working sessi
 | D50 | Correction round only: successor to the prospective bit rule, check of NIfTI scaling with a header-only recheck of the same 21 scans, corrections, publication under D41 | `docs/parenchyma/86`, `87` |
 | D51 | **Then pause.** No further research work until people have reviewed and the lead gives a new authorization | `docs/parenchyma/87` §6 |
 
+## Recorded from the reviewer hand-off of 2026-12-27 (branch `research-validation-handoff`, commit `8bb4cf3`, tasks V01–V03)
+
+| # | Decision | What was done |
+|---|---|---|
+| D52 | Display-only viewer v1.18: show the 5 % research reference for every valid whole-lung measurement, Methods A–D, also with incomplete or unsuitable scan information, always marked "for comparison only". Replaces, for this display, the rule of D49 that the value is never used with incomplete scan information. The acquisition check, engines, measurements and earlier viewers stay unchanged. Proposed candidate: no freeze, no distribution. Confirmed by the project lead in the working session | `docs/parenchyma/88`, `89` |
+| D53 | **Pause again.** No further features or research work without a new authorization. The header recheck of the 584 files (`86` §4) is not authorized | `docs/parenchyma/90` |
+
 Decisions now requested: `docs/parenchyma/87_checkpoint_2026-12-26d.md` §4 and §6, then `85` §8 (without number 6), `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
 
 ## Outstanding — questions as asked (answered above)

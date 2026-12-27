@@ -44,6 +44,8 @@ The program removes only those it can find. Small ones always stay. Is that acce
 | Contrast | none, written in the record | |
 | Something not recorded | show the percentage, but do not compare it with 5 % | |
 
+*Note of 2026-12-27: the last line describes viewer v1.17. The proposed version v1.18 shows the comparison and writes beside it "for comparison only; criterion not applied for interpretation". Which do you prefer: hide it, or show it with this warning?*
+
 **6. What difference would matter to you?**
 If two ways of measuring the same patient differ, from how many percentage points would you call it important
 - when the value is near 5 %?

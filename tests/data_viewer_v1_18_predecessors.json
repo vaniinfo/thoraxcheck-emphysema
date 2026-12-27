@@ -1,0 +1,8 @@
+{
+ "scripts/parenchyma_viewer_assets_v1_17.py": "f5630cf5db56051eb143e582453798d4812ae688316b5db13372f9613d9c882d",
+ "scripts/build_parenchyma_viewer_v1_17.py": "caaf309f178af114fa2b2efc0ef260e25fe3b109e829b9de2c9a3361ea692633",
+ "src/lung_ct/qct/criterion_v2.py": "6e12f90f5b79fa0addb207cc0f08e9acd224c1e2697cde511e6b2c4413a690b1",
+ "src/lung_ct/qct/engine_v1_2.py": "5729cbbe74090874fc842835de178095f159335459eab3cc1ea24b09c859eae7",
+ "configs/research_criterion_v2.json": "ae8be905e03d369f5298434523b356c4fdd7de5c67bb5e4beca94a7486fa9738",
+ "configs/viewer_v1_17_expected_differences.json": "70d8a01b3d676182ce1b8e51b0f9ac44e7c6c5f1cf82b3b1522c7833d606cc66"
+}

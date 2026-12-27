@@ -15,6 +15,8 @@
 
 **The two pages:** v1.15 is the first demonstration and still names the old 15 % proposal. v1.17 is a candidate: it shows the measured values and says why no line is applied.
 
+**Note of 2026-12-27:** a newer candidate, v1.18, shows the comparison with 5 % for all four methods and says beside it that it is not for interpretation. If you show v1.18, use the entry page and checks in `89`. Say: "This line is for research discussion. Below it does not mean healthy, above it does not mean emphysema."
+
 ## What we need to know (full text: `75`)
 
 1. Which lung is the 5 % meant for: all of it, or without larger vessels and airways?

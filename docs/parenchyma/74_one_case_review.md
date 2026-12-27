@@ -6,6 +6,8 @@
 
 *A one-page talking sheet for the meeting is in `83`.*
 
+> **Note of 2026-12-27.** For the newer candidate v1.18 use the sheet in `89` and `local\human_review\START_HERE_v1_18.html`. This document and its entry page stay valid for v1.15 and v1.17.
+
 ## 1. The two pages
 
 | | Page 1: first demonstration | Page 2: candidate |

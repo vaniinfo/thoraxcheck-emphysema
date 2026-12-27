@@ -151,3 +151,6 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 85 | **Third checkpoint 2026-12-26** for the reviewer, with the corrected wording of `76`–`80` |
 | 86 | Engineering note: corrected rule for unused DICOM bits (design version 2) and recheck of NIfTI scaling |
 | 87 | **Fourth checkpoint 2026-12-26: waiting for human review** |
+| 88 | Viewer v1.18, proposed candidate: 5 % research reference shown for comparison only |
+| 89 | Viewer v1.18: short explanation and checklist for the review (nobody has done it yet) |
+| 90 | **Checkpoint 2026-12-27: waiting for human review** |

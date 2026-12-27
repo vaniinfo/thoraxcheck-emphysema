@@ -2,19 +2,19 @@
 
 > **WAITING FOR HUMAN REVIEW / NO FURTHER RESEARCH EXECUTION AUTHORIZED**
 
-*Updated 2026-12-26 after the correction round. State and decisions: `docs/parenchyma/87_checkpoint_2026-12-26d.md`. Full backlog: `docs/parenchyma/59_backlog_and_decisions.md`.*
+*Updated 2026-12-27 after viewer v1.18. State and decisions: `docs/parenchyma/90_checkpoint_2026-12-27.md`. Full backlog: `docs/parenchyma/59_backlog_and_decisions.md`.*
 
 **Work has stopped for review. Nothing below starts without its approval.** The next tasks are expected from the reviewer on the branch `research-validation-handoff` (`CLAUDE.md`, "Review workflow").
 
 ## Research, in order
 
-1. **Human review of PQ-05** (`docs/parenchyma/74`, talking sheet `83`): start with `local/human_review/START_HERE_side_by_side.html`. Then the other 37 scans. This limits every further conclusion.
+1. **Human review of PQ-05** (`docs/parenchyma/89` and `74`, talking sheet `83`): start with `local/human_review/START_HERE_v1_18.html`. Then the other 37 scans. This limits every further conclusion.
 2. **Clinical answers** (`75`): region, scars and bullae, acquisition, and the difference that matters.
-3. **Viewer v1.17:** freeze only after 1 and 2 (`73` §5).
+3. **Viewer v1.18, proposed candidate:** accept, change or reject only after 1 and 2 (`88` §6). No further features before that.
 4. **Source with more emphysema:** find a faculty sponsor, then decide on COPDGene (`84`).
 5. **Benchmark:** a named person sends the inquiry to RSNA (`79` with the changes in `84` §3).
 6. **Scans with HU above 4095:** a design exists (`81`, corrected in `86`), but the origin of the values is unknown (`82`). Next needed: original DICOM headers and a local look by a qualified person.
-7. **Header-only recheck of the 584 files of `13`:** needs approval (`86` §4).
+7. **Header-only recheck of the 584 files of `13`:** not authorized (D53); needs approval (`86` §4).
 8. **Student project:** ethics, data agreement and storage first (`57`).
 
 ## Engineering, in parallel; blocks nothing local
@@ -23,4 +23,4 @@ Licence for the project code (O-4); pinned NiiVue file; manual cleanup; which ag
 
 ## Not to do without a new instruction
 
-Cohorts A, B, C and the reserves; new segmentation; VLM inference; training; any further use of Cohort B; downloads or registration; a second phantom measurement; lung-edge stage 2; a GE padding option; use of the high-HU design on real scans or any change of the 4095 HU limit; physician distribution; changes to v1.15, v1.16, v1.17 or engines 1.0.0, 1.1.0, 1.2.0; a new measurement method; any PACS connection; a push outside the standing authorization (D41).
+Cohorts A, B, C and the reserves; new segmentation; VLM inference; training; any further use of Cohort B; downloads or registration; a second phantom measurement; lung-edge stage 2; a GE padding option; use of the high-HU design on real scans or any change of the 4095 HU limit; physician distribution; changes to v1.15, v1.16, v1.17, v1.18 or engines 1.0.0, 1.1.0, 1.2.0; a new measurement method; any PACS connection; a push outside the standing authorization (D41).

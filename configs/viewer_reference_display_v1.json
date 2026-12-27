@@ -1,0 +1,19 @@
+{
+ "id": "reference_display_v1",
+ "purpose": "Presentation only (viewer v1.18, DECISIONS D52). Shows on which side of the proposed 5% research reference a stored whole-lung measurement lies. It measures nothing, changes no eligibility rule and is not a diagnosis.",
+ "criterion_id": "laa950_ge_5pct_v2",
+ "value_pct": 5,
+ "voxel_hu": -950,
+ "primary_count_rule": "<=",
+ "alternative_count_rule": "<",
+ "scan_rule": ">=",
+ "applies_to": "whole lung only; never a lobe, a combined region or an ROI",
+ "arithmetic": "whole voxel counts: 100 * n_low compared with 5 * n_measured; never a rounded percentage",
+ "not_shown_when": ["no measured voxels", "missing, impossible or contradictory stored counts", "image geometry not valid", "a known failed technical check of the scan or the lung mask"],
+ "labels": {"above": "At or above 5% research reference", "equal": "At or above 5% research reference (exactly 5%)", "below": "Below 5% research reference"},
+ "notice_not_confirmed": "Research reference shown for comparison only; acquisition requirements not met or not confirmed. Criterion not applied for interpretation.",
+ "notice_confirmed": "Research reference for comparison only. The acquisition requirements are recorded and met. This does not verify the anatomy, clinical suitability or clinical validity.",
+ "differ": "Methods differ relative to the 5% research reference",
+ "differ_note": "This is arithmetic only and does not show which method is right.",
+ "limitation": "Not a diagnosis. Which measured lung should be used is not decided, and the 5% reference has not been validated for lung without edges, vessels or airways."
+}

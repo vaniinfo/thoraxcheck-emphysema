@@ -89,12 +89,13 @@ repository files.
 
 ## Read first after the reviews of 2026-12-26
 
-- **`docs/parenchyma/87_checkpoint_2026-12-26d.md`: work is paused until people have reviewed.** Then `85` (corrected wording and open decisions), `80`, `72` and `71`.
+- **`docs/parenchyma/90_checkpoint_2026-12-27.md`: work is paused until people have reviewed.** Then `87`, `85` (corrected wording and open decisions), `80`, `72` and `71`.
 - NiBabel clears the scaling in the header of a loaded image. Read `img.dataobj.slope` and `.inter`, or the file header with `scripts/nifti_scaling_provenance.py` (`86`).
 - Unused bits in DICOM pixel cells may hold anything. Never judge them (`86`).
 - **Documents `73` and `76`–`80` carry amendments at the top. Quote the amended wording.**
 - `src/lung_ct/prospective/` holds designs that no engine, viewer or measurement script may import; a test checks this. `configs/high_hu_qc_design_v1.json`, `high_hu_audit_v1.json`, `ct_encoding_design_v2.json` and `nifti_scaling_recheck_v1.json` are closed; a change needs version 2. **The 21 refused scans stay refused.**
-- **Viewer v1.17 is the candidate** (`73`), built by `scripts/build_parenchyma_viewer_v1_17.py` as a list of replacements over v1.16, which is a list over v1.15. Do not edit v1.15 or v1.16. Tests: `scripts/test_parenchyma_v117.py` and `scripts/run_parenchyma_v117_suites.py`.
+- **Viewer v1.18 is the proposed candidate** (`88`). `scripts/build_parenchyma_viewer_v1_18.py` converts finished v1.17 pages and measures nothing; do not edit v1.17. Tests: `scripts/test_parenchyma_v118.py`, `scripts/run_parenchyma_v118_suites.py`. Its 5 % comparison is descriptive: "criterion not applied for interpretation" must stay.
+- Viewer v1.17 (`73`) is built by `scripts/build_parenchyma_viewer_v1_17.py` as a list of replacements over v1.16, which is a list over v1.15. Do not edit v1.15 or v1.16. Tests: `scripts/test_parenchyma_v117.py` and `scripts/run_parenchyma_v117_suites.py`.
 - `configs/kernel_exclusion_pairs_v1.json`, `borderline_feasibility_v1.json` and `phantom_size_check_v1.json` were run and are closed. **The Cohort B exception (D43) is used up.**
 - The phantom is in `<datasets>/tcia_lung_phantom` (127.5 MB, CC BY 3.0, `SOURCE.md` beside it).
 - `configs/edge_experiment_v1.json` and `configs/software_comparison_v1.json` were run and are closed. A change needs version 2.
@@ -104,7 +105,7 @@ repository files.
 ## Read before touching the 5 % criterion
 
 - `docs/parenchyma/55` and `configs/criterion_5pct_analysis_v1.json` are frozen. A change needs version 2 with a reason. The analysis was run once on 2026-12-26 (`docs/parenchyma/60`).
-- Viewer v1.15 and engine 1.0.0 still say 15 %. Do not edit them. The 5 % criterion is in v1.16 / engine 1.1.0 (`configs/research_criterion_v1.json`) and, with stricter checks, in v1.17 / engine 1.2.0 (`configs/research_criterion_v2.json`).
+- Viewer v1.15 and engine 1.0.0 still say 15 %. Do not edit them. The 5 % criterion is in v1.16 / engine 1.1.0 (`configs/research_criterion_v1.json`) and, with stricter checks, in v1.17 / engine 1.2.0 (`configs/research_criterion_v2.json`). v1.18 shows it for comparison only (`configs/viewer_reference_display_v1.json`).
 - Do not run it on Cohort B (kernel pairs) under this protocol.
 
 ## Real DICOM test data

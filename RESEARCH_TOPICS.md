@@ -17,6 +17,8 @@
 
 **Update 2026-12-26 (independent review, `docs/parenchyma/71`).** The 5 % analysis and the DICOM tests are technical verification only. Excluding vessels and airways is an established method, not a novelty of this project.
 
+**Update 2026-12-27 (`docs/parenchyma/88`).** Viewer v1.18 shows on which side of the 5 % research reference a scan lies, for comparison only. This is a display change and adds no evidence to any workstream.
+
 **Words used below.** *Demonstrated* = observed in our own runs, under the stated conditions. *Hypothesis* = plausible, not tested. *Proposed* = an experiment that needs approval. No result here has a physician reference. No novelty is claimed: any such claim needs a new literature search first.
 
 **Relation to the protocol.** The questions RQ1–RQ5 of protocol v0.4 (`docs/emphysema/07`) were written when the VLM comparison was the main line. They map to the workstreams as follows; the protocol itself is unchanged.

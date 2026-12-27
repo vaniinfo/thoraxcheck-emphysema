@@ -4,6 +4,8 @@
 
 > **Clarification of 2026-12-26 (Q05, D49).** v1.17 is a candidate. Its 5 % criterion has not been applied to any present scan. It is a proposed research value, not a validated diagnostic cut-off. It is never used with incomplete scan information, for single lobes or for an ROI. Both counting rules and the exact voxel counts stay visible. The 15 % of v1.15 is history. No further features and no freeze are planned.
 
+> **Note of 2026-12-27 (D52).** The proposed successor v1.18 (`88`) shows the 5 % comparison also with incomplete or unsuitable scan information, marked "for comparison only". v1.17 itself and its acquisition check are unchanged.
+
 ## 1. Why a new version
 
 v1.16 could show the 5 % criterion although important facts about the scan were unknown. Found in review:

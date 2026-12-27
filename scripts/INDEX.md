@@ -119,7 +119,9 @@ Modules: src/lung_ct/emphysema/active.py, src/lung_ct/agent/evidence.py (no scri
 - `build_parenchyma_viewer_v1_16.py` (candidate v1.16)
 - `parenchyma_viewer_assets_v1_16.py` (replacements over the frozen v1.15)
 - `build_parenchyma_viewer_v1_17.py`, `parenchyma_viewer_assets_v1_17.py` (candidate v1.17, over v1.16; docs/parenchyma/73)
+- `build_parenchyma_viewer_v1_18.py`, `parenchyma_viewer_assets_v1_18.py` (proposed candidate v1.18, converts finished v1.17 pages; docs/parenchyma/88)
 - `build_one_case_review.py` (local START_HERE for the one-case review; docs/parenchyma/74)
+- `build_one_case_review_v1_18.py` (the same for v1.17 beside v1.18; docs/parenchyma/89)
 - `borderline_feasibility.py` (docs/parenchyma/76), `kernel_exclusion_pairs.py` (77), `phantom_size_check.py` (78)
 - `high_hu_audit.py` (82; uses the design `src/lung_ct/prospective/high_hu_qc.py`, 81, which no production code may import)
 - `nifti_scaling_provenance.py` (86; reads headers only, no voxels)
@@ -158,6 +160,8 @@ Modules: src/lung_ct/emphysema/active.py, src/lung_ct/agent/evidence.py (no scri
 - `test_parenchyma_v116.py` (viewer v1.16; docs/parenchyma/65)
 - `test_parenchyma_v117.py` (viewer v1.17, synthetic and real pages; docs/parenchyma/73)
 - `run_parenchyma_v117_suites.py` (all earlier viewer suites on v1.17, with the expected differences)
+- `test_parenchyma_v118.py` (viewer v1.18, synthetic and real pages, comparison with v1.17; docs/parenchyma/88)
+- `run_parenchyma_v118_suites.py` (all earlier viewer suites on v1.18, with the expected differences)
 - `test_parenchyma_viewer.py`
 - `test_parenchyma_viewer_display.py`
 - `test_physician_zip.py`

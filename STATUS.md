@@ -1,6 +1,14 @@
 # Status — ThoraxCheck Emphysema
 
-> **WAITING FOR HUMAN REVIEW / NO FURTHER RESEARCH EXECUTION AUTHORIZED** (2026-12-26, `docs/parenchyma/87_checkpoint_2026-12-26d.md`)
+> **WAITING FOR HUMAN REVIEW / NO FURTHER RESEARCH EXECUTION AUTHORIZED** (2026-12-27, `docs/parenchyma/90_checkpoint_2026-12-27.md`)
+
+## 2026-12-27 — Viewer v1.18, display change only (V01–V03)
+
+- **Viewer v1.18** (`88`): shows how Methods A–D compare with the 5 % research reference, always marked "for comparison only". **Proposed candidate; not accepted, not frozen, not sent.**
+- All measured values equal v1.17. The acquisition check and the engines are unchanged.
+- **Start of the review:** `local/human_review/START_HERE_v1_18.html`, sheet `89`.
+
+**Pending:** PQ-05 review, 38 anatomical and 31 usability items, clinical answers (`75`), faculty sponsor (`84`).
 
 ## 2026-12-26 — Correction round (R01–R04)
 
