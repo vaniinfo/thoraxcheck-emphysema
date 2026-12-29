@@ -60,6 +60,14 @@ Modules: src/lung_ct/parenchyma
 - `emphysema_recon_compare.py`
 - `emphysema_recon_robustness.py`
 
+## Software and mask comparison (SC1, SC2)
+Modules: src/lung_ct/qct/segcompare.py
+
+- `software_comparison.py`, `software_comparison_slicer.py`
+- `sc2_segment.py` (model environments; inference needs approval)
+- `sc2_compare.py`
+- `build_sc2_viewer.py`, `sc2_viewer_assets.py`, `test_sc2_viewer.py`
+
 ## VLM experiments (inference needs approval)
 Modules: src/lung_ct/vlm, src/lung_ct/evaluation
 

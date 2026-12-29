@@ -23,6 +23,8 @@
 
 **Update 2026-12-27, second round (`docs/studies/91_checkpoint_2026-12-27b_studies.md`).** The plans are now version 0.2. R02: the change of LAA-950 by a smaller denominator is arithmetic; the open question is the effect of mask errors. R04: a supervised emphysema model with public weights exists, so no claim against "the best available model" is possible without testing it. No new evidence was added to any workstream.
 
+**Update 2026-12-29 (`docs/parenchyma/93`).** Pilot SC2 for R01 and R02: two other programs drew the lung in ten development scans. LAA-950 differed by less than 0.05 points in nine of ten; in one scan the handling of a dense region changed it through the volume. No physician reference, no scan near 5 %, so this gives no accuracy result and does not change the evidence for RQ1–RQ5.
+
 **Words used below.** *Demonstrated* = observed in our own runs, under the stated conditions. *Hypothesis* = plausible, not tested. *Proposed* = an experiment that needs approval. No result here has a physician reference. No novelty is claimed: any such claim needs a new literature search first.
 
 **Relation to the protocol.** The questions RQ1–RQ5 of protocol v0.4 (`docs/emphysema/07`) were written when the VLM comparison was the main line. They map to the workstreams as follows; the protocol itself is unchanged.

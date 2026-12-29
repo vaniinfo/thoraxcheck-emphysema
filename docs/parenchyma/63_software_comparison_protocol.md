@@ -1,6 +1,8 @@
 # 63. Comparison with other software: readiness and protocol (proposal)
 
-> **Update 2026-12-26:** stage 1 is done: `67`. QIDW access is uncertain: `70`. Stage 2 is not approved.
+> **Update 2026-12-26:** stage 1 is done: `67`. QIDW access is uncertain: `70`. Stage 2 as described here is not approved.
+>
+> **Update 2026-12-29:** a small pilot with other segmentation programs is done: `91`–`94`.
 
 *2026-12-26. Nothing was installed, requested or downloaded. It extends `56` §5 and uses `52`.*
 

@@ -1,6 +1,18 @@
 # Status — ThoraxCheck Emphysema
 
-> **STOP FOR SCIENTIFIC/FACULTY REVIEW — PLANNING ONLY / NO RESEARCH EXECUTION AUTHORIZED** (2026-12-27, `docs/studies/91_checkpoint_2026-12-27b_studies.md`)
+> **STOP FOR REVIEW: the ten-scan pilot SC2 is finished. No other research execution is authorized** (2026-12-29, `docs/parenchyma/93_sc2_results_checkpoint_2026-12-29.md`)
+
+## 2026-12-29 — Pilot SC2: other programs draw the lung (SC2-01 to SC2-07)
+
+**Ten development scans, feasibility only. No accuracy result and no clinical validation.**
+
+- **Two programs** ran on the ten scans of the software comparison: NV-Segment-CT (already installed) and LungMask R231 (installed with the lead's approval, D58). 20 of 20 runs worked.
+- **LAA-950** differed from Method A by less than 0.05 points in nine of ten scans, for each program. In one scan the programs differed strongly and in opposite directions, through the lung volume. **A person has to look at it.**
+- No scan changed side of the 5 % reference, but none was close to it, and half of the scans had almost no low-density lung.
+- **New local comparison page** (`94`), a proposal, not reviewed by a person.
+- **Checks:** 841 unit tests; 78 page checks with drawn data, 110 on the ten local pages; engines and viewers unchanged.
+
+**Pending, unchanged:** PQ-05 review, 38 anatomical and 31 usability items, clinical answers (`75`), faculty sponsor (`84`), decisions of P01 and P02 (`docs/studies/91` §7). New: decisions in `93` §9.
 
 ## 2026-12-29 — Explanatory documents, text only
 

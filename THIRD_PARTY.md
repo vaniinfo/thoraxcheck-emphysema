@@ -122,6 +122,16 @@ Installed outside the repository. No file, binary or source of these is in Git, 
 
 `scripts/software_comparison_slicer.py` is our own code. It calls CIP functions and contains no CIP source. It fills in the region codes from CIP's own files at run time.
 
+**Added 2026-12-29 (pilot SC2).** Same conditions: outside the repository, nothing in Git. `scripts/sc2_segment.py` calls the programs and contains no code of them.
+
+| Software | Version, source | Licence | Use |
+|---|---|---|---|
+| LungMask | 0.2.22, PyPI | Apache-2.0 | lung masks (`docs/parenchyma/91`) |
+| LungMask weights R231 | official GitHub release v0.0, SHA-256 `d5d2fc3d…cde69f` | not stated separately by the authors | local use only |
+| fill-voids 2.1.2, fastremap 1.22.0 | PyPI | LGPL-3.0 | needed by LungMask |
+| more-itertools 11.2.1, pydicom 3.0.2, SimpleITK 2.5.7, scikit-image 0.26.0, tifffile 2026.3.3, ImageIO 2.39.0, lazy-loader 0.6, packaging 26.4 | PyPI | MIT; MIT; Apache-2.0; BSD; BSD-3-Clause; BSD-2-Clause; BSD-3-Clause; Apache-2.0 or BSD-2-Clause | needed by LungMask |
+| NV-Segment-CT | revision `afb51518…25c66a` | weights NVIDIA Open Model License; code Apache-2.0 | lung masks; installed earlier |
+
 ## 7. Phantom data (2026-12-26)
 
 Downloaded outside the repository; no image or original sheet is in Git. The positions and reference volumes of the 12 objects are quoted in `configs/phantom_size_check_v1.json` and `docs/parenchyma/78`, with attribution.

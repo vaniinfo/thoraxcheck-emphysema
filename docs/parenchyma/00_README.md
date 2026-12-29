@@ -154,3 +154,7 @@ Final clinical readiness (2026-12-25; docs 32-40):
 | 88 | Viewer v1.18, proposed candidate: 5 % research reference shown for comparison only |
 | 89 | Viewer v1.18: short explanation and checklist for the review (nobody has done it yet) |
 | 90 | **Checkpoint 2026-12-27: waiting for human review** |
+| 91 | SC2: which other lung segmentation programs can run here; versions, licences, training data |
+| 92 | SC2 protocol, **frozen 2026-12-29** |
+| 93 | **SC2 results and checkpoint 2026-12-29: stopped for review** |
+| 94 | SC2 page for comparing two masks (proposal, study team only) |

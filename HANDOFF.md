@@ -22,6 +22,7 @@ in `RESEARCH_TOPICS.md`. They are research questions, not committed publications
 | Local paths (git-ignored) and the safe example | `config/paths.local.toml`, `config/paths.example.toml` |
 | Research documents, including negative findings and limitations | `docs/emphysema/`, `docs/parenchyma/`, `docs/manuscript_emphysema/`, `docs/prompt_tests/` |
 | Drafts of the proposed studies P01 and P02, literature record of 2026-12-27 | `docs/studies/` |
+| Pilot SC2 (other programs draw the lung): feasibility, protocol, results, page | `docs/parenchyma/91`–`94`; code `scripts/sc2_*.py`, `scripts/build_sc2_viewer.py`, `src/lung_ct/qct/segcompare.py`; local run `runs/SC2_independent_segmentation_20261229`. The models run in external environments; paths are given on the command line |
 | lung_ct history needed for context (verbatim extracts) | `docs/history/` |
 | Migration record (id-masked) | `docs/migration/` |
 | Migration and isolation tools | `tools/migration/` |

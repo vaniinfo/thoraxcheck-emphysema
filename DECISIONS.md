@@ -145,6 +145,16 @@ D42 to D45 were also confirmed by the project lead directly in the working sessi
 | D56 | **Viewer v1.18, one behavior accepted as built:** no comparison with the 5 % research reference after a failed critical technical check. No replacement by zero; a refusal is never overridden. Incomplete or unsuitable scan information alone keeps the comparison "for comparison only". **This accepts nothing else:** v1.18 stays a candidate, not frozen, not released, not sent | Record only, no code or page changed. Situations and limits of the implementation: `docs/parenchyma/90` §4 |
 | D57 | **Revise the drafts of P01 and P02 (version 0.2) and stop again.** Planning only. No faculty decision is approved by this, and no experiment, model use, data access or contact | `docs/studies/91_checkpoint_2026-12-27b_studies.md` |
 
+## Recorded from the reviewer hand-off of 2026-12-29 (branch `research-validation-handoff`, commit `62221ef`, tasks SC2-01 to SC2-07)
+
+| # | Decision | What was done |
+|---|---|---|
+| D58 | **One pilot with other lung segmentation programs** on the ten scans of SC1, with a protocol frozen before the first run. The lead approved in the working session the download of LungMask 0.2.22, its R231 weights (124 MB) and helper packages to drive D | `docs/parenchyma/91`, `92`; configuration `independent_segmentation_v1` |
+| D59 | The lead approved in the working session the publication of the **group results** (medians, quartiles, counts). Values of single scans, extremes, means, codes and images stay local | `docs/parenchyma/93` |
+| D60 | **Stop again after the pilot.** No 33 scans, no start of P01 or P02, no change of v1.18 or of a measurement method. The comparison page is a proposal for the study team only | `docs/parenchyma/93` §9, `94` |
+
+Requested now: the decisions in `docs/parenchyma/93` §9.
+
 Requested first since 2026-12-27: the decisions in checkpoint `docs/studies/91` §7 (it replaces `90` §8). The earlier requests below stay open.
 
 Decisions now requested: `docs/parenchyma/87_checkpoint_2026-12-26d.md` §4 and §6, then `85` §8 (without number 6), `72` §9 and `docs/parenchyma/59_backlog_and_decisions.md` §3–4 (replaces `48` §7 where they overlap).
