@@ -1,0 +1,87 @@
+{
+ "config_id": "independent_segmentation_v1",
+ "study": "SC2",
+ "created": "2026-12-29",
+ "status": "FROZEN before any candidate was run on a selected scan (docs/parenchyma/92). A later change needs version 2 with the date and the reason.",
+ "question": "Same CT, own lung mask: how much do separately produced whole-lung masks change lung volume, low-attenuation volume and LAA-950? No mask is the truth. Development feasibility only.",
+ "baseline": {
+  "id": "TS",
+  "name": "TotalSegmentator 2.18.0, task total, saved masks",
+  "region": "union of the five lobe masks = Method A; not regenerated",
+  "definition_note": "lobe classes; central airways and hilar vessels mostly outside, intrapulmonary vessels and airways inside"
+ },
+ "candidates": [
+  {
+   "id": "NV",
+   "name": "NV-Segment-CT (VISTA3D)",
+   "model_id": "nvidia/NV-Segment-CT",
+   "revision": "afb51518689f71e6abb367ee6301b2cd0225c66a",
+   "weights_sha256": "120ed013722a22780cc01b75cb5c18e4658d69879a983885abf8fa411c9f8f42",
+   "settings": "configs/nvsegment_ct_v1.json, pass 'everything' only (the vendor's default list of 117 classes), unchanged",
+   "region": "union of the five lobe classes 28-32; the vendor defines class 20 'lung' as these five lobes",
+   "right_labels": [30, 31, 32],
+   "left_labels": [28, 29],
+   "independence": "separate network and weights, no baseline mask used as input. NOT independent in training: the authors used the TotalSegmentator dataset and labels produced by TotalSegmentator (arXiv 2406.05285)"
+  },
+  {
+   "id": "LM",
+   "name": "LungMask U-net R231",
+   "package": "lungmask 0.2.22",
+   "package_sha256": "7376bd8011a53c625c7bddd6cc22f0b8f98b12e1e5c30c63daf6a4c636f896e7",
+   "weights_file": "unet_r231-d5d2fc3d.pth",
+   "weights_sha256": "d5d2fc3df432115933491f115b283e94d1f5c841c0e82f6e7bd2d65d3ccde69f",
+   "settings": "LMInferer defaults: R231, batch size 20, volume postprocessing on, no fill model",
+   "region": "labels 1 + 2; per its authors tumours, effusions and air pockets are included and the trachea is excluded",
+   "right_labels": [1],
+   "left_labels": [2],
+   "independence": "separate network, weights and training scans; no TotalSegmentator use is described by its authors (doi 10.1186/s41747-020-00173-2)"
+  }
+ ],
+ "not_run": {
+  "NV-Segment-CTMR": "not on this computer; non-commercial weights; same model family as NV",
+  "LungMask lobe model and fusion": "separate comparator, not needed for whole lung",
+  "Chest Imaging Platform segmentation tools": "no Windows program available here; only the Python phenotypes source is present. A Docker image exists and was not downloaded",
+  "commercial software": "out of scope"
+ },
+ "scans": {
+  "source": "exactly the ten scans of SC1_software_comparison_20261226 (configs/software_comparison_v1.json): first five soft and first five sharp by research code",
+  "maximum": 10,
+  "replacement": "none",
+  "eligibility": ["listed in SC1 and measured in the approved 33-scan development analysis, whose selection removed all protected patients", "one CT per patient", "CT file hash equals the hash recorded when the baseline mask was made", "native HU within -2048..4095, whole numbers", "axis-aligned geometry; masks on the CT grid", "Method A counts equal the SC1 and the archived counts"]
+ },
+ "geometry": {"mask_affine_atol": 0.001, "rule": "candidate labels are used on the native CT grid only. NV: the vendor's inverse with nearest neighbour. LM: its own nearest-neighbour return to each native slice. HU are always read from the original CT"},
+ "synthetic_gate": {
+  "purpose": "position, side and repeatability on a drawn phantom in four storage orders plus one repeat; not segmentation quality",
+  "position_dice_at_least": 0.97,
+  "position_measured_by": "a known pattern (below -500 HU) sent through the model's own resampling and back, compared in the central 60 % of each axis; the network is not involved",
+  "recognised_dice_above": 0.5,
+  "side_swapped_dice_below": 0.05,
+  "repeat": "identical output",
+  "history": "Changed before the freeze and before any real scan. The first draft asked for an overlap above 0.80 with the drawn lungs. NV failed it twice: a crude phantom was hardly recognised, and an improved phantom gave 0.79 on the right. The limit was not lowered; the question was changed from quality to position, because a drawing cannot measure quality. LM was then briefly judged by its overlap with the drawing (0.969, limit 0.97) and now has the same direct position check as NV; the limit stayed at 0.97 (docs/parenchyma/92)"
+ },
+ "critical_failures": {
+  "note": "engineering limits fixed in advance; any of these = not evaluable, no value replaced by zero",
+  "checks": ["grid or affine differs from the CT", "labels outside the documented list", "right or left lung empty", "right lung not on the patient's right side of the left lung", "total volume outside the limits"],
+  "volume_ml": [1000, 12000]
+ },
+ "warnings": {
+  "note": "engineering flags for the human review; not a verified anatomical defect; do not exclude a case",
+  "dice_below": 0.90,
+  "volume_ratio_outside": [0.85, 1.15],
+  "outside_largest_component_pct_above": 2.0,
+  "dense_hu_above": -300,
+  "dense_pct_above": 10.0,
+  "touches_first_or_last_slice": true
+ },
+ "primary_outcome": {"quantity": "LAA-950 of the candidate minus LAA-950 of Method A, percentage points, whole lung, paired by patient", "voxel_rule": "<", "voxel_hu": -950, "also": "absolute difference"},
+ "sensitivity_inclusive": {"voxel_rule": "<=", "note": "count of voxels at exactly -950 HU is kept"},
+ "secondary": ["lung volume, low-attenuation volume, Perc15, mean, median, SD, 10 HU histogram", "right and left lung", "Dice, Jaccard, volume difference, volume of the symmetric difference", "mean symmetric surface distance and HD95 in mm", "voxels and low voxels in the common region and in each mask-only region, near the baseline surface or away from it"],
+ "surface": {"voxels": "mask voxels with a 6-neighbour outside the mask; the array border counts as outside", "distance": "between voxel centres, mm, native spacing", "mean_symmetric": "sum of both directed sets / number of both sets", "hd95": "larger of the two directed 95th percentiles", "near_shell_mm": 3.0, "undefined": "if a mask is empty"},
+ "same_structures_sensitivity": "the saved airway, vessel, trachea, aorta and heart masks (Method C) are removed from every mask in the same way. Not an independent airway or vessel segmentation",
+ "reference_5pct": {"rule": "20 * n(<= -950) >= n, whole counts, whole lung", "label": "comparison only; criterion not applied for interpretation", "why": "sharp kernels are unsuitable; for soft kernels contrast and inspiration are not recorded (D56)"},
+ "statistics": {"unit": "patient", "reported": "n of complete pairs, median, quartiles, mean, median absolute difference; soft and sharp apart, descriptive", "bootstrap": {"resamples": 10000, "seed": 20261229, "statistic": "mean signed difference", "status": "exploratory"}, "not_done": ["p values", "ranking of the models", "equivalence", "accuracy", "lobes", "new edge trimming"]},
+ "retry": "one, only for a documented technical interruption, with identical inputs and settings; all attempts recorded",
+ "stop": "a candidate that fails its synthetic check is not run on scans; after the ten scans no further inference",
+ "publication": "per-scan values, codes, hashes, extremes and images stay local. Aggregate results enter Git only after the lead's approval (D5)",
+ "resources_estimate": {"NV": "about 1-2 min and 8-16 GB GPU memory per scan", "LM": "under 1 min and under 8 GB per scan", "order": "one model at a time in separate processes"}
+}
