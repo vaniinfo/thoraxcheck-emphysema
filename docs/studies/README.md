@@ -27,7 +27,7 @@ These are plans for two **original research studies**. They are not literature r
 | [00 Literature search](00_literature_search_2026-12-27.md) | Queries, 45 numbered sources, access level, what each one leaves open |
 | [01 Reader and reference plan](01_shared_reader_reference_plan.md) | Readers, blinding, form content, adjudication |
 | [02 Validation and cohort separation](02_shared_validation_and_cohort_separation.md) | Diagrams, shared infrastructure, overlap rules |
-| [03 Faculty discussion note](03_faculty_discussion_note.md) | Two pages, ten decisions |
+| [03 Faculty discussion note](03_faculty_discussion_note.md) | Both studies in plain words, with medical and AI background, ten decisions, likely questions and a word list |
 | [04 Literature update](04_literature_update_2026-12-27.md) | S46–S53, exact queries, corrections |
 | [05](05_concept_sheet_P01.md) and [06](06_concept_sheet_P02.md) Concept sheets | One page per study |
 | [91 Checkpoint, second round](91_checkpoint_2026-12-27b_studies.md) | **Current state and open decisions** |

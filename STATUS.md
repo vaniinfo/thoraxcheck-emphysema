@@ -2,6 +2,12 @@
 
 > **STOP FOR SCIENTIFIC/FACULTY REVIEW — PLANNING ONLY / NO RESEARCH EXECUTION AUTHORIZED** (2026-12-27, `docs/studies/91_checkpoint_2026-12-27b_studies.md`)
 
+## 2026-12-29 — Explanatory documents, text only
+
+- **Faculty note** (`docs/studies/03_faculty_discussion_note.md`, draft 3): medical and AI background, reasons for the ten decisions, likely questions, word list. The study results are unchanged. The general medical background has not been checked by a physician. Not sent.
+- **Pipeline talk** (`docs/presentations/pipeline_slides.md`): slide text and speaker notes, from CT file to viewer. It states that no DICOM scan has gone through the whole pipeline.
+- No research measurement, model run or segmentation; no code, configuration, engine or viewer changed.
+
 ## 2026-12-27 — Study plans version 0.2, documents only (S07–S12)
 
 **Drafts; not frozen, not registered, not approved by a physician. Nothing was measured and no model was run.**
